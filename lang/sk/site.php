@@ -80,17 +80,17 @@ return [
             [
                 'icon' => 'workspace_premium',
                 'title' => 'Dôveryhodnosť a odbornosť',
-                'text' => 'Žiadne suché poučky z učebníc. Vedomosti a reflexy priamo z reálnych výjazdov profesionálneho hasiča a záchranára – vieme, čo v strese funguje a čo nie.',
+                'text' => 'Žiadne suché poučky z učebníc. Vedomosti podložené medicínou založenou na dôkazoch a skúsenosti z reálnych výjazdov profesionálneho hasiča a zdravotníckeho záchranára.',
             ],
             [
                 'icon' => 'touch_app',
                 'title' => 'Efektivita a reálny nácvik',
-                'text' => 'Väčšinu času strávite s figurínou so spätnou väzbou, cvičným defibrilátorom AED a turniketom v rukách. Vytvoríte si svalovú pamäť, ktorá v strese vytlačí strach.',
+                'text' => 'Maximum času strávite praktickým nácvikom s pomôckami a malá skupina ľudí umožňuje osobný prístup lektora. Vytvoríte si praktické návyky, na ktoré sa v strese reálnej udalosti budete môcť spoľahnúť.',
             ],
             [
                 'icon' => 'cottage',
                 'title' => 'Komfort vášho domova',
-                'text' => 'Necestujete nikam. Prídem s kompletným vybavením k vám domov alebo do kancelárie. Vo veľkých skupinách sa ľudia boja pýtať a zásah si vyskúšajú len raz. Tu trénujete v kruhu 2 až 4 ľudí, ktorí sa poznajú, takže každý má dosť času na opakovaný nácvik a otázky bez ostychu.',
+                'text' => 'Necestujete nikam. Prídem s kompletným vybavením k vám domov alebo do kancelárie. Vo veľkých anonymných skupinách sa ľudia boja pýtať, tu má každý dosť času na opakovaný nácvik a otázky bez ostychu.',
             ],
         ],
 
