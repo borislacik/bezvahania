@@ -58,15 +58,6 @@
                 </dt>
                 <dd class="text-on-surface text-right font-semibold">{{ __('site.common.group_value') }}</dd>
             </div>
-            @if ($course->equipment)
-                <div class="flex items-center justify-between gap-4">
-                    <dt class="text-on-surface-variant flex shrink-0 items-center gap-1.5">
-                        <x-site.icon name="inventory_2" class="size-[18px]" />
-                        {{ __('site.common.equipment') }}:
-                    </dt>
-                    <dd class="text-on-surface text-right font-semibold">{{ $course->equipment }}</dd>
-                </div>
-            @endif
             <div class="flex items-center justify-between gap-4">
                 <dt class="text-on-surface-variant flex items-center gap-1.5">
                     <x-site.icon name="payments" class="size-[18px]" />

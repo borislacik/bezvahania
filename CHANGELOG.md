@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Karty workshopov: nové krátke popisy všetkých troch workshopov, KPR má štítok „Kľúčový“ a trvanie cca 2 hodiny, riadok „Vybavenie“ sa na kartách nezobrazuje (ostáva v detaile workshopu).
 - Workshop „Civilná prvá pomoc doma a na cestách“ sa volá „Prvá pomoc doma a na cestách“ (aj v FAQ a bode 4.3 obchodných podmienok). Na kartách workshopov sú údaje (skupina, vybavenie, cena) hneď pod popisom, dole je iba tlačidlo – karta bez balíka už nemá prázdne miesto nad údajmi.
 - Balík workshopov: KPR a AED + Prvá pomoc doma a na cestách spolu za 300 € (druhý workshop 100 €), bez ohľadu na poradie a čas. Nárok sa overí automaticky podľa e-mailu alebo telefónu, pri zrušení prvého workshopu sa cena druhého vráti na 200 €. Na kartách oboch workshopov malý čiarkovaný rámik so spoločnou cenou (300 € namiesto prečiarknutých 400 €), poznámka v detaile kurzu a vo formulári, ponuka v potvrdení, FAQ, bod 4.3 obchodných podmienok. Admin: cena balíka v nastaveniach, prepínač „Súčasť balíka“ pri kurze, väzba medzi rezerváciami, úprava ceny rezervácie. Migrácia `add_bundle_to_courses_and_bookings`.
 - Lektor: viac fotiek, ktoré sa na webe každých 6 sekúnd striedajú a dajú sa prepnúť bodkami; v admine nové pole „Ďalšie fotky“ (poradie potiahnutím), migrácia `add_gallery_to_team_members_table`. Pribudli dve fotky (nácvik KPR, záchranná služba). Prepínač fotiek a odznak „Aktívna služba“ sú z matného skla s tmavomodrým textom.

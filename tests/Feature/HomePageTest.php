@@ -101,3 +101,18 @@ it('introduces the instructor and keeps the hero without key figures', function 
         ->assertSee('9+')
         ->assertDontSee('rokov v záchrannej službe');
 });
+
+it('shows the workshop cards without the equipment row, the equipment stays on the workshop detail', function () {
+    $course = Course::query()->where('slug', 'kpr-a-aed')->sole();
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee($course->short_description)
+        ->assertSee('cca 2 hodiny')
+        ->assertDontSee(__('site.common.equipment').':')
+        ->assertDontSee($course->equipment);
+
+    $this->get(route('workshops.show', $course))
+        ->assertOk()
+        ->assertSee($course->equipment);
+});
