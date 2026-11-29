@@ -46,9 +46,9 @@
 
     <div class="flex flex-grow flex-col p-6">
         <{{ $headingLevel }} class="text-on-surface mb-2 text-[20px] leading-[26px] font-bold">
-            <a href="{{ route('workshops.show', $course) }}" class="hover:text-primary">{{ $course->name }}</a>
+            {{ $course->name }}
         </{{ $headingLevel }}>
-        <p class="text-body-sm text-on-surface-variant mb-4">{{ $course->short_description }}</p>
+        <p class="text-body-sm text-on-surface-variant mb-4 text-justify hyphens-auto">{{ $course->short_description }}</p>
 
         <dl class="border-surface-container text-body-sm space-y-2 border-y py-4">
             <div class="flex items-center justify-between gap-4">

@@ -200,7 +200,7 @@ it('offers the other bundled workshop after booking the first one', function () 
     $this->get(URL::signedRoute('booking.show', $tactical))->assertDontSee('data-testid="bundle-offer"', escape: false);
 });
 
-it('presents the bundle on the course cards, workshop detail and booking form', function () {
+it('presents the bundle on the course cards and in the booking form', function () {
     $html = (string) $this->get(route('home'))
         ->assertOk()
         ->assertDontSee('data-testid="bundle-offer"', escape: false)
@@ -210,14 +210,6 @@ it('presents the bundle on the course cards, workshop detail and booking form', 
         ->getContent();
 
     expect(substr_count($html, 'data-testid="course-bundle-note"'))->toBe(2);
-
-    $this->get(route('workshops.show', $this->civil))
-        ->assertOk()
-        ->assertSee(__('site.bundle.detail_value', ['course' => 'KPR a AED', 'price' => bundleEur(300), 'second_price' => bundleEur(100)]));
-
-    $this->get(route('workshops.show', $this->tactical))
-        ->assertOk()
-        ->assertDontSee(__('site.bundle.detail_label'));
 
     $this->get(route('booking.create', ['workshop' => $this->cpr->slug]))
         ->assertOk()

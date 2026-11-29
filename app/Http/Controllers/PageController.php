@@ -16,8 +16,13 @@ class PageController extends Controller
     public function home(): View
     {
         $faqs = Faq::query()->active()->get();
+        $courses = Course::query()->active()->get();
 
         $seo = Seo::forPage(Page::forKey('home'))->withJsonLd($this->localBusiness());
+
+        foreach ($courses as $course) {
+            $seo->withJsonLd(Seo::courseJsonLd($course));
+        }
 
         if ($faqs->isNotEmpty()) {
             $seo->withJsonLd([
@@ -33,7 +38,7 @@ class PageController extends Controller
 
         return view('pages.home', [
             'seo' => $seo,
-            'courses' => Course::query()->active()->get(),
+            'courses' => $courses,
             'instructor' => TeamMember::query()->active()->first(),
             'testimonials' => Testimonial::query()->active()->get(),
             'faqs' => $faqs,

@@ -4,7 +4,6 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SeoController;
-use App\Http\Controllers\WorkshopController;
 use App\Support\HomeSections;
 use Illuminate\Support\Facades\Route;
 
@@ -17,15 +16,13 @@ use Illuminate\Support\Facades\Route;
 | (app/Providers/Filament/AdminPanelProvider.php). Route names stay stable so a /{locale}
 | prefix can be added later without breaking Slovak URLs.
 |
-| The website is a one-pager (home page sections, App\Support\HomeSections) plus the booking page,
-| workshop detail pages and legal pages. Former separate pages redirect to their home page section.
+| The website is a one-pager (home page sections, App\Support\HomeSections) plus the booking page
+| and legal pages. Former separate pages redirect to their home page section.
 |
 */
 
 Route::domain(config('app.domain'))->group(function (): void {
     Route::get('/', [PageController::class, 'home'])->name('home');
-
-    Route::get('/workshopy/{course:slug}', [WorkshopController::class, 'show'])->name('workshops.show');
 
     Route::get('/rezervacia', [BookingController::class, 'create'])->name('booking.create');
     Route::post('/rezervacia', [BookingController::class, 'store'])
@@ -52,6 +49,9 @@ Route::domain(config('app.domain'))->group(function (): void {
     foreach (HomeSections::FORMER_PAGES as $path => $section) {
         Route::get($path, fn () => redirect('/#'.$section, 301));
     }
+
+    // Former workshop detail pages (until 29. 11. 2026): everything is on the cards in the workshops section.
+    Route::get('/workshopy/{slug}', fn () => redirect('/#'.HomeSections::WORKSHOPS, 301))->where('slug', '[a-z0-9-]+');
 
     // Former legal pages (until 25. 11. 2026): terms renamed, cookies merged into the privacy page.
     Route::get('/podmienky-rezervacie', fn () => redirect()->route('legal.terms', status: 301));

@@ -5,12 +5,10 @@ namespace App\Filament\Resources\Courses;
 use App\Filament\Resources\Courses\Pages\CreateCourse;
 use App\Filament\Resources\Courses\Pages\EditCourse;
 use App\Filament\Resources\Courses\Pages\ListCourses;
-use App\Filament\Support\SeoSection;
 use App\Filament\Support\WebpUpload;
 use App\Models\Course;
 use BackedEnum;
 use Filament\Actions\EditAction;
-use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -77,12 +75,7 @@ class CourseResource extends Resource
                     TextInput::make('badge')->label(__('admin.fields.badge'))->helperText(__('admin.fields.badge_help'))->maxLength(40),
                     TextInput::make('price')->label(__('admin.fields.price'))->numeric()->minValue(0)->suffix('€')->required(),
                     TextInput::make('duration_label')->label(__('admin.fields.duration_label'))->required()->maxLength(60)->placeholder('cca 3 hodiny'),
-                    TextInput::make('equipment')->label(__('admin.fields.equipment'))->maxLength(160)->columnSpanFull(),
-                    Textarea::make('short_description')->label(__('admin.fields.short_description'))->required()->rows(3)->maxLength(400)->columnSpanFull(),
-                    RichEditor::make('description')
-                        ->label(__('admin.fields.description'))
-                        ->toolbarButtons([['bold', 'italic', 'link'], ['h2', 'h3'], ['bulletList', 'orderedList'], ['undo', 'redo']])
-                        ->columnSpanFull(),
+                    Textarea::make('short_description')->label(__('admin.fields.course_card_text'))->required()->rows(4)->maxLength(400)->columnSpanFull(),
                 ]),
                 Grid::make(1)->columnSpan(1)->schema([
                     Section::make(__('admin.fields.image'))->schema([
@@ -94,7 +87,6 @@ class CourseResource extends Resource
                         Toggle::make('is_bundled')->label(__('admin.fields.is_bundled'))->helperText(__('admin.fields.is_bundled_help')),
                         TextInput::make('sort_order')->label(__('admin.fields.sort_order'))->numeric()->default(0)->required(),
                     ]),
-                    SeoSection::make(),
                 ]),
             ]),
         ]);

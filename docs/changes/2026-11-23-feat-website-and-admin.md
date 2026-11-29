@@ -243,6 +243,17 @@ turniket, chest seal, IFAK). KPR má štítok „Kľúčový“ a trvanie „cca
 nezobrazuje, v detaile workshopu ostáva. Zmenené v `ContentSeeder` aj v lokálnej DB. Drobné jazykové úpravy oproti
 dodanému textu: veľké začiatočné písmeno, „odporúčaní“ namiesto „doporučení“, čiarka pred „ale aj“.
 
+### Zrušené stránky workshopov a text kariet do bloku (29. 11. 2026)
+Požiadavka: „samostatné stránky workshopov odstráň, všetko potrebné info je na kartách a v častých otázkach“ a
+„zarovnaj hlavné texty na kartách do bloku“. Odstránené: route `workshops.show`, `WorkshopController`,
+`pages/workshops/show.blade.php`, odkaz z názvu karty, workshopy v `sitemap.xml`, akcia „Zobraziť na webe“ pri
+workshope v admine, nepoužívané preklady (`site.workshops.*`, `site.common.detail` a ďalšie). `/workshopy/{slug}`
+presmerúva 301 na `/#workshopy`. `Seo::forCourse()` nahradilo `Seo::courseJsonLd()` – JSON-LD `Course` pre každý
+aktívny workshop na úvodnej stránke. V admine workshopu chýba podrobný popis, vybavenie a SEO (stĺpce v DB ostávajú),
+krátky popis sa volá „Text na karte workshopu“. Text karty má `text-justify hyphens-auto` (delenie slov podľa
+`lang="sk"`). Rozhodnutie v [ADR 0008](../adr/0008-no-workshop-detail-pages.md), upravené CLAUDE.md,
+`docs/decisions.md`, `docs/architecture.md`.
+
 ### Vzorový formulár na odstúpenie od zmluvy (26. 11. 2026)
 - Nová právna stránka **Odstúpenie od zmluvy** (`/odstupenie-od-zmluvy`, route `legal.withdrawal`, kľúč `withdrawal`):
   krátky úvod (odkaz na článok 8 obchodných podmienok, použitie formulára nie je povinné) a vzorový formulár v znení

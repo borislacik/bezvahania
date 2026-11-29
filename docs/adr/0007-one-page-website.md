@@ -1,6 +1,6 @@
 # ADR 0007: Web ako jedna stránka (one-pager)
 
-- Stav: prijaté
+- Stav: prijaté, samostatné stránky workshopov zrušené v [ADR 0008](0008-no-workshop-detail-pages.md)
 - Dátum: 2026-11-24
 
 ## Kontext

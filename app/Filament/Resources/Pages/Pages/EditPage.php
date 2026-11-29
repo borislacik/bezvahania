@@ -18,7 +18,7 @@ class EditPage extends EditRecord
     {
         return [
             Action::make('view')
-                ->label(__('site.common.detail'))
+                ->label(__('admin.actions.view_on_web'))
                 ->icon('heroicon-o-arrow-top-right-on-square')
                 ->color('gray')
                 ->url(fn (Page $record): string => route(Page::KEYS[$record->key] ?? 'home'), shouldOpenInNewTab: true),
