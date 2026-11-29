@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Úvodný text (hero) už neuvádza „(najviac 4 osoby)“.
 - Samostatné stránky workshopov (`/workshopy/{slug}`) sú zrušené, všetko je na kartách a v FAQ; staré adresy presmerúvajú 301 na `/#workshopy`, štruktúrované dáta `Course` sú na úvodnej stránke, workshopy nie sú v `sitemap.xml`. V admine sa pri workshope nezobrazuje podrobný popis, vybavenie ani SEO (dáta v DB ostávajú). Hlavný text kariet je zarovnaný do bloku s delením slov a bloky kariet (názov, text, údaje, rámik balíka, tlačidlo) sú vďaka CSS subgrid na všetkých kartách v rovnakej výške. [ADR 0008](docs/adr/0008-no-workshop-detail-pages.md).
 - Karty workshopov: nové krátke popisy všetkých troch workshopov, KPR má štítok „Kľúčový“ a trvanie cca 2 hodiny, riadok „Vybavenie“ sa na kartách nezobrazuje (ostáva v detaile workshopu).
 - Workshop „Civilná prvá pomoc doma a na cestách“ sa volá „Prvá pomoc doma a na cestách“ (aj v FAQ a bode 4.3 obchodných podmienok). Na kartách workshopov sú údaje (skupina, vybavenie, cena) hneď pod popisom, dole je iba tlačidlo – karta bez balíka už nemá prázdne miesto nad údajmi.
