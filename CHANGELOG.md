@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Citát lektora: „…ktorí sú pri postihnutom od začiatku.“
 - Nové texty troch pilierov na úvodnej stránke (odbornosť, praktický nácvik, komfort domova).
 - Úvodný text (hero) už neuvádza „(najviac 4 osoby)“.
 - Samostatné stránky workshopov (`/workshopy/{slug}`) sú zrušené, všetko je na kartách a v FAQ; staré adresy presmerúvajú 301 na `/#workshopy`, štruktúrované dáta `Course` sú na úvodnej stránke, workshopy nie sú v `sitemap.xml`. V admine sa pri workshope nezobrazuje podrobný popis, vybavenie ani SEO (dáta v DB ostávajú). Hlavný text kariet je zarovnaný do bloku s delením slov a bloky kariet (názov, text, údaje, rámik balíka, tlačidlo) sú vďaka CSS subgrid na všetkých kartách v rovnakej výške. [ADR 0008](docs/adr/0008-no-workshop-detail-pages.md).
