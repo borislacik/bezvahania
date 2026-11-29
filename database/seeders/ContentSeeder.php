@@ -87,7 +87,9 @@ class ContentSeeder extends Seeder
         TeamMember::query()->updateOrCreate(['name' => 'Boris Lacík'], [
             'role' => 'Profesionálny hasič a zdravotnícky záchranár',
             'quote' => 'V praxi vidím, že o prežití často nerozhodujú záchranári, ktorí prídu o niekoľko minút, ale ľudia, ktorí sú pri postihnutom od začiatku. Naučím vás jednoduché postupy tak, aby ste v kritickom okamihu konali bez váhania.',
-            'bio' => "Pri výcviku spájam aktuálne odporúčania European Resuscitation Council s reálnou praxou zo zásahov.\nNa workshope vytvárame bezpečný priestor, kde si každú situáciu vyskúšate toľkokrát, kým sa nebudete cítiť pripravení.",
+            'bio' => "Pracujem v Hasičskom a záchrannom zbore na sanitnom automobile ako hasič a zdravotnícky záchranár. Vyštudoval som odbor zdravotnícky záchranár na strednej zdravotníckej škole a následne urgentnú zdravotnú starostlivosť na vysokej škole. Absolvoval som taktiež medzinárodné kurzy ako PHTLS, TECC a Stop the Bleed.\n"
+                ."V roku 2025 som pôsobil na Ukrajine ako evakuačný medik organizácie Frontline Medics v Doneckej a Charkovskej oblasti. Do týchto oblastí sa pravidelne vraciam s dodávkami humanitárneho a zdravotníckeho materiálu. Skúsenosti z týchto miest odovzdávam najmä na workshope taktickej prvej pomoci v krízových podmienkach.\n"
+                .'Laickú prvú pomoc považujem za zásadnú zručnosť pre celú spoločnosť, preto ju učím nielen v práci, ale aj v rámci dobrovoľníckych aktivít, napríklad v projekte Veda v osade.',
             'photo' => $this->copyImage('instructor.webp', 'team'),
             'gallery' => [$this->copyImage('instructor-2.webp', 'team'), $this->copyImage('instructor-field.webp', 'team')],
             'is_active' => true,

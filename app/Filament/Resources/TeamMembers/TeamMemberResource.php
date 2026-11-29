@@ -51,7 +51,7 @@ class TeamMemberResource extends Resource
             TextInput::make('name')->label(__('admin.fields.name'))->required()->maxLength(120),
             TextInput::make('role')->label(__('admin.fields.role'))->required()->maxLength(160),
             Textarea::make('quote')->label(__('admin.fields.quote'))->rows(4)->columnSpanFull(),
-            Textarea::make('bio')->label(__('admin.fields.bio'))->rows(5)->columnSpanFull(),
+            Textarea::make('bio')->label(__('admin.fields.bio'))->helperText(__('admin.fields.bio_help'))->rows(8)->columnSpanFull(),
             WebpUpload::make('photo', 'team')->label(__('admin.fields.photo'))->columnSpanFull(),
             WebpUpload::make('gallery', 'team')
                 ->label(__('admin.fields.gallery'))

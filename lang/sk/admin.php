@@ -66,6 +66,7 @@ return [
         'key' => 'Stránka',
         'role' => 'Funkcia',
         'quote' => 'Citát',
+        'bio_help' => 'Každý riadok sa na webe zobrazí ako samostatný odsek.',
         'bio' => 'O lektorovi',
         'photo' => 'Fotografia',
         'gallery' => 'Ďalšie fotky',
