@@ -238,7 +238,7 @@ oboch kartách zalamuje rovnako.
 
 ### Texty kariet workshopov (29. 11. 2026)
 Používateľ dodal nové krátke popisy všetkých troch workshopov (KPR: zástava obehu, odporúčania Európskej
-resuscitačnej rady; Prvá pomoc doma a na cestách: aj infarkt a cievna mozgová príhoda; Taktická: protokol MARCH,
+resuscitačnej rady; Prvá pomoc doma a na cestách: aj infarkt a cievna mozgová príhoda; Taktická: krízové prostredie, protokol MARCH,
 turniket, chest seal, IFAK). KPR má štítok „Kľúčový“ a trvanie „cca 2 hodiny“. Riadok „Vybavenie“ sa na kartách
 nezobrazuje, v detaile workshopu ostáva. Zmenené v `ContentSeeder` aj v lokálnej DB. Drobné jazykové úpravy oproti
 dodanému textu: veľké začiatočné písmeno, „odporúčaní“ namiesto „doporučení“, čiarka pred „ale aj“.

@@ -59,7 +59,7 @@ class ContentSeeder extends Seeder
                 'slug' => 'takticka-prva-pomoc',
                 'name' => 'Taktická prvá pomoc v kríze',
                 'badge' => 'Špecializovaný',
-                'short_description' => 'Život ohrozujúce úrazy v nestabilnom prostredí a prístup k zranenému podľa protokolu MARCH. Správne použitie turniketu, chest sealu či tamponáda rany. Čo nesmie chýbať v dobrom IFAKu a aký je postup pri veľkom množstve zranených.',
+                'short_description' => 'Život ohrozujúce úrazy v krízovom prostredí a prístup k zranenému podľa protokolu MARCH. Správne použitie turniketu, chest sealu či tamponáda rany. Čo nesmie chýbať v dobrom IFAKu a aký je postup pri veľkom množstve zranených.',
                 'description' => '<p>Workshop pre motoristov, kutilov, športovcov a všetkých, ktorí chcú zvládnuť aj vážne úrazy.</p><ul><li>masívne krvácanie a použitie turniketu (CAT, SOFTT)</li><li>tlakové a hemostatické obväzy</li><li>postup pri autonehode a zabezpečenie miesta</li><li>stabilizácia zraneného do príchodu záchranky</li></ul>',
                 'duration_label' => 'cca 3 hodiny',
                 'equipment' => 'Turnikety CAT, izraelské obväzy, hemostatiká',
