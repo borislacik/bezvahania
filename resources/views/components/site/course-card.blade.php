@@ -1,7 +1,9 @@
 @props (['course', 'headingLevel' => 'h3'])
 
+{{-- Six rows (photo, title, text, details, bundle box, button) of the parent grid via subgrid, so the same blocks
+     of neighbouring cards have the same height and line up. The parent grid needs no row template. --}}
 <article
-    class="card flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
+    class="card row-span-6 grid grid-rows-subgrid gap-y-0 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
     data-testid="course-card"
 >
     <div class="bg-surface-container-high relative h-56 w-full overflow-hidden">
@@ -44,68 +46,64 @@
         </span>
     </div>
 
-    <div class="flex flex-grow flex-col p-6">
-        <{{ $headingLevel }} class="text-on-surface mb-2 text-[20px] leading-[26px] font-bold">
-            {{ $course->name }}
-        </{{ $headingLevel }}>
-        <p class="text-body-sm text-on-surface-variant mb-4 text-justify hyphens-auto">{{ $course->short_description }}</p>
+    <{{ $headingLevel }} class="text-on-surface px-6 pt-6 pb-2 text-[20px] leading-[26px] font-bold">
+        {{ $course->name }}
+    </{{ $headingLevel }}>
+    <p class="text-body-sm text-on-surface-variant px-6 pb-4 text-justify hyphens-auto">{{ $course->short_description }}</p>
 
-        <dl class="border-surface-container text-body-sm space-y-2 border-y py-4">
-            <div class="flex items-center justify-between gap-4">
-                <dt class="text-on-surface-variant flex items-center gap-1.5">
-                    <x-site.icon name="group" class="size-[18px]" />
-                    {{ __('site.common.group') }}:
-                </dt>
-                <dd class="text-on-surface text-right font-semibold">{{ __('site.common.group_value') }}</dd>
-            </div>
-            <div class="flex items-center justify-between gap-4">
-                <dt class="text-on-surface-variant flex items-center gap-1.5">
-                    <x-site.icon name="payments" class="size-[18px]" />
-                    {{ __('site.common.price') }}:
-                </dt>
-                <dd class="font-heading text-headline-sm text-primary text-right font-bold">
-                    {{ Number::currency((float) $course->price, 'EUR', 'sk', 0) }}
-                </dd>
-            </div>
-        </dl>
-
-        @if ($bundle->isBundled($course))
-            {{-- Bundle of two workshops: the partner workshop, the joint price and the price of the second one. --}}
-            <div
-                class="border-primary/40 bg-primary/5 mt-3 flex flex-col gap-1 rounded-lg border border-dashed px-3 py-2.5 text-[12px] leading-[17px]"
-                data-testid="course-bundle-note"
-            >
-                <p class="text-on-surface">
-                    {{-- Partner workshop on the first line, the prices always on the second (same wrapping on both cards). --}}
-                    <span
-                        class="block"
-                        >{{ __('site.bundle.card_with', ['course' => $bundle->partnerCourse($course)?->name]) }}</span
-                    >
-                    {{ __('site.bundle.card_together') }}
-                    <span class="whitespace-nowrap">
-                        <span class="font-heading text-primary font-bold">
-                            {{ Number::currency($bundle->bundlePrice(), 'EUR', 'sk', 0) }}
-                        </span>
-                        <s class="text-on-surface-variant">
-                            {{ Number::currency($bundle->regularPrice(), 'EUR', 'sk', 0) }}
-                        </s>
-                    </span>
-                </p>
-                <p class="text-on-surface-variant">
-                    {{ __('site.bundle.card_later', ['price' => Number::currency((float) $bundle->discountedPrice($course), 'EUR', 'sk', 0)]) }}
-                </p>
-            </div>
-        @endif
-
-        {{-- The details follow the description; only the button sits at the bottom so the buttons line up. --}}
-        <div class="mt-auto pt-6">
-            <a
-                href="{{ route('booking.create', ['workshop' => $course->slug]) }}#rezervacia"
-                class="btn-primary w-full"
-            >
-                {{ __('site.common.book_course') }}
-                <x-site.icon name="arrow_forward" class="size-[18px]" />
-            </a>
+    <dl class="border-surface-container text-body-sm mx-6 space-y-2 self-start border-y py-4">
+        <div class="flex items-center justify-between gap-4">
+            <dt class="text-on-surface-variant flex items-center gap-1.5">
+                <x-site.icon name="group" class="size-[18px]" />
+                {{ __('site.common.group') }}:
+            </dt>
+            <dd class="text-on-surface text-right font-semibold">{{ __('site.common.group_value') }}</dd>
         </div>
+        <div class="flex items-center justify-between gap-4">
+            <dt class="text-on-surface-variant flex items-center gap-1.5">
+                <x-site.icon name="payments" class="size-[18px]" />
+                {{ __('site.common.price') }}:
+            </dt>
+            <dd class="font-heading text-headline-sm text-primary text-right font-bold">
+                {{ Number::currency((float) $course->price, 'EUR', 'sk', 0) }}
+            </dd>
+        </div>
+    </dl>
+
+    @if ($bundle->isBundled($course))
+        {{-- Bundle of two workshops: the partner workshop, the joint price and the price of the second one. --}}
+        <div
+            class="border-primary/40 bg-primary/5 mx-6 mt-3 flex flex-col gap-1 self-start rounded-lg border border-dashed px-3 py-2.5 text-[12px] leading-[17px]"
+            data-testid="course-bundle-note"
+        >
+            <p class="text-on-surface">
+                {{-- Partner workshop on the first line, the prices always on the second (same wrapping on both cards). --}}
+                <span
+                    class="block"
+                    >{{ __('site.bundle.card_with', ['course' => $bundle->partnerCourse($course)?->name]) }}</span
+                >
+                {{ __('site.bundle.card_together') }}
+                <span class="whitespace-nowrap">
+                    <span class="font-heading text-primary font-bold">
+                        {{ Number::currency($bundle->bundlePrice(), 'EUR', 'sk', 0) }}
+                    </span>
+                    <s class="text-on-surface-variant">
+                        {{ Number::currency($bundle->regularPrice(), 'EUR', 'sk', 0) }}
+                    </s>
+                </span>
+            </p>
+            <p class="text-on-surface-variant">
+                {{ __('site.bundle.card_later', ['price' => Number::currency((float) $bundle->discountedPrice($course), 'EUR', 'sk', 0)]) }}
+            </p>
+        </div>
+    @else
+        <div></div>
+    @endif
+
+    <div class="self-end p-6">
+        <a href="{{ route('booking.create', ['workshop' => $course->slug]) }}#rezervacia" class="btn-primary w-full">
+            {{ __('site.common.book_course') }}
+            <x-site.icon name="arrow_forward" class="size-[18px]" />
+        </a>
     </div>
 </article>

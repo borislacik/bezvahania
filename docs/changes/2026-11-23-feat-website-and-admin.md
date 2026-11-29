@@ -254,6 +254,11 @@ krátky popis sa volá „Text na karte workshopu“. Text karty má `text-justi
 `lang="sk"`). Rozhodnutie v [ADR 0008](../adr/0008-no-workshop-detail-pages.md), upravené CLAUDE.md,
 `docs/decisions.md`, `docs/architecture.md`.
 
+Následne: text prvej karty „…defibrilátora AED a správny postup…“ (seeder aj lokálna DB). Bloky kariet sú zarovnané:
+karta je `grid grid-rows-subgrid row-span-6` (fotka, názov, text, údaje, rámik balíka, tlačidlo) v mriežke sekcie
+Workshopy, takže rovnaké bloky susedných kariet majú rovnakú výšku; karta bez balíka má prázdny riadok. Browser test
+`lines up the blocks of the workshop cards on desktop`.
+
 ### Vzorový formulár na odstúpenie od zmluvy (26. 11. 2026)
 - Nová právna stránka **Odstúpenie od zmluvy** (`/odstupenie-od-zmluvy`, route `legal.withdrawal`, kľúč `withdrawal`):
   krátky úvod (odkaz na článok 8 obchodných podmienok, použitie formulára nie je povinné) a vzorový formulár v znení

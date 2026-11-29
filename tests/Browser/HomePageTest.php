@@ -174,3 +174,17 @@ it('switches the instructor photos with the dots', function () {
     expect($page->script($visible))->toBe(2);
     $page->assertNoJavaScriptErrors();
 });
+
+it('lines up the blocks of the workshop cards on desktop', function () {
+    $page = visit('/')->resize(1366, 900);
+
+    $tops = $page->script(<<<'JS'
+        () => [...document.querySelectorAll('[data-testid="course-card"]')].map((card) => [...card.children]
+            .map((block) => Math.round(block.getBoundingClientRect().top - card.getBoundingClientRect().top)))
+        JS);
+
+    expect($tops)->toHaveCount(3)
+        ->and(array_column($tops, 3))->each->toBe($tops[0][3])
+        ->and(array_column($tops, 5))->each->toBe($tops[0][5]);
+    $page->assertNoJavaScriptErrors();
+});

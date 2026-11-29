@@ -33,7 +33,7 @@ class ContentSeeder extends Seeder
                 'slug' => 'kpr-a-aed',
                 'name' => 'KPR a záchrana života s AED',
                 'badge' => 'Kľúčový',
-                'short_description' => 'Okamžitá reakcia pri náhlej zástave obehu. Nácvik kvalitných kompresií hrudníka, bezpečné použitie defibrilátora AED, správny postup podľa najnovších odporúčaní Európskej resuscitačnej rady.',
+                'short_description' => 'Okamžitá reakcia pri náhlej zástave obehu. Nácvik kvalitných kompresií hrudníka, bezpečné použitie defibrilátora AED a správny postup podľa najnovších odporúčaní Európskej resuscitačnej rady.',
                 'description' => '<p>Workshop zameraný na situácie, pri ktorých rozhodujú prvé minúty: náhla zástava srdca, bezvedomie a dusenie.</p><ul><li>rozpoznanie zástavy srdca a privolanie pomoci</li><li>kompresie hrudníka na figurínach so spätnou väzbou (hĺbka a frekvencia)</li><li>bezpečné použitie defibrilátora AED</li><li>dusenie u dospelých a detí (Heimlichov manéver)</li><li>zotavovacia poloha</li></ul>',
                 'duration_label' => 'cca 2 hodiny',
                 'equipment' => 'KPR figuríny, cvičný AED, resuscitačné rúška',
