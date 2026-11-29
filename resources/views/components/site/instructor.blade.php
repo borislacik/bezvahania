@@ -107,22 +107,12 @@
         @endif
 
         @if ($member->bio)
-            <div class="text-body-md text-on-surface-variant space-y-3">{!! nl2br(e($member->bio)) !!}</div>
+            {{-- Each line of the bio (admin textarea) is one paragraph. --}}
+            <div class="text-body-md text-on-surface-variant space-y-3" data-testid="instructor-bio">
+                @foreach (preg_split('/\R+/', trim($member->bio)) ?: [] as $paragraph)
+                    <p>{{ $paragraph }}</p>
+                @endforeach
+            </div>
         @endif
-
-        <ul class="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-3">
-            @foreach (__('site.home.instructor_credentials') as $credential)
-                <li class="bg-surface-container-lowest flex items-start gap-3 rounded-xl p-4 shadow-sm">
-                    <x-site.icon :name="$credential['icon']" class="text-primary size-[22px]" />
-                    <span>
-                        <span
-                            class="font-heading text-label-lg text-on-surface block font-bold"
-                            >{{ $credential['title'] }}</span
-                        >
-                        <span class="text-body-sm text-on-surface-variant">{{ $credential['text'] }}</span>
-                    </span>
-                </li>
-            @endforeach
-        </ul>
     </div>
 </div>

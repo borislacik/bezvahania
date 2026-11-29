@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Sekcia lektora: bez troch kartičiek (osvedčenie, prax z terénu, prednemocničná starostlivosť); každý riadok popisu lektora je samostatný odsek.
 - Citát lektora: „…ktorí sú pri postihnutom od začiatku.“
 - Nové texty troch pilierov na úvodnej stránke (odbornosť, praktický nácvik, komfort domova).
 - Úvodný text (hero) už neuvádza „(najviac 4 osoby)“.

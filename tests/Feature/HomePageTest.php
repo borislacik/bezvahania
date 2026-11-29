@@ -112,3 +112,13 @@ it('shows the workshop cards with a justified text and without the equipment row
         ->assertDontSee('Vybavenie:')
         ->assertDontSee($course->equipment);
 });
+
+it('shows the instructor bio as paragraphs without the credential cards', function () {
+    TeamMember::query()->sole()->update(['bio' => "Prvý odsek.\nDruhý odsek."]);
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSeeInOrder(['<p>Prvý odsek.</p>', '<p>Druhý odsek.</p>'], escape: false)
+        ->assertDontSee('Prax z terénu')
+        ->assertDontSee('Prednemocničná starostlivosť');
+});

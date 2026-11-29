@@ -103,12 +103,6 @@ return [
         'instructor_photo_show' => 'Zobraziť fotku :number',
         'instructor_badge_label' => 'Aktívna služba',
         'instructor_badge_value' => '9+ rokov zásahov',
-        'instructor_credentials' => [
-            ['icon' => 'workspace_premium', 'title' => 'Osvedčenie pre každého', 'text' => 'Potvrdenie o absolvovaní workshopu'],
-            ['icon' => 'emergency', 'title' => 'Prax z terénu', 'text' => 'Denný kontakt so zásahmi'],
-            ['icon' => 'cardiology', 'title' => 'Prednemocničná starostlivosť', 'text' => 'Postupy podľa ERC'],
-        ],
-
         'testimonials_eyebrow' => 'Skúsenosti absolventov',
         'testimonials_title' => 'Čo hovoria tí, ktorí už trénovali doma',
         'testimonials_page' => 'Zobraziť skúsenosti :page',
