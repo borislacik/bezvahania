@@ -45,7 +45,7 @@
     </div>
 
     <div class="flex flex-grow flex-col p-6">
-        <{{ $headingLevel }} class="text-headline-md text-on-surface mb-2 font-bold">
+        <{{ $headingLevel }} class="text-on-surface mb-2 text-[20px] leading-[26px] font-bold">
             <a href="{{ route('workshops.show', $course) }}" class="hover:text-primary">{{ $course->name }}</a>
         </{{ $headingLevel }}>
         <p class="text-body-sm text-on-surface-variant mb-4">{{ $course->short_description }}</p>
@@ -81,12 +81,16 @@
         @if ($bundle->isBundled($course))
             {{-- Bundle of two workshops: the partner workshop, the joint price and the price of the second one. --}}
             <div
-                class="border-primary/40 bg-primary/5 text-body-sm mt-3 flex flex-col gap-1 rounded-lg border border-dashed px-3 py-2.5"
+                class="border-primary/40 bg-primary/5 mt-3 flex flex-col gap-1 rounded-lg border border-dashed px-3 py-2.5 text-[12px] leading-[17px]"
                 data-testid="course-bundle-note"
             >
                 <p class="text-on-surface">
-                    {{ __('site.bundle.card_with', ['course' => $bundle->partnerCourse($course)?->name]) }}
-                    {{-- Both prices wrap together. --}}
+                    {{-- Partner workshop on the first line, the prices always on the second (same wrapping on both cards). --}}
+                    <span
+                        class="block"
+                        >{{ __('site.bundle.card_with', ['course' => $bundle->partnerCourse($course)?->name]) }}</span
+                    >
+                    {{ __('site.bundle.card_together') }}
                     <span class="whitespace-nowrap">
                         <span class="font-heading text-primary font-bold">
                             {{ Number::currency($bundle->bundlePrice(), 'EUR', 'sk', 0) }}

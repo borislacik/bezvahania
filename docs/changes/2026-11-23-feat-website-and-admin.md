@@ -232,7 +232,9 @@ workshopu). `saving()` sa odstránilo.
 cestách“ (seeder, FAQ, bod 4.3 obchodných podmienok, lokálna DB; adresa `/workshopy/prva-pomoc-doma-a-na-cestach` sa
 nemení). Na kartách workshopov už údaje nemajú `mt-auto` – sú hneď pod popisom a na spodok karty sa zarovnáva iba
 tlačidlo, takže karta taktickej prvej pomoci (bez rámika balíka) nemá prázdne miesto nad údajmi. Obe ceny v rámiku sa
-zalamujú spolu.
+zalamujú spolu. Názvy workshopov na kartách majú 20 px (predtým 22 px), aby sa „Prvá pomoc doma a na cestách“ zmestila
+do jedného riadku; text v rámiku balíka má 12 px a druhý workshop je vždy na samostatnom riadku, takže sa text na
+oboch kartách zalamuje rovnako.
 
 ### Vzorový formulár na odstúpenie od zmluvy (26. 11. 2026)
 - Nová právna stránka **Odstúpenie od zmluvy** (`/odstupenie-od-zmluvy`, route `legal.withdrawal`, kľúč `withdrawal`):
