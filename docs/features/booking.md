@@ -96,7 +96,7 @@ Lokálne ich zachytáva Mailpit (http://localhost:8025), frontu spracúva služb
   prepočítaných rezervácií. Zákazníkovi sa o zmene ceny e-mail neposiela – dohodne sa individuálne.
 - Admin: v detaile rezervácie riadok **Balík** s odkazom na druhú rezerváciu, v tabuľke pri cene „balíková cena“,
   v exporte CSV stĺpec Balík; **cenu rezervácie môže upraviť** (napr. balík pri inom e-maile, individuálna dohoda).
-- Web: box „Kompletná pripravenosť“ pod workshopmi na úvode (`#balik`), poznámka na kartách a v detaile kurzov,
+- Web: na kartách oboch workshopov štítok „V balíku −100 €“ na obrázku a čiarkovaný rámik „Kombinujte a ušetrite“ (spoločná cena, prečiarknutá súčtová cena, úspora, cena druhého workshopu), poznámka v detaile kurzov,
   poznámka pri cene vo formulári, ponuka druhého workshopu na potvrdzovacej stránke a v e-maile, otázka v FAQ,
   bod 4.3 obchodných podmienok, zmienka v ochrane osobných údajov (bod 3.1). Storno poplatok sa počíta zo skutočnej ceny.
 - Pri zmene cien treba upraviť aj texty s pevnými sumami: otázku v FAQ (`ContentSeeder`, admin) a bod 4.3 obchodných podmienok.

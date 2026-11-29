@@ -216,10 +216,15 @@ druhý vráti na 200 €, storno poplatok zo skutočnej ceny, taktická prvá po
 
 Riešenie: `App\Support\BundlePricing` (výber dvoch kurzov `courses.is_bundled`, cena `bundle_price` v nastaveniach,
 hľadanie partnerskej rezervácie), väzba `bookings.bundle_booking_id`, prepočet v `CancelBooking`. Zvažované a
-zamietnuté: zľavový kód (zákazník by ho musel mať a zadať) a políčko vo formulári (používateľ nechcel). Box balíka je
-na úvode mimo bloku so spomaleným skrolovaním, aby jeho výška nemenila kotvy. Verzia súhlasu `2026-11-28` (zmena
-obchodných podmienok a ochrany údajov). Podrobnosti v [features/booking.md](../features/booking.md).
+zamietnuté: zľavový kód (zákazník by ho musel mať a zadať) a políčko vo formulári (používateľ nechcel). Verzia
+súhlasu `2026-11-28` (zmena obchodných podmienok a ochrany údajov). Podrobnosti v
+[features/booking.md](../features/booking.md).
 README: bez zmeny – žiadne nové príkazy ani `.env` premenné.
+
+29. 11. 2026: samostatný box balíka pod workshopmi na úvode používateľ zrušil. Balík sa namiesto neho ukazuje priamo
+na kartách oboch workshopov: štítok „V balíku −100 €“ na obrázku a čiarkovaný rámik „Kombinujte a ušetrite“ so
+spoločnou cenou, prečiarknutou súčtovou cenou, úsporou a cenou druhého workshopu (`BundlePricing::regularPrice()`,
+`saving()`).
 
 ### Vzorový formulár na odstúpenie od zmluvy (26. 11. 2026)
 - Nová právna stránka **Odstúpenie od zmluvy** (`/odstupenie-od-zmluvy`, route `legal.withdrawal`, kľúč `withdrawal`):
