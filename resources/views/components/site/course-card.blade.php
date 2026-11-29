@@ -50,7 +50,7 @@
         </{{ $headingLevel }}>
         <p class="text-body-sm text-on-surface-variant mb-4">{{ $course->short_description }}</p>
 
-        <dl class="border-surface-container text-body-sm mt-auto space-y-2 border-y py-4">
+        <dl class="border-surface-container text-body-sm space-y-2 border-y py-4">
             <div class="flex items-center justify-between gap-4">
                 <dt class="text-on-surface-variant flex items-center gap-1.5">
                     <x-site.icon name="group" class="size-[18px]" />
@@ -86,12 +86,15 @@
             >
                 <p class="text-on-surface">
                     {{ __('site.bundle.card_with', ['course' => $bundle->partnerCourse($course)?->name]) }}
-                    <span class="font-heading text-primary font-bold whitespace-nowrap">
-                        {{ Number::currency($bundle->bundlePrice(), 'EUR', 'sk', 0) }}
+                    {{-- Both prices wrap together. --}}
+                    <span class="whitespace-nowrap">
+                        <span class="font-heading text-primary font-bold">
+                            {{ Number::currency($bundle->bundlePrice(), 'EUR', 'sk', 0) }}
+                        </span>
+                        <s class="text-on-surface-variant">
+                            {{ Number::currency($bundle->regularPrice(), 'EUR', 'sk', 0) }}
+                        </s>
                     </span>
-                    <s class="text-on-surface-variant whitespace-nowrap">
-                        {{ Number::currency($bundle->regularPrice(), 'EUR', 'sk', 0) }}
-                    </s>
                 </p>
                 <p class="text-on-surface-variant">
                     {{ __('site.bundle.card_later', ['price' => Number::currency((float) $bundle->discountedPrice($course), 'EUR', 'sk', 0)]) }}
@@ -99,12 +102,15 @@
             </div>
         @endif
 
-        <a
-            href="{{ route('booking.create', ['workshop' => $course->slug]) }}#rezervacia"
-            class="btn-primary mt-6 w-full"
-        >
-            {{ __('site.common.book_course') }}
-            <x-site.icon name="arrow_forward" class="size-[18px]" />
-        </a>
+        {{-- The details follow the description; only the button sits at the bottom so the buttons line up. --}}
+        <div class="mt-auto pt-6">
+            <a
+                href="{{ route('booking.create', ['workshop' => $course->slug]) }}#rezervacia"
+                class="btn-primary w-full"
+            >
+                {{ __('site.common.book_course') }}
+                <x-site.icon name="arrow_forward" class="size-[18px]" />
+            </a>
+        </div>
     </div>
 </article>

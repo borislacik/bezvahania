@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
 /**
- * Bundle of two workshops (KPR + civilná prvá pomoc) for a joint price (setting `bundle_price`).
+ * Bundle of two workshops (KPR + prvá pomoc doma a na cestách) for a joint price (setting `bundle_price`).
  *
  * The first booking of a bundled course costs the standard price, the booking of the other bundled
  * course by the same contact (e-mail or phone) costs the rest of the bundle price. The order and the

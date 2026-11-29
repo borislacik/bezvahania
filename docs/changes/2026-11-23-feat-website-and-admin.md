@@ -228,6 +228,12 @@ spoločnou cenou, prečiarknutou súčtovou cenou, úsporou a cenou druhého wor
 ušetrite“, slova „namiesto“ a odznaku úspory; rámik je menší (text, cena 300 € s prečiarknutými 400 € a cena druhého
 workshopu). `saving()` sa odstránilo.
 
+Ďalšia úprava v ten istý deň: workshop „Civilná prvá pomoc doma a na cestách“ premenovaný na „Prvá pomoc doma a na
+cestách“ (seeder, FAQ, bod 4.3 obchodných podmienok, lokálna DB; adresa `/workshopy/prva-pomoc-doma-a-na-cestach` sa
+nemení). Na kartách workshopov už údaje nemajú `mt-auto` – sú hneď pod popisom a na spodok karty sa zarovnáva iba
+tlačidlo, takže karta taktickej prvej pomoci (bez rámika balíka) nemá prázdne miesto nad údajmi. Obe ceny v rámiku sa
+zalamujú spolu.
+
 ### Vzorový formulár na odstúpenie od zmluvy (26. 11. 2026)
 - Nová právna stránka **Odstúpenie od zmluvy** (`/odstupenie-od-zmluvy`, route `legal.withdrawal`, kľúč `withdrawal`):
   krátky úvod (odkaz na článok 8 obchodných podmienok, použitie formulára nie je povinné) a vzorový formulár v znení

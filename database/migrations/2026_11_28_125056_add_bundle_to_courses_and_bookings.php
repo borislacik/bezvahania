@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Bundle pricing (KPR + civilná prvá pomoc): the two bundled courses and the link between
+ * Bundle pricing (KPR + prvá pomoc doma a na cestách): the two bundled courses and the link between
  * a bundle-priced booking and the earlier booking of the other bundled course.
  */
 return new class extends Migration

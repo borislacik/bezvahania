@@ -82,7 +82,7 @@ Lokálne ich zachytáva Mailpit (http://localhost:8025), frontu spracúva služb
   Pri zmene podmienok treba upraviť aj texty v `lang/sk/booking.php`, `lang/sk/mail.php` a otázku v `ContentSeeder`.
 
 ## Balík workshopov (`App\Support\BundlePricing`)
-- Dva workshopy označené v admine ako **Súčasť balíka** (KPR a AED + Civilná prvá pomoc) stoja spolu **cenu balíka**
+- Dva workshopy označené v admine ako **Súčasť balíka** (KPR a AED + Prvá pomoc doma a na cestách) stoja spolu **cenu balíka**
   (nastavenie `bundle_price`, predvolene 300 €, admin: Kontakt a prevádzkovateľ → Rezervácie). Balík funguje iba pri
   presne dvoch aktívnych kurzoch v balíku; taktická prvá pomoc v ňom nie je.
 - Prvý workshop stojí štandardnú cenu, druhý rozdiel do ceny balíka (300 − 200 = 100 €). Nárok sa overí automaticky
