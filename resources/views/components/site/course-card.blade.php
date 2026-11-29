@@ -27,16 +27,6 @@
             </div>
         @endif
 
-        @if ($bundle->isBundled($course))
-            <span
-                class="font-heading text-label-badge bg-primary-container text-on-primary absolute top-4 right-4 flex items-center gap-1 rounded-full px-2.5 py-1 font-bold uppercase shadow-sm"
-                data-testid="course-bundle-badge"
-            >
-                <x-site.icon name="verified" class="size-3.5" />
-                {{ __('site.bundle.card_badge', ['amount' => Number::currency($bundle->saving(), 'EUR', 'sk', 0)]) }}
-            </span>
-        @endif
-
         @if ($course->badge)
             {{-- Quiet frosted label like "Živý nácvik" in the hero: red stays reserved for the booking buttons. --}}
             <span
@@ -89,32 +79,21 @@
         </dl>
 
         @if ($bundle->isBundled($course))
-            {{-- Bundle of two workshops: the joint price, the saving and the partner workshop. --}}
+            {{-- Bundle of two workshops: the partner workshop, the joint price and the price of the second one. --}}
             <div
-                class="border-primary/40 bg-primary/5 mt-4 flex flex-col gap-1.5 rounded-xl border-2 border-dashed p-4"
+                class="border-primary/40 bg-primary/5 text-body-sm mt-3 flex flex-col gap-1 rounded-lg border border-dashed px-3 py-2.5"
                 data-testid="course-bundle-note"
             >
-                <span class="font-heading text-label-badge text-primary flex items-center gap-1.5 font-bold uppercase">
-                    <x-site.icon name="verified" class="size-4 shrink-0" />
-                    {{ __('site.bundle.card_label') }}
-                </span>
-                <p class="text-body-sm text-on-surface">
+                <p class="text-on-surface">
                     {{ __('site.bundle.card_with', ['course' => $bundle->partnerCourse($course)?->name]) }}
-                </p>
-                <p class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                    <span class="font-heading text-headline-md text-primary font-bold">
+                    <span class="font-heading text-primary font-bold whitespace-nowrap">
                         {{ Number::currency($bundle->bundlePrice(), 'EUR', 'sk', 0) }}
                     </span>
-                    <span class="text-body-sm text-on-surface-variant">
-                        {!! __('site.bundle.card_regular', ['price' => '<s>'.e(Number::currency($bundle->regularPrice(), 'EUR', 'sk', 0)).'</s>']) !!}
-                    </span>
-                    <span
-                        class="font-heading text-label-badge bg-primary-container text-on-primary rounded-full px-2.5 py-0.5 font-bold uppercase"
-                    >
-                        {{ __('site.bundle.card_saving', ['amount' => Number::currency($bundle->saving(), 'EUR', 'sk', 0)]) }}
-                    </span>
+                    <s class="text-on-surface-variant whitespace-nowrap">
+                        {{ Number::currency($bundle->regularPrice(), 'EUR', 'sk', 0) }}
+                    </s>
                 </p>
-                <p class="text-body-sm text-on-surface-variant">
+                <p class="text-on-surface-variant">
                     {{ __('site.bundle.card_later', ['price' => Number::currency((float) $bundle->discountedPrice($course), 'EUR', 'sk', 0)]) }}
                 </p>
             </div>

@@ -224,7 +224,9 @@ README: bez zmeny – žiadne nové príkazy ani `.env` premenné.
 29. 11. 2026: samostatný box balíka pod workshopmi na úvode používateľ zrušil. Balík sa namiesto neho ukazuje priamo
 na kartách oboch workshopov: štítok „V balíku −100 €“ na obrázku a čiarkovaný rámik „Kombinujte a ušetrite“ so
 spoločnou cenou, prečiarknutou súčtovou cenou, úsporou a cenou druhého workshopu (`BundlePricing::regularPrice()`,
-`saving()`).
+`saving()`). V ten istý deň na želanie používateľa zjednodušené: bez štítku na fotke, bez nadpisu „Kombinujte a
+ušetrite“, slova „namiesto“ a odznaku úspory; rámik je menší (text, cena 300 € s prečiarknutými 400 € a cena druhého
+workshopu). `saving()` sa odstránilo.
 
 ### Vzorový formulár na odstúpenie od zmluvy (26. 11. 2026)
 - Nová právna stránka **Odstúpenie od zmluvy** (`/odstupenie-od-zmluvy`, route `legal.withdrawal`, kľúč `withdrawal`):

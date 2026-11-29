@@ -206,13 +206,10 @@ it('presents the bundle on the course cards, workshop detail and booking form', 
         ->assertDontSee('data-testid="bundle-offer"', escape: false)
         ->assertSee(__('site.bundle.card_with', ['course' => 'Civilná prvá pomoc']))
         ->assertSee(__('site.bundle.card_with', ['course' => 'KPR a AED']))
-        ->assertSee('<s>'.bundleEur(400).'</s>', escape: false)
-        ->assertSee(__('site.bundle.card_saving', ['amount' => bundleEur(100)]))
-        ->assertSee(__('site.bundle.card_badge', ['amount' => bundleEur(100)]))
+        ->assertSeeInOrder([bundleEur(300), bundleEur(400), __('site.bundle.card_later', ['price' => bundleEur(100)])])
         ->getContent();
 
-    expect(substr_count($html, 'data-testid="course-bundle-note"'))->toBe(2)
-        ->and(substr_count($html, 'data-testid="course-bundle-badge"'))->toBe(2);
+    expect(substr_count($html, 'data-testid="course-bundle-note"'))->toBe(2);
 
     $this->get(route('workshops.show', $this->civil))
         ->assertOk()
@@ -232,6 +229,5 @@ it('hides the bundle when it is not set up', function () {
 
     $this->get(route('home'))
         ->assertOk()
-        ->assertDontSee('data-testid="course-bundle-badge"', escape: false)
         ->assertDontSee('data-testid="course-bundle-note"', escape: false);
 });

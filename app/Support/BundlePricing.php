@@ -64,14 +64,6 @@ final class BundlePricing
     }
 
     /**
-     * How much the customer saves with the bundle.
-     */
-    public function saving(): float
-    {
-        return max(0.0, $this->regularPrice() - $this->bundlePrice());
-    }
-
-    /**
      * Price of the course when the other bundled course is already booked or attended.
      */
     public function discountedPrice(Course $course): ?float

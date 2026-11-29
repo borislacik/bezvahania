@@ -129,11 +129,7 @@ return [
     ],
 
     'bundle' => [
-        'card_badge' => 'V balíku −:amount',
-        'card_label' => 'Kombinujte a ušetrite',
         'card_with' => 'S workshopom „:course“ zaplatíte za oba spolu',
-        'card_regular' => 'namiesto :price',
-        'card_saving' => 'ušetríte :amount',
         'card_later' => 'Druhý workshop môžete absolvovať aj neskôr – stojí už len :price.',
         'detail_label' => 'Balík',
         'detail_value' => 'S workshopom „:course“ spolu za :price – druhý workshop za :second_price',
