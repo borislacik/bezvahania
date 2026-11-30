@@ -5,16 +5,20 @@ namespace App\Http\Controllers;
 use App\Actions\Bookings\CreateBooking;
 use App\Enums\TimeSlot;
 use App\Exceptions\SlotUnavailableException;
+use App\Http\Requests\BookingPriceRequest;
 use App\Http\Requests\StoreBookingRequest;
 use App\Models\Booking;
 use App\Models\Course;
 use App\Models\Page;
 use App\Support\Availability;
+use App\Support\BundlePricing;
 use App\Support\Seo;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Number;
 
 class BookingController extends Controller
 {
@@ -29,6 +33,19 @@ class BookingController extends Controller
             'courses' => $courses,
             'selectedCourse' => $selectedCourse,
             'slots' => TimeSlot::cases(),
+        ]);
+    }
+
+    /**
+     * Bundle prices for the contact typed in the booking form, so the customer sees them before sending.
+     * Returns only formatted prices (no booking details); rate limited (AppServiceProvider).
+     */
+    public function price(BookingPriceRequest $request, BundlePricing $bundlePricing): JsonResponse
+    {
+        $discounts = $bundlePricing->discountsFor($request->contactEmail(), $request->contactPhone());
+
+        return response()->json([
+            'prices' => array_map(fn (float $price): string => Number::currency($price, 'EUR', 'sk', 0), $discounts),
         ]);
     }
 

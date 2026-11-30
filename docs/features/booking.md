@@ -100,3 +100,8 @@ Lokálne ich zachytáva Mailpit (http://localhost:8025), frontu spracúva služb
   poznámka pri cene vo formulári, ponuka druhého workshopu na potvrdzovacej stránke a v e-maile, otázka v FAQ,
   bod 4.3 obchodných podmienok, zmienka v ochrane osobných údajov (bod 3.1). Storno poplatok sa počíta zo skutočnej ceny.
 - Pri zmene cien treba upraviť aj texty s pevnými sumami: otázku v FAQ (`ContentSeeder`, admin) a bod 4.3 obchodných podmienok.
+- Balíková cena vo formulári ešte pred odoslaním: po vyplnení e-mailu alebo telefónu (udalosť `change`) sa formulár
+  opýta `POST /rezervacia/cena` (`booking.price`, `BundlePricing::discountsFor()`), ceny pri workshopoch aj v súhrne sa
+  zmenia na balíkové a pribudne „balíková cena“. Odpoveď obsahuje iba ceny (žiadne údaje o rezervácii), neplatný
+  e-mail či telefón sa ignoruje, limit 10 dopytov za minútu na IP (`booking-price`). Cena sa pri uložení rezervácie
+  vždy počíta znova (`CreateBooking`).

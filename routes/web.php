@@ -28,6 +28,9 @@ Route::domain(config('app.domain'))->group(function (): void {
     Route::post('/rezervacia', [BookingController::class, 'store'])
         ->middleware('throttle:bookings')
         ->name('booking.store');
+    Route::post('/rezervacia/cena', [BookingController::class, 'price'])
+        ->middleware('throttle:booking-price')
+        ->name('booking.price');
     Route::get('/rezervacia/{booking:reference}', [BookingController::class, 'show'])
         ->middleware('signed')
         ->name('booking.show');

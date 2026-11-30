@@ -71,3 +71,19 @@ it('switches to the next month', function () {
         ->assertVisible('[data-month="2026-12"]')
         ->assertPresent('label[data-date="2026-12-15"]');
 });
+
+it('shows the bundle price as soon as a known contact is typed', function () {
+    $civil = Course::query()->where('slug', 'prva-pomoc-doma-a-na-cestach')->sole();
+    Booking::factory()->for($civil)->create(['email' => 'jana@example.com', 'date' => '2026-12-10']);
+
+    $page = visit('/rezervacia?workshop=kpr-a-aed')
+        ->click('[data-cookie-reject]')
+        ->assertSeeIn('[data-testid="booking-summary-price"]', '200 €')
+        ->type('email', 'jana@example.com')
+        ->click('[name="contact_name"]');
+
+    $page->wait(1);
+    $page->assertSeeIn('[data-testid="booking-summary-price"]', '100 €')
+        ->assertVisible('[data-testid="booking-summary-bundle"]')
+        ->assertNoJavaScriptErrors();
+});

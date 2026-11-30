@@ -74,6 +74,24 @@ final class BundlePricing
     }
 
     /**
+     * Bundle prices the contact would get now, by course ID (only the courses where the price is lower).
+     *
+     * @return array<int, float>
+     */
+    public function discountsFor(string $email, string $phone): array
+    {
+        $discounts = [];
+
+        foreach ($this->courses() as $course) {
+            if ($this->findPartnerBooking($course, $email, $phone) !== null) {
+                $discounts[$course->id] = (float) $this->discountedPrice($course);
+            }
+        }
+
+        return $discounts;
+    }
+
+    /**
      * A booking of the other bundled course by the same contact that is not yet part of a bundle.
      */
     public function findPartnerBooking(Course $course, string $email, string $phone, ?Booking $except = null): ?Booking

@@ -223,3 +223,27 @@ it('hides the bundle when it is not set up', function () {
         ->assertOk()
         ->assertDontSee('data-testid="course-bundle-note"', escape: false);
 });
+
+it('tells the booking form the bundle price of a known contact, and nothing else', function () {
+    bundleBooking($this->civil);
+
+    $this->postJson(route('booking.price'), ['email' => 'JANA@example.com', 'phone' => ''])
+        ->assertOk()
+        ->assertExactJson(['prices' => [(string) $this->cpr->id => bundleEur(100)]]);
+
+    $this->postJson(route('booking.price'), ['email' => '', 'phone' => '0905 111 222'])
+        ->assertOk()
+        ->assertExactJson(['prices' => [(string) $this->cpr->id => bundleEur(100)]]);
+
+    $this->postJson(route('booking.price'), ['email' => 'iny@example.com', 'phone' => 'nie je telefon'])
+        ->assertOk()
+        ->assertExactJson(['prices' => []]);
+});
+
+it('limits how often the bundle price can be checked', function () {
+    foreach (range(1, 10) as $attempt) {
+        $this->postJson(route('booking.price'), ['email' => "x{$attempt}@example.com"])->assertOk();
+    }
+
+    $this->postJson(route('booking.price'), ['email' => 'x11@example.com'])->assertTooManyRequests();
+});

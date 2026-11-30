@@ -2,13 +2,64 @@
  * Booking form: month switch, day + slot selection and the live summary.
  * The form also works without JavaScript (plain radio inputs), this only improves the experience.
  */
-export function bookingForm({ month = 0, date = null, slot = null, course = null, courses = {} } = {}) {
+export function bookingForm({
+    month = 0,
+    date = null,
+    slot = null,
+    course = null,
+    courses = {},
+    priceUrl = null,
+} = {}) {
     return {
         month,
         date,
         slot,
         course,
         courses,
+        priceUrl,
+        bundlePrices: {},
+
+        init() {
+            // A form shown again after a validation error may already contain the contact.
+            this.checkBundlePrice();
+        },
+
+        /**
+         * Asks the server for the bundle price of the typed e-mail or phone (the price is always
+         * recalculated when the booking is saved; this only shows it in advance).
+         */
+        async checkBundlePrice() {
+            const email = this.$root.querySelector('[name="email"]')?.value.trim() ?? '';
+            const phone = this.$root.querySelector('[name="phone"]')?.value.trim() ?? '';
+
+            if (!this.priceUrl || (email === '' && phone === '')) {
+                this.bundlePrices = {};
+                return;
+            }
+
+            try {
+                const response = await fetch(this.priceUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify({
+                        email,
+                        phone,
+                        _token: this.$root.querySelector('[name="_token"]')?.value,
+                    }),
+                });
+                this.bundlePrices = response.ok ? ((await response.json()).prices ?? {}) : {};
+            } catch {
+                this.bundlePrices = {};
+            }
+        },
+
+        priceOf(courseId) {
+            return this.bundlePrices[courseId] ?? this.courses[courseId]?.price ?? null;
+        },
+
+        get hasBundlePrice() {
+            return this.bundlePrices[this.course] !== undefined;
+        },
 
         selectDay(day) {
             if (this.date !== day) {

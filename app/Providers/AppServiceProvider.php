@@ -27,6 +27,8 @@ class AppServiceProvider extends ServiceProvider
         }
 
         RateLimiter::for('bookings', fn (Request $request): Limit => Limit::perMinute(5)->by((string) $request->ip()));
+        // Bundle price check in the booking form: enough for a customer, too few to probe many contacts.
+        RateLimiter::for('booking-price', fn (Request $request): Limit => Limit::perMinute(10)->by((string) $request->ip()));
         RateLimiter::for('contact', fn (Request $request): Limit => Limit::perMinute(3)->by((string) $request->ip()));
 
         // Contact details and operator data (admin settings) for every public view.

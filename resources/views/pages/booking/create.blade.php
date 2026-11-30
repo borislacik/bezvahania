@@ -48,6 +48,7 @@
                     slot: @js(old('time_slot')),
                     course: @js((string) old('course_id', $selectedCourse?->id)),
                     courses: @js($courseMap),
+                    priceUrl: @js(route('booking.price')),
                 })"
                 data-testid="booking-form"
             >
@@ -287,7 +288,13 @@
                                             >{{ $course->name }}</span
                                         >
                                         <span class="text-body-sm text-on-surface-variant">
-                                            {{ Number::currency((float) $course->price, 'EUR', 'sk', 0) }} {{ __('site.common.per_group') }}
+                                            <span
+                                                :class="bundlePrices['{{ $course->id }}'] && 'text-primary font-bold'"
+                                                x-text="priceOf('{{ $course->id }}')"
+                                                data-course-price="{{ $course->id }}"
+                                                >{{ Number::currency((float) $course->price, 'EUR', 'sk', 0) }}</span
+                                            >
+                                            {{ __('site.common.per_group') }}
                                         </span>
                                     </label>
                                 @endforeach
@@ -320,6 +327,7 @@
                                     <x-site.field
                                         name="phone"
                                         type="tel"
+                                        x-on:change="checkBundlePrice()"
                                         :label="__('booking.fields.phone')"
                                         :placeholder="__('booking.placeholders.phone')"
                                         autocomplete="tel"
@@ -328,6 +336,7 @@
                                     <x-site.field
                                         name="email"
                                         type="email"
+                                        x-on:change="checkBundlePrice()"
                                         :label="__('booking.fields.email')"
                                         :placeholder="__('booking.placeholders.email')"
                                         autocomplete="email"
@@ -479,17 +488,27 @@
                                         class="border-surface-container mt-2 flex items-center justify-between gap-4 border-t pt-2"
                                     >
                                         <dt class="text-on-surface-variant">{{ __('booking.summary.price') }}:</dt>
-                                        <dd
-                                            class="font-heading text-headline-md text-primary font-bold"
-                                            x-text="selectedCourse?.price ?? '—'"
-                                        >
-                                            {{ $selectedCourse ? Number::currency((float) $selectedCourse->price, 'EUR', 'sk', 0) : '—' }}
+                                        <dd class="text-right">
+                                            <span
+                                                class="font-heading text-headline-md text-primary block font-bold"
+                                                x-text="priceOf(course) ?? '—'"
+                                                data-testid="booking-summary-price"
+                                            >
+                                                {{ $selectedCourse ? Number::currency((float) $selectedCourse->price, 'EUR', 'sk', 0) : '—' }}
+                                            </span>
+                                            <span
+                                                class="text-body-sm text-on-surface-variant block"
+                                                x-show="hasBundlePrice"
+                                                x-cloak
+                                                data-testid="booking-summary-bundle"
+                                                >{{ __('booking.summary.bundle_price') }}</span
+                                            >
                                         </dd>
                                     </div>
                                 </dl>
                                 <p
                                     class="text-body-sm text-on-surface-variant mt-3 flex items-start gap-2"
-                                    x-show="selectedCourse?.bundle_note"
+                                    x-show="selectedCourse?.bundle_note && !hasBundlePrice"
                                     @if (! $selectedBundleNote) x-cloak @endif
                                     data-testid="booking-bundle-note"
                                 >
