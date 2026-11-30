@@ -115,7 +115,7 @@
                 <span class="max-lg:hidden">{{ $member->name }}</span>
             </{{ $headingLevel }}>
             <p class="font-heading text-headline-sm font-semibold" data-testid="instructor-role">
-                <span class="text-on-surface lg:hidden">{{ $member->name }}</span>
+                <span class="text-on-surface lg:hidden">{{ $member->name }} –</span>
                 <span class="text-primary">{{ $member->role }}</span>
             </p>
         </div>
