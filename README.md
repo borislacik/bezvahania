@@ -88,6 +88,7 @@ Pripravuje sa neskôr (až po schválení lokálnej verzie): overenie hostingu a
 |---|---|
 | `APP_DOMAIN`, `ADMIN_DOMAIN`, `ADMIN_URL` | hostname verejného webu a adminu, URL adminu (odkaz v e-mailoch) |
 | `ADMIN_MFA_REQUIRED` | povinné dvojfaktorové overenie v admine (produkcia `true`) |
+| `TRUSTED_PROXIES` | dôveryhodné proxy pre `X-Forwarded-*` (prázdne = žiadne), iba pre dočasný verejný náhľad ([public-preview.md](docs/features/public-preview.md)) |
 | `APP_LOCALE`, `APP_FALLBACK_LOCALE`, `APP_FAKER_LOCALE` | `sk`, `sk`, `sk_SK` |
 | `APP_TIMEZONE` | `Europe/Bratislava` |
 | `DB_*` | MariaDB (lokálne služba `db`) |

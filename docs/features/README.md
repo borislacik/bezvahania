@@ -6,3 +6,4 @@
 | [admin.md](admin.md) | administrácia (Filament): rezervácie, dostupnosť, obsah, nastavenia |
 | [seo-and-images.md](seo-and-images.md) | SEO, sitemap, robots, obrázky vo WebP, písma a ikony |
 | [cookies-and-gdpr.md](cookies-and-gdpr.md) | cookie lišta, Google Analytics, doby uchovávania údajov |
+| [public-preview.md](public-preview.md) | dočasný verejný náhľad lokálneho webu cez Cloudflare Tunnel |

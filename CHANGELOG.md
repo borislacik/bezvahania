@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Voliteľná premenná `TRUSTED_PROXIES` (predvolene prázdna) a návod na dočasný verejný náhľad lokálneho webu cez Cloudflare Tunnel (`docs/features/public-preview.md`).
 - Fotky lektora sa na mobile dajú prepínať aj posunom prsta (doľava ďalšia, doprava predchádzajúca), zvislé posúvanie stránky ostáva.
 - Na mobile sú časté otázky pred skúsenosťami absolventov.
 - Karty workshopov na mobile: karta bez rámika balíka už nemá zbytočnú medzeru nad tlačidlom (mriežka sekcie nemá zvislú medzeru, karty ju majú ako okraj).

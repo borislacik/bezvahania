@@ -71,6 +71,12 @@ return [
     'admin_url' => env('ADMIN_URL', 'http://admin.bezvahania.localhost'),
 
     /*
+    | Proxies whose X-Forwarded-* headers (scheme, host) are trusted: "*" or a comma-separated list of IPs.
+    | Empty = none (default). Used for a temporary public tunnel to the local site (docs/features/public-preview.md).
+    */
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
+    /*
     |--------------------------------------------------------------------------
     | Application Timezone
     |--------------------------------------------------------------------------

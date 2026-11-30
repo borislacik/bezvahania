@@ -6,7 +6,9 @@ use App\Models\Page;
 use App\Models\Setting;
 use App\Models\TeamMember;
 use App\Models\Testimonial;
+use App\Providers\AppServiceProvider;
 use Database\Seeders\ContentSeeder;
+use Illuminate\Http\Middleware\TrustProxies;
 
 beforeEach(function () {
     $this->seed(ContentSeeder::class);
@@ -146,4 +148,17 @@ it('hides the hero pills on phones', function () {
     $this->get(route('home'))
         ->assertOk()
         ->assertSee('class="hidden flex-wrap items-center gap-2 pb-6 md:flex" data-testid="hero-pills"', escape: false);
+});
+
+it('trusts the forwarded scheme and host only when trusted proxies are configured', function () {
+    $headers = ['X-Forwarded-Proto' => 'https', 'X-Forwarded-Port' => '443'];
+
+    $this->get('/', $headers)->assertOk()->assertDontSee('https://bezvahania.localhost/rezervacia', escape: false);
+
+    config(['app.trusted_proxies' => '*']);
+    (new AppServiceProvider(app()))->boot();
+
+    $this->get('/', $headers)->assertOk()->assertSee('https://bezvahania.localhost/rezervacia', escape: false);
+
+    TrustProxies::flushState();
 });
