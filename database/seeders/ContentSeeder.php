@@ -91,7 +91,7 @@ class ContentSeeder extends Seeder
                 ."V roku 2025 som pôsobil na Ukrajine ako evakuačný medik organizácie Frontline Medics v Doneckej a Charkovskej oblasti. Do týchto oblastí sa pravidelne vraciam s dodávkami humanitárneho a zdravotníckeho materiálu. Skúsenosti z týchto miest odovzdávam najmä na workshope taktickej prvej pomoci v krízových podmienkach.\n"
                 .'Laickú prvú pomoc považujem za zásadnú zručnosť pre celú spoločnosť, preto ju učím nielen v práci, ale aj v rámci dobrovoľníckych aktivít, napríklad v projekte Veda v osade.',
             'photo' => $this->copyImage('instructor.webp', 'team'),
-            'gallery' => [$this->copyImage('instructor-2.webp', 'team'), $this->copyImage('instructor-field.webp', 'team')],
+            'gallery' => [$this->copyImage('instructor-field.webp', 'team'), $this->copyImage('instructor-2.webp', 'team')],
             'is_active' => true,
             'sort_order' => 1,
         ]);
