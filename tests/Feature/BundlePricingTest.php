@@ -87,8 +87,8 @@ it('counts a workshop that already took place, with no time limit', function () 
 it('keeps the standard price without a matching booking of the other bundled workshop', function () {
     bundleBooking($this->tactical);
     bundleBooking($this->cpr, ['email' => 'iny@example.com', 'phone' => '0911 000 000']);
-    Booking::factory()->for($this->civil)->cancelled()->create(['email' => 'jana@example.com']);
-    Booking::factory()->for($this->civil)->create(['email' => 'jana@example.com', 'status' => BookingStatus::NoShow]);
+    Booking::factory()->for($this->civil)->cancelled()->create(['email' => 'jana@example.com', 'date' => '2028-06-01', 'time_slot' => 'morning']);
+    Booking::factory()->for($this->civil)->create(['email' => 'jana@example.com', 'status' => BookingStatus::NoShow, 'date' => '2028-06-02', 'time_slot' => 'morning']);
 
     expect((float) bundleBooking($this->cpr)->price)->toBe(200.0)
         ->and((float) bundleBooking($this->tactical)->price)->toBe(200.0);
@@ -113,7 +113,7 @@ it('offers the bundle price in the form only for the workshop not booked yet', f
         ->assertExactJson(['prices' => [(string) $this->cpr->id => bundleEur(100)]]);
 
     // Both workshops booked separately at the standard price (e.g. under another e-mail first): no bundle price.
-    Booking::factory()->for($this->cpr)->create(['email' => 'jana@example.com', 'price' => 200]);
+    Booking::factory()->for($this->cpr)->create(['email' => 'jana@example.com', 'price' => 200, 'date' => '2028-06-03', 'time_slot' => 'morning']);
 
     $this->postJson(route('booking.price'), ['email' => 'jana@example.com'])
         ->assertExactJson(['prices' => []]);
@@ -143,7 +143,7 @@ it('returns the second workshop to the standard price when the first one is canc
 it('pairs the second workshop with another booking of the same customer when the first one is cancelled', function () {
     $first = bundleBooking($this->civil);
     $second = bundleBooking($this->cpr);
-    $another = Booking::factory()->for($this->civil)->create(['phone' => '0905 111 222', 'date' => '2027-01-15']);
+    $another = Booking::factory()->for($this->civil)->create(['phone' => '0905 111 222', 'date' => '2028-06-04', 'time_slot' => 'morning']);
 
     app(CancelBooking::class)->handle($first, notify: false);
 
