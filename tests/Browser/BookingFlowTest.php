@@ -29,7 +29,7 @@ it('lets a visitor pick a day, slot and workshop and book it', function () {
         ->check('billing_different')
         ->assertVisible('textarea[name="billing_address"]')
         ->type('billing_address', 'Firma s.r.o., IČO 12345678')
-        ->click('3 osoby')
+        ->type('participants', '3')
         ->check('consent')
         ->assertSee($course->name)
         ->press(__('booking.submit'))

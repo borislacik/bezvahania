@@ -149,7 +149,6 @@ it('validates the booking form', function (array $overrides, string $field) {
     'missing address' => [['address' => ''], 'address'],
     'too many people' => [['participants' => 5], 'participants'],
     'no people' => [['participants' => 0], 'participants'],
-    'one person' => [['participants' => 1], 'participants'],
     'unknown slot' => [['time_slot' => 'evening'], 'time_slot'],
     'bad date' => [['date' => '2. 12. 2026'], 'date'],
     'no consent' => [['consent' => null], 'consent'],
@@ -276,4 +275,18 @@ it('generates unique booking references', function () {
 
     expect($references->unique())->toHaveCount(20)
         ->and($references->first())->toMatch('/^BV-[A-Z0-9]{6}$/');
+});
+
+it('lets a single person book the workshop through a short number field', function () {
+    $this->get(route('booking.create'))
+        ->assertOk()
+        ->assertSee('type="number"', escape: false)
+        ->assertSee('name="participants"', escape: false)
+        ->assertSee('min="1"', escape: false)
+        ->assertSee('max="4"', escape: false)
+        ->assertSee(__('booking.participants_help', ['max' => 4]));
+
+    $this->post(route('booking.store'), bookingPayload(['participants' => 1]))->assertSessionHasNoErrors();
+
+    expect(Booking::query()->sole()->participants)->toBe(1);
 });

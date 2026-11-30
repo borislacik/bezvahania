@@ -37,8 +37,12 @@
                             {{ __('site.home.title_start') }}
                             <span class="text-primary relative inline-block">
                                 {{ __('site.home.title_highlight') }}
-                                <svg class="text-primary/30 absolute -bottom-1.5 left-0 w-full" height="8" preserveAspectRatio="none" viewBox="0 0 100 8" aria-hidden="true">
-                                    <path d="M0,5 Q50,0 100,5" fill="none" stroke="currentColor" stroke-width="4"></path>
+                                {{-- Brush stroke like the logo: thick in the middle, tapered and frayed at the ends. --}}
+                                <svg class="text-primary-container absolute -bottom-3.5 -left-1.5 h-5 w-[calc(100%+0.75rem)]" preserveAspectRatio="none" viewBox="0 0 200 24" aria-hidden="true" data-testid="hero-brush">
+                                    <path fill="currentColor" d="M2 16C20 11 45 8 80 6.5 115 5 150 4.6 190 5c4 .1 7.5.8 7.6 2.2.1 1.6-2.4 2.5-5.2 3.1-3 .7-6 .9-9 1.2 4 .6 6.6 1.6 5.2 2.6-1.6 1.1-6 1.2-10 1.3-28 .7-56 1.9-84 4.2-21 1.7-42 3.7-62 6.4-3.6.5-7.6.6-9.6-.7-1.8-1.2-.9-3.4 1.2-4.4-1.8-.5-1.4-1.6.5-2z" />
+                                    <path fill="currentColor" opacity=".6" d="M10 22.4c24-3.2 52-5.4 80-6.6 20-.9 40-1.3 58-1.4 1.3 0 1.4 1 .1 1.2-26 1.4-54 2.6-82 4.6-17 1.2-35 2.6-52 4.3-2.4.2-6.2-1.7-4.1-2.1z" />
+                                    <path fill="currentColor" opacity=".5" d="M138 3.6c14-.7 30-1 46-.8 1.2 0 1.3.9.1 1.1-15 .6-30 1.2-44 1.5-1.5 0-3.4-1.6-2.1-1.8z" />
+                                    <path fill="#fff" opacity=".35" d="M40 12.6c30-2.6 64-4 96-4.6.8 0 .8.6 0 .7-31 1-64 2.4-95 4.6-1.4.1-2.3-.6-1-.7zm36 3.2c22-1.6 46-2.6 70-3 .6 0 .6.5 0 .5-23 .7-47 1.8-70 3.2-.9 0-1.2-.6 0-.7z" />
                                 </svg>
                             </span>
                             {{ __('site.home.title_end') }}

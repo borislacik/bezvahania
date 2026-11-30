@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Rezervačný formulár: počet účastníkov je krátke číselné pole (1 – 4), rezervovať sa môže aj jednotlivec. Podčiarknutie „bez váhania“ v úvode je ťah štetcom ako na logu.
 - Citát lektora: dekoratívne úvodzovky sú na hornom okraji rámika a neprekrývajú text.
 - Úvod: „Kritický čas: prvých 3 až 5 minút“.
 - Balík: balíková cena platí iba pre workshop z dvojice, ktorý zákazník ešte nemá rezervovaný; formulár ju už neukazuje pri oboch workshopoch naraz.

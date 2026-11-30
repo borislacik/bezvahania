@@ -385,28 +385,20 @@
                                     </div>
                                 </div>
 
-                                <fieldset>
-                                    <legend class="field-label">{{ __('booking.fields.participants') }} *</legend>
-                                    <div class="grid grid-cols-3 gap-2">
-                                        @foreach (range(\App\Models\Booking::MIN_PARTICIPANTS, \App\Models\Booking::MAX_PARTICIPANTS) as $count)
-                                            <label
-                                                class="bg-surface-container-lowest text-body-sm hover:bg-surface-container has-[:checked]:bg-primary-container has-[:checked]:text-on-primary has-[:focus-visible]:ring-primary-container flex cursor-pointer items-center justify-center rounded-lg p-2.5 font-semibold shadow-sm has-[:focus-visible]:ring-2"
-                                            >
-                                                <input
-                                                    type="radio"
-                                                    name="participants"
-                                                    value="{{ $count }}"
-                                                    class="sr-only"
-                                                    @checked ((int) old('participants', 4) === $count)
-                                                />
-                                                {{ trans_choice('booking.participants_option', $count) }}
-                                            </label>
-                                        @endforeach
-                                    </div>
-                                    @error ('participants')
-                                        <p class="field-error">{{ $message }}</p>
-                                    @enderror
-                                </fieldset>
+                                <x-site.field
+                                    name="participants"
+                                    type="number"
+                                    :label="__('booking.fields.participants')"
+                                    :min="\App\Models\Booking::MIN_PARTICIPANTS"
+                                    :max="\App\Models\Booking::MAX_PARTICIPANTS"
+                                    inputmode="numeric"
+                                    class="max-w-24"
+                                    required
+                                >
+                                    <p class="text-body-sm text-on-surface-variant mt-1">
+                                        {{ __('booking.participants_help', ['max' => \App\Models\Booking::MAX_PARTICIPANTS]) }}
+                                    </p>
+                                </x-site.field>
 
                                 <x-site.field
                                     name="note"

@@ -162,3 +162,9 @@ it('trusts the forwarded scheme and host only when trusted proxies are configure
 
     TrustProxies::flushState();
 });
+
+it('underlines the hero highlight with a brush stroke', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('data-testid="hero-brush"', escape: false);
+});
