@@ -101,7 +101,7 @@ class ContentSeeder extends Seeder
     {
         $faqs = [
             ['Ako prebieha workshop?', 'Termín si vyberiete v kalendári – doobeda (9:00 – 13:00) alebo poobede (15:00 – 19:00). Presný čas môžeme doladiť podľa potreby. Prídem k vám s predstihom a pripravím potrebné pomôcky, stačí bežná obývačka alebo zasadačka. Postupne si prejdeme všetky okruhy workshopu a každý si vyskúša praktické postupy, koľkokrát bude potrebovať. Na záver si prejdeme nezodpovedané otázky a dostanete osvedčenie o absolvovaní.'],
-            ['Musíme mať doma špeciálny priestor?', 'Vôbec nie. Stačí bežná obývačka alebo zasadačka s voľným miestom na podlahe (približne 2 × 2 metre), kde položíme podložku a figuríny. Hygienické pomôcky a dezinfekciu prinesiem.'],
+            ['Musíme mať doma špeciálny priestor?', 'Vôbec nie. Stačí bežná obývačka alebo zasadačka s voľným miestom na podlahe (približne 2 × 2 metre), kde položíme podložku a figurínu. Všetky potrebné pomôcky prinesiem.'],
             ['Pre koho je workshop vhodný? Môžu sa zúčastniť aj deti?', 'Workshop je určený pre dospelých a staršie deti (odporúčame od 11 rokov, keď už majú dosť sily na účinné stláčanie hrudníka). Rodinný formát je obľúbený, pretože členovia domácnosti trénujú ako zohraný tím.'],
             ['Koľko ľudí sa môže zúčastniť?', 'Workshop je pre 2 až 4 osoby, ktoré sa poznajú – rodina, priatelia alebo kolegovia. Cena je za celú skupinu.'],
             ['Kam za vami prídete?', 'Pôsobím v Bratislave a okolí. Doprava do 60 km od Bratislavy je v cene, pri väčšej vzdialenosti sa dohodneme individuálne.'],
