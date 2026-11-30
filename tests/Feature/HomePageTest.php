@@ -205,3 +205,10 @@ it('shows the fixed mobile booking button on the website but not on the booking 
         ->assertDontSee('data-testid="mobile-booking-bar"', escape: false)
         ->assertSee('data-testid="booking-progress-bar"', escape: false);
 });
+
+it('has a "Viac o workshope" link under the text of each workshop card', function () {
+    $html = (string) $this->get(route('home'))->assertOk()->getContent();
+
+    expect(substr_count($html, 'data-testid="course-detail-link"'))->toBe(3)
+        ->and($html)->toMatch('/href="'.preg_quote(route('workshops.show', 'kpr-a-aed'), '/').'"[^>]*data-testid="course-detail-link"/s');
+});

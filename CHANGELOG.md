@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Karty workshopov: pod textom je odkaz „Viac o workshope →“ na detail workshopu (na všetkých kartách v rovnakej výške).
 - Pás „Kritický čas“: fakt „Každá minúta oneskorenia defibrilácie znižuje pravdepodobnosť prežitia o 10 %“ so zdrojom ERC Guidelines 2025.
 - Mobil: pevné tlačidlo „Rezervovať termín“ dole po prescrolovaní úvodu (mimo rezervácie) a v rezervácii pruh s doterajším výberom, cenou a tlačidlom „Pokračovať“ na ďalší krok.
 - Pridať do kalendára: potvrdzovací e-mail má v prílohe udalosť `.ics` a potvrdzovacia stránka tlačidlo na jej stiahnutie (podpísaný odkaz `/rezervacia/{číslo}/kalendar.ics`).

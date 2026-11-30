@@ -50,7 +50,19 @@
     <{{ $headingLevel }} class="text-on-surface px-6 pt-6 pb-2 text-[20px] leading-[26px] font-bold">
         <a href="{{ route('workshops.show', $course) }}" class="hover:text-primary">{{ $course->name }}</a>
     </{{ $headingLevel }}>
-    <p class="text-body-sm text-on-surface-variant px-6 pb-4 text-justify hyphens-auto">{{ $course->short_description }}</p>
+    {{-- One subgrid row: the text and, at its bottom (aligned across the cards), the link to the workshop page. --}}
+    <div class="flex flex-col px-6 pb-4">
+        <p class="text-body-sm text-on-surface-variant text-justify hyphens-auto">{{ $course->short_description }}</p>
+        <a
+            href="{{ route('workshops.show', $course) }}"
+            class="text-body-sm text-primary group mt-auto inline-flex items-center gap-1 self-start pt-2 font-semibold hover:underline"
+            data-testid="course-detail-link"
+        >
+            {{ __('site.common.detail') }}
+            <x-site.icon name="arrow_forward" class="size-4 transition-transform group-hover:translate-x-0.5" />
+            <span class="sr-only">– {{ $course->name }}</span>
+        </a>
+    </div>
 
     <dl class="border-surface-container text-body-sm mx-6 space-y-2 self-start border-y py-4">
         <div class="flex items-center justify-between gap-4">
