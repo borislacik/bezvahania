@@ -280,6 +280,13 @@ postupom rezervácie na mobile a „Pridať do kalendára“ (bez pripomienkové
 [features/booking.md](../features/booking.md#mobil-a-kalendár). Bez nového balíka – súbor `.ics` sa skladá v
 `App\Support\BookingCalendar`.
 
+### Úvod s fotkou cez celú šírku (30. 11. 2026)
+Návrh podľa Stitch (fotka cez celú šírku, ktorá vľavo prechádza do bielej) bol najprv iba na `?navrh=hero`, po
+schválení je v úvode pre počítač (`lg`+): fotka `hero-cpr.webp` zrkadlovo otočená (`-scale-x-100`), zarovnaná vpravo v
+plnej výške sekcie (min. 640 px), gradient zľava do bielej. Na počítači sa skryli štítky hore, štítok „Živý nácvik“ a
+karta ERC (informácie sú inde na stránke). Mobil a tablet majú pôvodný úvod. Jedna sekcia a jeden `<h1>` pre obe
+zobrazenia. Oficiálnu fotku od fotografa je dobré nafotiť s osobou vpravo a voľným miestom vľavo.
+
 ### Vzorový formulár na odstúpenie od zmluvy (26. 11. 2026)
 - Nová právna stránka **Odstúpenie od zmluvy** (`/odstupenie-od-zmluvy`, route `legal.withdrawal`, kľúč `withdrawal`):
   krátky úvod (odkaz na článok 8 obchodných podmienok, použitie formulára nie je povinné) a vzorový formulár v znení

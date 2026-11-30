@@ -151,7 +151,7 @@ it('renders Markdown links in FAQ answers safely and keeps plain text in the str
 it('hides the hero pills on phones', function () {
     $this->get(route('home'))
         ->assertOk()
-        ->assertSee('class="hidden flex-wrap items-center gap-2 pb-6 md:flex" data-testid="hero-pills"', escape: false);
+        ->assertSee('class="hidden flex-wrap items-center gap-2 pb-6 md:flex lg:hidden" data-testid="hero-pills"', escape: false);
 });
 
 it('trusts the forwarded scheme and host only when trusted proxies are configured', function () {
@@ -213,7 +213,13 @@ it('has a "Viac o workshope" link under the text of each workshop card', functio
         ->and($html)->toMatch('/href="'.preg_quote(route('workshops.show', 'kpr-a-aed'), '/').'"[^>]*data-testid="course-detail-link"/s');
 });
 
-it('keeps the current hero and shows the full-width hero draft only with ?navrh=hero', function () {
-    $this->get(route('home'))->assertOk()->assertDontSee('data-testid="hero-full"', escape: false);
-    $this->get(route('home', ['navrh' => 'hero']))->assertOk()->assertSee('data-testid="hero-full"', escape: false);
+it('shows the full-width hero photo on desktop and the photo card on phones', function () {
+    $html = (string) $this->get(route('home'))->assertOk()->getContent();
+
+    expect($html)->toMatch('/class="[^"]*hidden[^"]*lg:block"\s+data-testid="hero-full"/')
+        ->toContain('<div class="relative lg:hidden">')
+        ->toContain('md:flex lg:hidden" data-testid="hero-pills"')
+        ->and(substr_count($html, '<h1'))->toBe(1);
+
+    $this->get(route('home', ['navrh' => 'hero']))->assertOk();
 });

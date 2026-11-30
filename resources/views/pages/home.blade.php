@@ -1,177 +1,132 @@
 <x-layouts.public :seo="$seo">
     {{--
-        DRAFT (not live): full-width hero photo fading to white behind the text. Only outside production with ?navrh=hero,
-        the current hero below stays the default until the draft is approved.
+        HERO. Phones and tablets: text, then the photo card with its badges (as before). Desktop (lg+): the photo spans
+        the full width (mirrored so the instructor is on the right) and fades to white behind the text; the pills, the
+        photo card, its badge and the ERC card are hidden there (the same information is elsewhere on the page).
     --}}
-    @if (! app()->isProduction() && request()->query('navrh') === 'hero')
-        <section
-            class="relative w-full overflow-hidden pt-8 pb-16 lg:flex lg:min-h-[640px] lg:items-center lg:pt-14 lg:pb-20"
+    <section
+        class="from-surface-container-low via-surface to-surface-container-lowest relative w-full overflow-hidden bg-gradient-to-b pt-8 pb-16 lg:flex lg:min-h-[640px] lg:items-center lg:bg-none lg:pt-14 lg:pb-20"
+        data-testid="hero"
+    >
+        <img
+            src="{{ Vite::asset('resources/images/hero-cpr.webp') }}"
+            alt="{{ __('site.home.hero_image_alt') }}"
+            width="1376"
+            height="768"
+            fetchpriority="high"
+            class="absolute inset-y-0 right-0 hidden h-full w-auto max-w-none -scale-x-100 lg:block"
             data-testid="hero-full"
-        >
-            {{-- Mirrored so the instructor is on the right; replaced by the photographer's picture later. --}}
-            <img
-                src="{{ Vite::asset('resources/images/hero-cpr.webp') }}"
-                alt="{{ __('site.home.hero_image_alt') }}"
-                width="1376"
-                height="768"
-                fetchpriority="high"
-                class="absolute inset-0 size-full -scale-x-100 object-cover object-top lg:inset-y-0 lg:right-0 lg:left-auto lg:h-full lg:w-auto lg:max-w-none"
-            />
-            {{-- Fades to white on the text side so the text stays readable (phones: almost white). --}}
-            <div
-                class="from-surface via-surface/90 to-surface/60 lg:via-surface/70 pointer-events-none absolute inset-0 bg-gradient-to-b lg:bg-gradient-to-r lg:from-40% lg:via-55% lg:to-transparent lg:to-75%"
-                aria-hidden="true"
-            ></div>
+        />
+        <div
+            class="from-surface via-surface/70 pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-40% via-55% to-transparent to-75% lg:block"
+            aria-hidden="true"
+        ></div>
+        <div
+            class="bg-primary/5 pointer-events-none absolute -top-20 -right-20 size-96 rounded-full blur-3xl lg:hidden"
+        ></div>
+        <div
+            class="bg-secondary-container/40 pointer-events-none absolute top-1/2 left-1/4 size-80 rounded-full blur-3xl lg:hidden"
+        ></div>
 
-            <div class="container-page relative">
-                <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:items-start">
-                    <div class="flex flex-col gap-6 lg:col-span-7">
-                        <div class="flex flex-col gap-3">
+        <div class="container-page relative w-full">
+            {{-- Hidden on phones so the heading starts right away. --}}
+            <ul class="hidden flex-wrap items-center gap-2 pb-6 md:flex lg:hidden" data-testid="hero-pills">
+                <li class="eyebrow bg-surface-container-lowest text-primary shadow-sm">
+                    <x-site.icon name="verified" class="size-4" />
+                    {{ __('site.home.pills.practice') }}
+                </li>
+                <li class="eyebrow bg-surface-container-lowest text-on-surface-variant shadow-sm">
+                    <x-site.icon name="home_pin" class="text-primary size-4" />
+                    {{ __('site.home.pills.home') }}
+                </li>
+                <li class="eyebrow bg-surface-container-lowest text-on-surface-variant shadow-sm">
+                    <x-site.icon name="groups" class="text-tertiary size-4" />
+                    {{ __('site.home.pills.group') }}
+                </li>
+            </ul>
+
+            <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:items-start">
+                <div class="flex flex-col gap-6 lg:col-span-7">
+                    <div class="flex flex-col gap-3">
+                        <span
+                            class="font-heading text-label-md text-primary font-bold tracking-widest uppercase"
+                            >{{ __('site.home.eyebrow') }}</span
+                        >
+                        <h1 class="text-display-hero-mobile lg:text-display-hero text-on-surface font-bold">
+                            {{ __('site.home.title_start') }}
+                            <span class="text-primary relative inline-block">
+                                {{ __('site.home.title_highlight') }}
+                                {{-- Brush stroke like the logo: thick in the middle, tapered and frayed at the ends. --}}
+                                <svg class="text-primary-container absolute -bottom-2 -left-1.5 h-3.5 w-[calc(100%+0.75rem)]" preserveAspectRatio="none" viewBox="0 0 200 24" aria-hidden="true" data-testid="hero-brush">
+                                    <path fill="currentColor" d="M2 16C20 11 45 8 80 6.5 115 5 150 4.6 190 5c4 .1 7.5.8 7.6 2.2.1 1.6-2.4 2.5-5.2 3.1-3 .7-6 .9-9 1.2 4 .6 6.6 1.6 5.2 2.6-1.6 1.1-6 1.2-10 1.3-28 .7-56 1.9-84 4.2-21 1.7-42 3.7-62 6.4-3.6.5-7.6.6-9.6-.7-1.8-1.2-.9-3.4 1.2-4.4-1.8-.5-1.4-1.6.5-2z" />
+                                    <path fill="currentColor" opacity=".6" d="M10 22.4c24-3.2 52-5.4 80-6.6 20-.9 40-1.3 58-1.4 1.3 0 1.4 1 .1 1.2-26 1.4-54 2.6-82 4.6-17 1.2-35 2.6-52 4.3-2.4.2-6.2-1.7-4.1-2.1z" />
+                                    <path fill="currentColor" opacity=".5" d="M138 3.6c14-.7 30-1 46-.8 1.2 0 1.3.9.1 1.1-15 .6-30 1.2-44 1.5-1.5 0-3.4-1.6-2.1-1.8z" />
+                                    <path fill="#fff" opacity=".35" d="M40 12.6c30-2.6 64-4 96-4.6.8 0 .8.6 0 .7-31 1-64 2.4-95 4.6-1.4.1-2.3-.6-1-.7zm36 3.2c22-1.6 46-2.6 70-3 .6 0 .6.5 0 .5-23 .7-47 1.8-70 3.2-.9 0-1.2-.6 0-.7z" />
+                                </svg>
+                            </span>
+                            {{ __('site.home.title_end') }}
+                        </h1>
+                    </div>
+                    <p class="text-body-lg text-on-surface-variant max-w-2xl">{{ __('site.home.lead') }}</p>
+
+                    <div class="flex flex-col items-stretch gap-4 pt-2 sm:flex-row sm:items-center">
+                        <a href="{{ route('booking.create') }}" class="btn-primary text-headline-sm px-7 py-4">
+                            {{ __('site.home.cta_book') }}
+                            <x-site.icon name="calendar_month" class="size-5" />
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative lg:hidden">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="bg-surface-container-highest relative overflow-hidden rounded-2xl shadow-xl">
+                            <img
+                                src="{{ Vite::asset('resources/images/hero-cpr.webp') }}"
+                                alt="{{ __('site.home.hero_image_alt') }}"
+                                width="1376"
+                                height="768"
+                                fetchpriority="high"
+                                class="h-80 w-full object-cover lg:h-[420px]"
+                            />
+                            {{-- Decorative, intentionally quiet: red is reserved for the booking calls to action. --}}
                             <span
-                                class="font-heading text-label-md text-primary font-bold tracking-widest uppercase"
-                                >{{ __('site.home.eyebrow') }}</span
+                                class="font-heading text-label-badge text-on-surface absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-1 font-bold uppercase shadow-sm backdrop-blur-md"
+                                data-testid="hero-badge"
                             >
-                            <h1 class="text-display-hero-mobile lg:text-display-hero text-on-surface font-bold">
-                                {{ __('site.home.title_start') }}
-                                <span class="text-primary relative inline-block">
-                                    {{ __('site.home.title_highlight') }}
-                                    <svg class="text-primary-container absolute -bottom-2 -left-1.5 h-3.5 w-[calc(100%+0.75rem)]" preserveAspectRatio="none" viewBox="0 0 200 24" aria-hidden="true">
-                                        <path fill="currentColor" d="M2 16C20 11 45 8 80 6.5 115 5 150 4.6 190 5c4 .1 7.5.8 7.6 2.2.1 1.6-2.4 2.5-5.2 3.1-3 .7-6 .9-9 1.2 4 .6 6.6 1.6 5.2 2.6-1.6 1.1-6 1.2-10 1.3-28 .7-56 1.9-84 4.2-21 1.7-42 3.7-62 6.4-3.6.5-7.6.6-9.6-.7-1.8-1.2-.9-3.4 1.2-4.4-1.8-.5-1.4-1.6.5-2z" />
-                                        <path fill="currentColor" opacity=".6" d="M10 22.4c24-3.2 52-5.4 80-6.6 20-.9 40-1.3 58-1.4 1.3 0 1.4 1 .1 1.2-26 1.4-54 2.6-82 4.6-17 1.2-35 2.6-52 4.3-2.4.2-6.2-1.7-4.1-2.1z" />
-                                        <path fill="currentColor" opacity=".5" d="M138 3.6c14-.7 30-1 46-.8 1.2 0 1.3.9.1 1.1-15 .6-30 1.2-44 1.5-1.5 0-3.4-1.6-2.1-1.8z" />
-                                        <path fill="#fff" opacity=".35" d="M40 12.6c30-2.6 64-4 96-4.6.8 0 .8.6 0 .7-31 1-64 2.4-95 4.6-1.4.1-2.3-.6-1-.7zm36 3.2c22-1.6 46-2.6 70-3 .6 0 .6.5 0 .5-23 .7-47 1.8-70 3.2-.9 0-1.2-.6 0-.7z" />
-                                    </svg>
+                                <span class="relative flex size-2" aria-hidden="true">
+                                    <span
+                                        class="bg-primary-container absolute inline-flex size-full animate-ping rounded-full opacity-60 motion-reduce:hidden"
+                                    ></span>
+                                    <span class="bg-primary-container relative inline-flex size-2 rounded-full"></span>
                                 </span>
-                                {{ __('site.home.title_end') }}
-                            </h1>
+                                {{ __('site.home.hero_badge') }}
+                            </span>
                         </div>
-                        <p class="text-body-lg text-on-surface-variant max-w-2xl">{{ __('site.home.lead') }}</p>
-
-                        <div class="flex flex-col items-stretch gap-4 pt-2 sm:flex-row sm:items-center">
-                            <a href="{{ route('booking.create') }}" class="btn-primary text-headline-sm px-7 py-4">
-                                {{ __('site.home.cta_book') }}
-                                <x-site.icon name="calendar_month" class="size-5" />
-                            </a>
+                        <div
+                            class="absolute -bottom-6 -left-6 hidden items-center gap-3 rounded-xl bg-white/70 p-4 shadow-xl backdrop-blur-md sm:flex"
+                            data-testid="hero-erc-card"
+                        >
+                            <span
+                                class="bg-surface-container text-primary flex size-12 items-center justify-center rounded-lg"
+                            >
+                                <x-site.icon name="ecg_heart-filled" class="size-7" />
+                            </span>
+                            <span class="flex flex-col">
+                                <span
+                                    class="font-heading text-label-lg text-on-surface font-bold"
+                                    >{{ __('site.home.hero_card_title') }}</span
+                                >
+                                <span
+                                    class="text-body-sm text-on-surface-variant"
+                                    >{{ __('site.home.hero_card_text') }}</span
+                                >
+                            </span>
                         </div>
                     </div>
                 </div>
             </div>
-        </section>
-    @else
-        {{-- HERO --}}
-        <section
-            class="from-surface-container-low via-surface to-surface-container-lowest relative w-full overflow-hidden bg-gradient-to-b pt-8 pb-16 lg:pt-14"
-        >
-            <div
-                class="bg-primary/5 pointer-events-none absolute -top-20 -right-20 size-96 rounded-full blur-3xl"
-            ></div>
-            <div
-                class="bg-secondary-container/40 pointer-events-none absolute top-1/2 left-1/4 size-80 rounded-full blur-3xl"
-            ></div>
-
-            <div class="container-page relative">
-                {{-- Hidden on phones so the heading starts right away. --}}
-                <ul class="hidden flex-wrap items-center gap-2 pb-6 md:flex" data-testid="hero-pills">
-                    <li class="eyebrow bg-surface-container-lowest text-primary shadow-sm">
-                        <x-site.icon name="verified" class="size-4" />
-                        {{ __('site.home.pills.practice') }}
-                    </li>
-                    <li class="eyebrow bg-surface-container-lowest text-on-surface-variant shadow-sm">
-                        <x-site.icon name="home_pin" class="text-primary size-4" />
-                        {{ __('site.home.pills.home') }}
-                    </li>
-                    <li class="eyebrow bg-surface-container-lowest text-on-surface-variant shadow-sm">
-                        <x-site.icon name="groups" class="text-tertiary size-4" />
-                        {{ __('site.home.pills.group') }}
-                    </li>
-                </ul>
-
-                {{-- Desktop: the top of the main heading lines up with the top of the image (lg:mt-7 = eyebrow + gap). --}}
-                <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:items-start">
-                    <div class="flex flex-col gap-6 lg:col-span-7">
-                        <div class="flex flex-col gap-3">
-                            <span
-                                class="font-heading text-label-md text-primary font-bold tracking-widest uppercase"
-                                >{{ __('site.home.eyebrow') }}</span
-                            >
-                            <h1 class="text-display-hero-mobile lg:text-display-hero text-on-surface font-bold">
-                                {{ __('site.home.title_start') }}
-                                <span class="text-primary relative inline-block">
-                                    {{ __('site.home.title_highlight') }}
-                                    {{-- Brush stroke like the logo: thick in the middle, tapered and frayed at the ends. --}}
-                                    <svg class="text-primary-container absolute -bottom-2 -left-1.5 h-3.5 w-[calc(100%+0.75rem)]" preserveAspectRatio="none" viewBox="0 0 200 24" aria-hidden="true" data-testid="hero-brush">
-                                        <path fill="currentColor" d="M2 16C20 11 45 8 80 6.5 115 5 150 4.6 190 5c4 .1 7.5.8 7.6 2.2.1 1.6-2.4 2.5-5.2 3.1-3 .7-6 .9-9 1.2 4 .6 6.6 1.6 5.2 2.6-1.6 1.1-6 1.2-10 1.3-28 .7-56 1.9-84 4.2-21 1.7-42 3.7-62 6.4-3.6.5-7.6.6-9.6-.7-1.8-1.2-.9-3.4 1.2-4.4-1.8-.5-1.4-1.6.5-2z" />
-                                        <path fill="currentColor" opacity=".6" d="M10 22.4c24-3.2 52-5.4 80-6.6 20-.9 40-1.3 58-1.4 1.3 0 1.4 1 .1 1.2-26 1.4-54 2.6-82 4.6-17 1.2-35 2.6-52 4.3-2.4.2-6.2-1.7-4.1-2.1z" />
-                                        <path fill="currentColor" opacity=".5" d="M138 3.6c14-.7 30-1 46-.8 1.2 0 1.3.9.1 1.1-15 .6-30 1.2-44 1.5-1.5 0-3.4-1.6-2.1-1.8z" />
-                                        <path fill="#fff" opacity=".35" d="M40 12.6c30-2.6 64-4 96-4.6.8 0 .8.6 0 .7-31 1-64 2.4-95 4.6-1.4.1-2.3-.6-1-.7zm36 3.2c22-1.6 46-2.6 70-3 .6 0 .6.5 0 .5-23 .7-47 1.8-70 3.2-.9 0-1.2-.6 0-.7z" />
-                                    </svg>
-                                </span>
-                                {{ __('site.home.title_end') }}
-                            </h1>
-                        </div>
-                        <p class="text-body-lg text-on-surface-variant max-w-2xl">{{ __('site.home.lead') }}</p>
-
-                        <div class="flex flex-col items-stretch gap-4 pt-2 sm:flex-row sm:items-center">
-                            <a href="{{ route('booking.create') }}" class="btn-primary text-headline-sm px-7 py-4">
-                                {{ __('site.home.cta_book') }}
-                                <x-site.icon name="calendar_month" class="size-5" />
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="relative lg:col-span-5 lg:mt-7">
-                        <div class="relative mx-auto max-w-md lg:max-w-none">
-                            <div class="bg-surface-container-highest relative overflow-hidden rounded-2xl shadow-xl">
-                                <img
-                                    src="{{ Vite::asset('resources/images/hero-cpr.webp') }}"
-                                    alt="{{ __('site.home.hero_image_alt') }}"
-                                    width="1376"
-                                    height="768"
-                                    fetchpriority="high"
-                                    class="h-80 w-full object-cover lg:h-[420px]"
-                                />
-                                {{-- Decorative, intentionally quiet: red is reserved for the booking calls to action. --}}
-                                <span
-                                    class="font-heading text-label-badge text-on-surface absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-1 font-bold uppercase shadow-sm backdrop-blur-md"
-                                    data-testid="hero-badge"
-                                >
-                                    <span class="relative flex size-2" aria-hidden="true">
-                                        <span
-                                            class="bg-primary-container absolute inline-flex size-full animate-ping rounded-full opacity-60 motion-reduce:hidden"
-                                        ></span>
-                                        <span
-                                            class="bg-primary-container relative inline-flex size-2 rounded-full"
-                                        ></span>
-                                    </span>
-                                    {{ __('site.home.hero_badge') }}
-                                </span>
-                            </div>
-                            <div
-                                class="absolute -bottom-6 -left-6 hidden items-center gap-3 rounded-xl bg-white/70 p-4 shadow-xl backdrop-blur-md sm:flex"
-                                data-testid="hero-erc-card"
-                            >
-                                <span
-                                    class="bg-surface-container text-primary flex size-12 items-center justify-center rounded-lg"
-                                >
-                                    <x-site.icon name="ecg_heart-filled" class="size-7" />
-                                </span>
-                                <span class="flex flex-col">
-                                    <span
-                                        class="font-heading text-label-lg text-on-surface font-bold"
-                                        >{{ __('site.home.hero_card_title') }}</span
-                                    >
-                                    <span
-                                        class="text-body-sm text-on-surface-variant"
-                                        >{{ __('site.home.hero_card_text') }}</span
-                                    >
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    @endif
+        </div>
+    </section>
 
     {{-- FACT STRIP + PILLARS + WORKSHOPS: the pillars light up while scrolling (components/site/pillars-scrolly) --}}
     <x-site.pillars-scrolly>

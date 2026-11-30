@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Úvod na počítači: fotka cez celú šírku (zrkadlovo otočená, lektorka vpravo), ktorá vľavo prechádza do bielej za textom; bez štítkov hore, štítku „Živý nácvik“ a karty ERC. Na mobile a tablete ostáva pôvodný úvod s fotkou pod textom.
 - Karty workshopov: pod textom je odkaz „Viac o workshope →“ na detail workshopu (na všetkých kartách v rovnakej výške).
 - Pás „Kritický čas“: fakt „Každá minúta oneskorenia defibrilácie znižuje pravdepodobnosť prežitia o 10 %“ so zdrojom ERC Guidelines 2025.
 - Mobil: pevné tlačidlo „Rezervovať termín“ dole po prescrolovaní úvodu (mimo rezervácie) a v rezervácii pruh s doterajším výberom, cenou a tlačidlom „Pokračovať“ na ďalší krok.
