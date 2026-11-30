@@ -223,3 +223,12 @@ it('shows the full-width hero photo on desktop and the photo card on phones', fu
 
     $this->get(route('home', ['navrh' => 'hero']))->assertOk();
 });
+
+it('hides the section badges on phones and titles the instructor section "Váš lektor" there', function () {
+    $html = (string) $this->get(route('home'))->assertOk()->getContent();
+
+    expect(substr_count($html, 'class="eyebrow bg-surface-container text-primary max-lg:hidden"'))->toBeGreaterThanOrEqual(3)
+        ->and($html)->toContain('class="eyebrow bg-surface-container-lowest text-primary max-lg:hidden"')
+        ->and($html)->toMatch('/<span class="lg:hidden">\s*'.preg_quote(__('site.home.instructor_eyebrow'), '/').'\s*<\/span>\s*<span class="max-lg:hidden">\s*Boris Lacík/')
+        ->and($html)->toMatch('/data-testid="instructor-role">\s*<span class="text-on-surface lg:hidden">\s*Boris Lacík\s*<\/span>\s*<span class="text-primary">/');
+});

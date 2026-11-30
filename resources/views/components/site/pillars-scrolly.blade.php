@@ -41,7 +41,7 @@
             <div class="container-page grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
                 {{-- Left: heading and compact panel --}}
                 <div class="flex flex-col gap-4 lg:col-span-5">
-                    <span class="eyebrow bg-surface-container-lowest text-primary">
+                    <span class="eyebrow bg-surface-container-lowest text-primary max-lg:hidden">
                         <x-site.icon name="shield" class="size-4" />
                         {{ __('site.home.pillars_eyebrow') }}
                     </span>

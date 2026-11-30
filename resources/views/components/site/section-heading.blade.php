@@ -9,7 +9,7 @@
     ])
 >
     @if ($eyebrow)
-        <span class="eyebrow bg-surface-container text-primary">
+        <span class="eyebrow bg-surface-container text-primary max-lg:hidden">
             @if ($icon)
                 <x-site.icon :name="$icon" class="size-4" />
             @endif
