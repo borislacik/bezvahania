@@ -267,6 +267,13 @@ cez názov workshopu, ale aj cez kliknutie na fotku“. Zmena z 29. 11. je vrát
 bloku a subgrid. Fotka karty je odkaz na detail (`aria-hidden`, `tabindex="-1"`, aby čítačka a klávesnica nemali
 dva rovnaké odkazy). ADR 0008 má stav „zrušené“. Texty detailov sa doplnia neskôr kvôli SEO.
 
+### Piliere bez spomaleného skrolovania (30. 11. 2026)
+Požiadavka: „odstráň scrollovací efekt spomalenia pri troch pilieroch; stále sa budú zvýrazňovať postupne
+scrollovaním, prvý sa zvýrazní hneď po vstupe na obrazovku a ostatné postupne po ňom“. `pillars-scrolly` už nič
+nepripína (bez `sticky`, spacera a posunu), pilier sa rozsvieti, keď jeho vrch prejde 85 % (prvý) alebo 65 %
+(ďalšie, vždy po predchádzajúcom) výšky obrazovky; rovnako na počítači aj na mobile. Ikony v paneli pribúdajú s nimi.
+Browser test `lights the pillars up one after another while scrolling …`.
+
 ### Vzorový formulár na odstúpenie od zmluvy (26. 11. 2026)
 - Nová právna stránka **Odstúpenie od zmluvy** (`/odstupenie-od-zmluvy`, route `legal.withdrawal`, kľúč `withdrawal`):
   krátky úvod (odkaz na článok 8 obchodných podmienok, použitie formulára nie je povinné) a vzorový formulár v znení

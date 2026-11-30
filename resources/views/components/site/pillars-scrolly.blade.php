@@ -1,9 +1,7 @@
 {{--
-    Pillars with a "slow scroll" on desktop (lg+):
-    the section above ($before, the dark fact strip), the pillars section and the start of the following section ($slot)
-    stick when the top of the pillars reaches 30 % of the screen height and moves up at ~1/3 speed while the pillars light up one by one
-    (none at first, the first one when the pillars reach the middle of the screen); then normal scrolling continues.
-    Mobile: no slowing, pillars fade in and out as they enter and leave the screen.
+    Pillars that light up while scrolling (no slowed or pinned scrolling): the first one as soon as it enters the
+    screen, the next ones one after another as the visitor scrolls on. The panel icons add up with them (desktop).
+    Wraps the section above ($before, the dark fact strip) and the following section ($slot) only for the layout.
     Without JS or with prefers-reduced-motion: everything static and visible.
 --}}
 @php ($pillars = __('site.home.pillars'))
@@ -12,86 +10,32 @@
     class="pillars-scrolly relative"
     x-data="{
         active: -1,
-        enabled: false,
-        distance: 0,
-        drift: 0,
         init() {
-            this.$root.classList.add('pillars-js');
-            const media = window.matchMedia('(min-width: 64rem) and (prefers-reduced-motion: no-preference)');
-            const setup = () => {
-                this.enabled = media.matches;
-                this.distance = this.enabled ? Math.round(window.innerHeight * 1.2) : 0;
-                this.drift = Math.round(this.distance / 3);
-                // The block pins (and the pillars start adding up) when the top of the pillars reaches 30 % of the
-                // screen; the section above them ($before) is part of the block, so it moves away just as slowly.
-                const pinAt = Math.max(80, Math.round(window.innerHeight * 0.3)) - this.$refs.pillars.offsetTop;
-                this.$refs.inner.style.top = this.enabled ? pinAt + 'px' : '';
-                // The spacer gives the sticky block the pin distance; the negative margin removes the gap
-                // left by the drift, so the page continues seamlessly afterwards.
-                this.$refs.spacer.style.height = this.enabled ? this.distance + 'px' : '0px';
-                this.$root.style.marginBottom = this.enabled ? -this.drift + 'px' : '';
-                this.$root.classList.toggle('pillars-slow', this.enabled);
-                this.update();
-            };
-            media.addEventListener('change', setup);
-            window.addEventListener('resize', setup);
-            window.addEventListener('scroll', () => this.update(), { passive: true });
-
-            // Mobile: pillars fade in and out as they enter and leave the screen.
-            const reveal = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => entry.target.classList.toggle('is-visible', entry.isIntersecting));
-            }, { rootMargin: '-10% 0px -10% 0px' });
-            this.$root.querySelectorAll('[data-pillar]').forEach((item) => reveal.observe(item));
-
-            setup();
-
-            // Anchors into the slowed section (menu item of the following section): the browser would compute
-            // the target while the block is pinned, so scroll to where the section ends up after the pin.
-            const target = this.$refs.inner.querySelector('section[id]:not(#preco)');
-            if (! target) return;
-            document.addEventListener('click', (event) => {
-                const link = event.target.closest('a[href]');
-                if (! this.enabled || ! link) return;
-                const url = new URL(link.href, window.location.href);
-                if (url.pathname !== window.location.pathname || url.hash !== '#' + target.id) return;
-                event.preventDefault();
-                history.pushState(null, '', url.hash);
-                this.scrollToTarget(target, 'smooth');
-            });
-            if (this.enabled && window.location.hash === '#' + target.id) {
-                const jump = () => this.scrollToTarget(target, 'instant');
-                jump();
-                window.addEventListener('load', jump, { once: true });
-            }
-        },
-        scrollToTarget(target, behavior) {
-            const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-            const rootTop = this.$root.getBoundingClientRect().top + window.scrollY;
-            window.scrollTo({ top: rootTop + target.offsetTop + this.distance - this.drift - padding, behavior });
-        },
-        update() {
-            const inner = this.$refs.inner;
-            if (! this.enabled) {
-                inner.style.transform = '';
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 this.active = {{ count($pillars) - 1 }};
                 return;
             }
-            const top = parseFloat(getComputedStyle(inner).top) || 0;
-            const raw = (top - this.$root.getBoundingClientRect().top) / this.distance;
-            const progress = Math.min(1, Math.max(0, raw));
-            inner.style.transform = `translate3d(0, ${-progress * this.drift}px, 0)`;
-            // Nothing is lit when the block arrives; the first pillar lights up when the top of the pillars reaches
-            // the middle of the screen (still before the slowing starts at 30 %), the others follow in equal steps
-            // and the last one stays lit for the final stretch.
-            const steps = {{ count($pillars) }};
-            const lead = (top + this.$refs.pillars.offsetTop - window.innerHeight * 0.5) / this.distance;
-            const step = (1 - lead) / (steps + 0.5);
-            this.active = raw < lead ? -1 : Math.min(steps - 1, Math.floor((raw - lead) / step));
+            this.$root.classList.add('pillars-js');
+            const update = () => this.update();
+            window.addEventListener('scroll', update, { passive: true });
+            window.addEventListener('resize', update);
+            update();
+        },
+        update() {
+            // The first pillar lights up when its top enters the lower part of the screen (85 %), each next one
+            // a bit later (65 %), so they follow one after another; scrolling back up dims them again.
+            const height = window.innerHeight;
+            let lit = -1;
+            this.$root.querySelectorAll('[data-pillar]').forEach((item, index) => {
+                const threshold = height * (index === 0 ? 0.85 : 0.65);
+                if (lit === index - 1 && item.getBoundingClientRect().top < threshold) lit = index;
+            });
+            this.active = lit;
         },
     }"
     data-testid="pillars"
 >
-    <div x-ref="inner" class="pillars-scrolly__inner will-change-transform lg:sticky lg:top-20">
+    <div>
         {{ $before ?? '' }}
         <section x-ref="pillars" class="bg-surface-container-low py-14 lg:py-16" id="preco">
             <div class="container-page grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
@@ -155,8 +99,7 @@
             </div>
         </section>
 
-        {{-- Start of the following section moves together with the pillars --}}
+        {{-- The following section (workshops) --}}
         {{ $slot }}
     </div>
-    <div x-ref="spacer" aria-hidden="true"></div>
 </div>

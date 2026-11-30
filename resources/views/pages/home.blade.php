@@ -109,9 +109,9 @@
         </div>
     </section>
 
-    {{-- FACT STRIP + PILLARS + WORKSHOPS: on desktop they move slowly while the pillars add up (components/site/pillars-scrolly) --}}
+    {{-- FACT STRIP + PILLARS + WORKSHOPS: the pillars light up while scrolling (components/site/pillars-scrolly) --}}
     <x-site.pillars-scrolly>
-        {{-- FACT STRIP: part of the slow block, so it does not jump away when the pillars slow down --}}
+        {{-- FACT STRIP --}}
         <x-slot:before>
             <section class="bg-inverse-surface text-inverse-on-surface w-full py-6">
                 <div class="container-page flex flex-col items-center justify-between gap-4 md:flex-row">

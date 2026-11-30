@@ -213,7 +213,7 @@
     }
 }
 
-/* Pillars scrollytelling (components/site/pillars-scrolly). Static unless JS adds .pillars-js. */
+/* Pillars lighting up while scrolling (components/site/pillars-scrolly). Static unless JS adds .pillars-js. */
 @layer components {
     /* Panel icons "add up": hidden until their pillar is reached, then they stay. */
     .pillars-js .pillar-add {
@@ -235,24 +235,13 @@
             transform 0.5s ease;
     }
 
-    /* Desktop slow scroll: pillars "add up" – once reached they stay fully visible. */
-    .pillars-slow .pillar-item.is-future {
+    /* Pillars not reached yet are dimmed; reached ones light up (desktop and mobile). */
+    .pillars-js .pillar-item.is-future {
         opacity: 0.2;
         transform: translateY(10px);
     }
 
-    .pillars-slow .pillar-item.is-added {
-        opacity: 1;
-        transform: none;
-    }
-
-    /* Mobile: pillars fade in and out as they enter and leave the screen. */
-    .pillars-js:not(.pillars-slow) .pillar-item {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    .pillars-js:not(.pillars-slow) .pillar-item.is-visible {
+    .pillars-js .pillar-item.is-added {
         opacity: 1;
         transform: none;
     }
@@ -263,8 +252,7 @@
             transition: none;
         }
 
-        .pillars-js .pillar-item,
-        .pillars-js:not(.pillars-slow) .pillar-item {
+        .pillars-js .pillar-item {
             opacity: 1;
             transform: none;
         }

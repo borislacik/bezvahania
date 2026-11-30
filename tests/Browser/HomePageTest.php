@@ -89,7 +89,7 @@ it('scrolls to the home page section from the menu, also from another page', fun
     $page->assertNoJavaScriptErrors();
 });
 
-it('adds up the pillars while scrolling and lands on the workshops from the menu', function () {
+it('lights the pillars up one after another while scrolling and lands on the workshops from the menu', function () {
     $page = visit('/rezervacia')
         ->resize(1366, 768)
         ->click('[data-cookie-reject]');
@@ -98,27 +98,34 @@ it('adds up the pillars while scrolling and lands on the workshops from the menu
     $page->wait(1.5);
 
     $top = $page->script("() => Math.round(document.getElementById('workshopy').getBoundingClientRect().top)");
-    expect($top)->toBeLessThan(200)->toBeGreaterThan(-50)
-        ->and($page->script("() => document.querySelectorAll('[data-testid=\"pillars\"] .pillar-add.is-added').length"))->toBe(3);
+    expect($top)->toBeLessThan(200)->toBeGreaterThan(-50);
 
-    // The dark fact strip above the pillars moves just as slowly while the pillars are pinned.
-    $offsets = $page->script(<<<'JS'
-        () => {
-            const strip = document.querySelector('[data-testid="pillars"] .bg-inverse-surface');
-            const pillars = document.getElementById('preco');
-            const start = pillars.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.3;
-            const at = (y) => {
-                window.scrollTo({ top: y, behavior: 'instant' });
-                window.dispatchEvent(new Event('scroll'));
-                return Math.round(strip.getBoundingClientRect().top);
-            };
-            return [at(start), at(start + 150)];
+    // Scrolls so that the top of pillar $index is at $fraction of the screen height and counts the lit pillars.
+    $lit = fn (int $index, float $fraction): int => $page->script(<<<JS
+        async () => {
+            const item = document.querySelectorAll('[data-pillar]')[{$index}];
+            const y = item.getBoundingClientRect().top + window.scrollY - window.innerHeight * {$fraction};
+            window.scrollTo({ top: y, behavior: 'instant' });
+            window.dispatchEvent(new Event('scroll'));
+            await new Promise((resolve) => setTimeout(resolve, 100));
+            return document.querySelectorAll('[data-testid="pillars"] .pillar-item.is-added').length;
         }
         JS);
-    expect($offsets[0] - $offsets[1])->toBeLessThan(80)->toBeGreaterThan(20);
 
-    $page->script("() => { window.scrollTo({ top: 0, behavior: 'instant' }); window.dispatchEvent(new Event('scroll')); }");
-    expect($page->script("() => document.querySelectorAll('[data-testid=\"pillars\"] .pillar-add.is-added').length"))->toBe(0);
+    expect($lit(0, 1.2))->toBe(0)
+        ->and($lit(0, 0.8))->toBe(1)
+        ->and($lit(2, 0.5))->toBe(3);
+
+    // No slowed scrolling: the section moves exactly with the page.
+    $moved = $page->script(<<<'JS'
+        () => {
+            const pillars = document.getElementById('preco');
+            const before = pillars.getBoundingClientRect().top;
+            window.scrollBy({ top: 150, behavior: 'instant' });
+            return Math.round(before - pillars.getBoundingClientRect().top);
+        }
+        JS);
+    expect($moved)->toBe(150);
     $page->assertNoJavaScriptErrors();
 });
 
