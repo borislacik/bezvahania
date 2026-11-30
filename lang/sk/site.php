@@ -49,8 +49,13 @@ return [
         'per_person' => '(:price / os. pri 4 osobách)',
         'group' => 'Skupina',
         'group_value' => '2 – 4 osoby (uzavretá)',
+        'equipment' => 'Vybavenie',
         'price' => 'Cena za skupinu',
+        'duration' => 'Trvanie',
         'book_course' => 'Rezervovať termín',
+        'detail' => 'Viac o workshope',
+        'all_workshops' => 'Všetky workshopy',
+        'back' => 'Späť',
     ],
 
     'home' => [
@@ -121,6 +126,20 @@ return [
         'card_with' => 'S workshopom „:course“',
         'card_together' => 'zaplatíte za oba spolu',
         'card_later' => 'Druhý workshop môžete absolvovať aj neskôr – stojí už len :price.',
+        'detail_label' => 'Balík',
+        'detail_value' => 'S workshopom „:course“ spolu za :price – druhý workshop za :second_price',
+    ],
+
+    'workshops' => [
+        'about' => 'O workshope',
+        'other' => 'Ďalšie workshopy',
+        'practical' => 'Praktické informácie',
+        'place' => 'Miesto',
+        'place_value' => 'U vás doma alebo v kancelárii',
+        'payment' => 'Platba',
+        'payment_value' => 'Na mieste po workshope, v hotovosti alebo kartou',
+        'certificate' => 'Osvedčenie',
+        'certificate_value' => 'Osvedčenie o absolvovaní pre každého účastníka',
     ],
 
     'legal' => [

@@ -105,15 +105,19 @@ it('introduces the instructor and keeps the hero without key figures', function 
         ->assertDontSee('rokov v záchrannej službe');
 });
 
-it('shows the workshop cards with a justified text and without the equipment row', function () {
+it('shows the workshop cards without the equipment row, the equipment stays on the workshop detail', function () {
     $course = Course::query()->where('slug', 'kpr-a-aed')->sole();
 
     $this->get(route('home'))
         ->assertOk()
-        ->assertSee('text-justify hyphens-auto">'.$course->short_description, escape: false)
+        ->assertSee($course->short_description)
         ->assertSee('cca 2 hodiny')
-        ->assertDontSee('Vybavenie:')
+        ->assertDontSee(__('site.common.equipment').':')
         ->assertDontSee($course->equipment);
+
+    $this->get(route('workshops.show', $course))
+        ->assertOk()
+        ->assertSee($course->equipment);
 });
 
 it('shows the instructor bio as paragraphs without the credential cards', function () {
@@ -167,4 +171,14 @@ it('underlines the hero highlight with a brush stroke', function () {
     $this->get(route('home'))
         ->assertOk()
         ->assertSee('data-testid="hero-brush"', escape: false);
+});
+
+it('links both the photo and the title of a workshop card to the workshop page', function () {
+    $html = (string) $this->get(route('home'))->assertOk()->getContent();
+    $url = route('workshops.show', 'kpr-a-aed');
+
+    expect(substr_count($html, 'href="'.$url.'"'))->toBeGreaterThanOrEqual(2)
+        ->and($html)->toMatch('/<a\s+href="'.preg_quote($url, '/').'"[^>]*tabindex="-1"[^>]*data-testid="course-photo-link"/s');
+
+    $this->get($url)->assertOk()->assertSee('KPR a záchrana života s AED');
 });

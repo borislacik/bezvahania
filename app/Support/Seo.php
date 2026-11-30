@@ -35,33 +35,35 @@ final class Seo
         );
     }
 
-    /**
-     * Structured data of one workshop; the workshops have no own pages, so it goes on the home page.
-     *
-     * @return array<string, mixed>
-     */
-    public static function courseJsonLd(Course $course): array
+    public static function forCourse(Course $course): self
     {
-        return [
-            '@context' => 'https://schema.org',
-            '@type' => 'Course',
-            'name' => $course->name,
-            'description' => strip_tags($course->short_description),
-            'url' => route('home').'#'.HomeSections::WORKSHOPS,
-            'inLanguage' => 'sk',
-            'provider' => ['@type' => 'Organization', 'name' => config('app.name'), 'url' => route('home')],
-            'offers' => [
-                '@type' => 'Offer',
-                'price' => number_format((float) $course->price, 2, '.', ''),
-                'priceCurrency' => 'EUR',
-                'category' => 'Paid',
-            ],
-            'hasCourseInstance' => [
-                '@type' => 'CourseInstance',
-                'courseMode' => 'Onsite',
-                'location' => ['@type' => 'Place', 'name' => __('site.service_area')],
-            ],
-        ];
+        $description = $course->seo_description ?: Str::limit(strip_tags($course->short_description), 155);
+
+        return new self(
+            title: $course->seo_title ?: $course->name,
+            description: $description,
+            image: $course->imageUrl(),
+            type: 'article',
+            jsonLd: [[
+                '@context' => 'https://schema.org',
+                '@type' => 'Course',
+                'name' => $course->name,
+                'description' => $description,
+                'inLanguage' => 'sk',
+                'provider' => ['@type' => 'Organization', 'name' => config('app.name'), 'url' => route('home')],
+                'offers' => [
+                    '@type' => 'Offer',
+                    'price' => number_format((float) $course->price, 2, '.', ''),
+                    'priceCurrency' => 'EUR',
+                    'category' => 'Paid',
+                ],
+                'hasCourseInstance' => [
+                    '@type' => 'CourseInstance',
+                    'courseMode' => 'Onsite',
+                    'location' => ['@type' => 'Place', 'name' => __('site.service_area')],
+                ],
+            ]],
+        );
     }
 
     /**

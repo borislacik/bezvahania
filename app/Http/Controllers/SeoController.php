@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Course;
 use App\Models\Page;
 use Illuminate\Http\Response;
 
@@ -13,6 +14,10 @@ class SeoController extends Controller
             ->reject(fn (string $route): bool => $route === 'booking.create')
             ->map(fn (string $route): array => ['loc' => route($route), 'lastmod' => null])
             ->push(['loc' => route('booking.create'), 'lastmod' => null])
+            ->merge(Course::query()->active()->get()->map(fn (Course $course): array => [
+                'loc' => route('workshops.show', $course),
+                'lastmod' => $course->updated_at?->toAtomString(),
+            ]))
             ->values();
 
         return response()

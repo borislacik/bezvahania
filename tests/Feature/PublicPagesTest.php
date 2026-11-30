@@ -18,6 +18,7 @@ it('renders every public page', function (string $route, array $parameters = [])
         ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
 })->with([
     'home' => ['home'],
+    'workshop detail' => ['workshops.show', ['course' => 'kpr-a-aed']],
     'booking' => ['booking.create'],
     'privacy' => ['legal.privacy'],
     'terms' => ['legal.terms'],
@@ -43,6 +44,7 @@ it('is a one-pager: the menu links to home page sections from every page', funct
 })->with([
     'home' => ['home'],
     'booking' => ['booking.create'],
+    'workshop detail' => ['workshops.show', ['course' => 'kpr-a-aed']],
     'legal' => ['legal.privacy'],
 ]);
 
@@ -72,15 +74,14 @@ it('shows active workshops and hides inactive ones', function () {
         ->assertOk()
         ->assertSee('KPR a záchrana života s AED')
         ->assertDontSee('Skrytý workshop');
+
+    $this->get(route('workshops.show', $inactive))->assertNotFound();
 });
 
-it('has no workshop detail pages and keeps Course structured data on the home page', function () {
-    $this->get('http://bezvahania.localhost/workshopy/kpr-a-aed')
-        ->assertStatus(301)
-        ->assertRedirect('http://bezvahania.localhost/#workshopy');
-
-    $this->get(route('home'))
+it('renders the workshop detail with Course structured data', function () {
+    $this->get(route('workshops.show', 'kpr-a-aed'))
         ->assertOk()
+        ->assertSee('KPR a záchrana života s AED')
         ->assertSee('"@type":"Course"', escape: false)
         ->assertSee('"priceCurrency":"EUR"', escape: false)
         ->assertSee(route('booking.create', ['workshop' => 'kpr-a-aed']), escape: false);
@@ -108,7 +109,7 @@ it('renders legal page content from the admin and a fallback when empty', functi
     $this->get(route('legal.privacy'))->assertOk()->assertSee('<h2>Prevádzkovateľ</h2>', escape: false);
 });
 
-it('serves a sitemap with all public pages', function () {
+it('serves a sitemap with all public pages and workshops', function () {
     $response = $this->get(route('sitemap'))
         ->assertOk()
         ->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
@@ -119,7 +120,7 @@ it('serves a sitemap with all public pages', function () {
 
     $response->assertDontSee('/o-lektorovi')->assertDontSee('/caste-otazky')->assertDontSee('/kontakt<');
 
-    $response->assertDontSee('/workshopy/');
+    $response->assertSee('<loc>'.route('workshops.show', 'kpr-a-aed').'</loc>', escape: false);
 });
 
 it('blocks robots outside production and allows them in production', function () {

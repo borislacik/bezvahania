@@ -38,6 +38,8 @@ it('lists, creates and edits workshops', function () {
             'short_description' => 'Krátky popis nového workshopu.',
             'is_active' => true,
             'sort_order' => 4,
+            'seo_title' => 'SEO titulok',
+            'seo_description' => 'SEO popis workshopu',
         ])
         ->call('create')
         ->assertHasNoFormErrors();
@@ -45,12 +47,7 @@ it('lists, creates and edits workshops', function () {
     $course = Course::query()->where('slug', 'novy-workshop')->sole();
     expect($course->name)->toBe('Nový workshop')
         ->and($course->getTranslation('name', 'sk'))->toBe('Nový workshop')
-        ->and($course->short_description)->toBe('Krátky popis nového workshopu.');
-
-    Livewire::test(CreateCourse::class)
-        ->assertFormFieldDoesNotExist('equipment')
-        ->assertFormFieldDoesNotExist('description')
-        ->assertFormFieldDoesNotExist('seo_title');
+        ->and($course->seo_title)->toBe('SEO titulok');
 
     Livewire::test(EditCourse::class, ['record' => $existing->getRouteKey()])
         ->assertSchemaStateSet(['name' => 'Starý názov'])

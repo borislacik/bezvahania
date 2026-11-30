@@ -1,6 +1,6 @@
 # ADR 0008: Bez samostatných stránok workshopov
 
-- Stav: prijaté (mení časť [ADR 0007](0007-one-page-website.md))
+- Stav: zrušené 2026-11-30 – stránky workshopov sú späť (prevádzkovateľ ich chce rozšíriť kvôli SEO); platí znovu [ADR 0007](0007-one-page-website.md)
 - Dátum: 2026-11-29
 
 ## Kontext

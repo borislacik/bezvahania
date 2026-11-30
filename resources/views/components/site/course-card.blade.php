@@ -6,7 +6,14 @@
     class="card row-span-6 grid grid-rows-subgrid gap-y-0 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl max-lg:not-last:mb-8"
     data-testid="course-card"
 >
-    <div class="bg-surface-container-high relative h-56 w-full overflow-hidden">
+    {{-- The photo links to the workshop page too; hidden from screen readers and Tab (the title is the same link). --}}
+    <a
+        href="{{ route('workshops.show', $course) }}"
+        class="bg-surface-container-high relative block h-56 w-full overflow-hidden"
+        tabindex="-1"
+        aria-hidden="true"
+        data-testid="course-photo-link"
+    >
         @if ($course->imageUrl())
             <img
                 src="{{ $course->imageUrl() }}"
@@ -44,10 +51,10 @@
         >
             {{ $course->duration_label }}
         </span>
-    </div>
+    </a>
 
     <{{ $headingLevel }} class="text-on-surface px-6 pt-6 pb-2 text-[20px] leading-[26px] font-bold">
-        {{ $course->name }}
+        <a href="{{ route('workshops.show', $course) }}" class="hover:text-primary">{{ $course->name }}</a>
     </{{ $headingLevel }}>
     <p class="text-body-sm text-on-surface-variant px-6 pb-4 text-justify hyphens-auto">{{ $course->short_description }}</p>
 

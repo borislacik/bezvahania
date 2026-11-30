@@ -259,6 +259,14 @@ karta je `grid grid-rows-subgrid row-span-6` (fotka, názov, text, údaje, rámi
 Workshopy, takže rovnaké bloky susedných kariet majú rovnakú výšku; karta bez balíka má prázdny riadok. Browser test
 `lines up the blocks of the workshop cards on desktop`.
 
+### Stránky workshopov späť (30. 11. 2026)
+Požiadavka: „vráť samostatné stránky každého workshopu tak, ako boli predtým … preklik z kariet workshopu sprav nielen
+cez názov workshopu, ale aj cez kliknutie na fotku“. Zmena z 29. 11. je vrátená cez `git revert` (route
+`workshops.show`, `WorkshopController`, `pages/workshops/show.blade.php`, `Seo::forCourse()`, sitemap, akcia
+„Zobraziť na webe“ a polia podrobný popis, vybavenie a SEO v admine). Ponechané ostalo zarovnanie textu kariet do
+bloku a subgrid. Fotka karty je odkaz na detail (`aria-hidden`, `tabindex="-1"`, aby čítačka a klávesnica nemali
+dva rovnaké odkazy). ADR 0008 má stav „zrušené“. Texty detailov sa doplnia neskôr kvôli SEO.
+
 ### Vzorový formulár na odstúpenie od zmluvy (26. 11. 2026)
 - Nová právna stránka **Odstúpenie od zmluvy** (`/odstupenie-od-zmluvy`, route `legal.withdrawal`, kľúč `withdrawal`):
   krátky úvod (odkaz na článok 8 obchodných podmienok, použitie formulára nie je povinné) a vzorový formulár v znení

@@ -10,9 +10,9 @@ Overenie hostingu, deploy skripty a nasadenie sa robia **až keď bude prevádzk
 Dovtedy sa vyvíja celý web aj admin lokálne v Dockeri (pôvodné fázy 2 – 5 zo zadania sa spojili).
 
 ## Štruktúra webu (24. 11. 2026)
-Web je **jedna stránka**: menu skroluje na sekcie úvodnej stránky. Samostatné stránky sú iba rezervácia a právne
-stránky. Pozri [ADR 0007](adr/0007-one-page-website.md). Detaily workshopov boli zrušené 29. 11. 2026, všetko
-potrebné je na kartách a v častých otázkach ([ADR 0008](adr/0008-no-workshop-detail-pages.md)).
+Web je **jedna stránka**: menu skroluje na sekcie úvodnej stránky. Samostatné stránky sú iba rezervácia, detail
+workshopu a právne stránky. Pozri [ADR 0007](adr/0007-one-page-website.md). Detaily workshopov boli 29. 11. 2026 dočasne
+zrušené ([ADR 0008](adr/0008-no-workshop-detail-pages.md)) a 30. 11. 2026 vrátené, doplnia sa o texty kvôli SEO.
 
 ## Doplnené pravidlá a požiadavky
 
