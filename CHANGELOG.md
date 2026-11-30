@@ -6,7 +6,6 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
-- Časté otázky sa rozbaľujú natívnym prvkom `<details>` a fungujú aj bez JavaScriptu (na niektorých telefónoch, napr. Xiaomi, sa odpovede predtým neotvárali).
 - Cena workshopu Taktická prvá pomoc v kríze je 250 €.
 - Rezervačný formulár: počet účastníkov je krátke číselné pole (1 – 4), rezervovať sa môže aj jednotlivec. Podčiarknutie „bez váhania“ v úvode je ťah štetcom ako na logu.
 - Citát lektora: dekoratívne úvodzovky sú na hornom okraji rámika a neprekrývajú text.

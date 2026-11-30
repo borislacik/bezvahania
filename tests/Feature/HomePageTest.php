@@ -168,14 +168,3 @@ it('underlines the hero highlight with a brush stroke', function () {
         ->assertOk()
         ->assertSee('data-testid="hero-brush"', escape: false);
 });
-
-it('renders the FAQ as native details that open without JavaScript', function () {
-    $html = (string) $this->get(route('home'))->assertOk()->getContent();
-    $start = (int) strpos($html, 'data-testid="faq-list"');
-    $faqList = substr($html, $start, (int) strpos($html, '</section>', $start) - $start);
-
-    expect($faqList)->toContain('<details name="faq"')
-        ->toContain('<summary')
-        ->not->toContain('x-cloak')
-        ->not->toContain('x-show');
-});
