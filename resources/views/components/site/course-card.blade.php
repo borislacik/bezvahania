@@ -45,12 +45,6 @@
                 {{ $course->badge }}
             </span>
         @endif
-
-        <span
-            class="font-heading text-label-badge text-on-surface absolute right-3 bottom-3 rounded-lg bg-white/70 px-3 py-1 font-bold shadow-sm backdrop-blur-md"
-        >
-            {{ $course->duration_label }}
-        </span>
     </a>
 
     <{{ $headingLevel }} class="text-on-surface px-6 pt-6 pb-2 text-[20px] leading-[26px] font-bold">
@@ -65,6 +59,13 @@
                 {{ __('site.common.group') }}:
             </dt>
             <dd class="text-on-surface text-right font-semibold">{{ __('site.common.group_value') }}</dd>
+        </div>
+        <div class="flex items-center justify-between gap-4" data-testid="course-duration">
+            <dt class="text-on-surface-variant flex items-center gap-1.5">
+                <x-site.icon name="schedule" class="size-[18px]" />
+                {{ __('site.common.duration') }}:
+            </dt>
+            <dd class="text-on-surface text-right font-semibold">{{ $course->duration_label }}</dd>
         </div>
         <div class="flex items-center justify-between gap-4">
             <dt class="text-on-surface-variant flex items-center gap-1.5">

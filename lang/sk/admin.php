@@ -35,7 +35,7 @@ return [
         'slug' => 'Adresa (URL)',
         'slug_help' => 'Časť adresy, napr. kpr-a-aed → /workshopy/kpr-a-aed',
         'badge' => 'Štítok',
-        'badge_help' => 'Krátky štítok na karte, napr. „Pokročilý tréning“.',
+        'badge_help' => 'Krátky štítok na fotke workshopu (karta aj detail), napr. „Kľúčový“. Inde sa nezobrazuje.',
         'short_description' => 'Krátky popis',
         'description' => 'Podrobný popis',
         'duration_label' => 'Trvanie',

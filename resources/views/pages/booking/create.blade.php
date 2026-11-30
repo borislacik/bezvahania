@@ -277,12 +277,7 @@
                                             x-model="course"
                                             @checked ((string) old('course_id', $selectedCourse?->id) === (string) $course->id)
                                         />
-                                        @if ($course->badge)
-                                            <span
-                                                class="font-heading text-label-badge text-primary mb-1 block font-bold uppercase"
-                                                >{{ $course->badge }}</span
-                                            >
-                                        @endif
+                                        {{-- No badge here: it belongs only on the workshop photos, so nobody takes it for the name. --}}
                                         <span
                                             class="font-heading text-label-lg text-on-surface block font-bold"
                                             >{{ $course->name }}</span
