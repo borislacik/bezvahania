@@ -9,7 +9,8 @@
         ></div>
 
         <div class="container-page relative">
-            <ul class="flex flex-wrap items-center gap-2 pb-6">
+            {{-- Hidden on phones so the heading starts right away. --}}
+            <ul class="hidden flex-wrap items-center gap-2 pb-6 md:flex" data-testid="hero-pills">
                 <li class="eyebrow bg-surface-container-lowest text-primary shadow-sm">
                     <x-site.icon name="verified" class="size-4" />
                     {{ __('site.home.pills.practice') }}

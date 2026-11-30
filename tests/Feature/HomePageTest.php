@@ -141,3 +141,9 @@ it('renders Markdown links in FAQ answers safely and keeps plain text in the str
         ->not->toContain('javascript:')
         ->and($faq->answerText())->toBe("Prvý riadok <b>tučne</b>\nzlý a dobrý");
 });
+
+it('hides the hero pills on phones', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('class="hidden flex-wrap items-center gap-2 pb-6 md:flex" data-testid="hero-pills"', escape: false);
+});
