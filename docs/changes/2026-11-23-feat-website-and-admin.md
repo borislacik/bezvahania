@@ -278,7 +278,7 @@ Browser test `lights the pillars up one after another while scrolling …`.
 Z návrhov na vylepšenie UX používateľ vybral body 5, 9 a 10: pevné tlačidlo „Rezervovať termín“ na mobile, pruh s
 postupom rezervácie na mobile a „Pridať do kalendára“ (bez pripomienkového e-mailu). Podrobnosti v
 [features/booking.md](../features/booking.md#mobil-a-kalendár). Bez nového balíka – súbor `.ics` sa skladá v
-`AppSupportBookingCalendar`.
+`App\Support\BookingCalendar`.
 
 ### Vzorový formulár na odstúpenie od zmluvy (26. 11. 2026)
 - Nová právna stránka **Odstúpenie od zmluvy** (`/odstupenie-od-zmluvy`, route `legal.withdrawal`, kľúč `withdrawal`):
