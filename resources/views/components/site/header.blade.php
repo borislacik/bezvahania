@@ -76,7 +76,7 @@
                 <a
                     href="{{ $link['href'] }}"
                     @click="menu = false"
-                    class="font-heading text-headline-sm rounded-lg px-3 py-3"
+                    class="font-heading text-headline-sm rounded-lg px-3 py-3 text-right"
                     :class="active === '{{ $link['section'] }}' ? 'text-primary bg-surface-container-low' : 'text-on-surface hover:bg-surface-container-low'"
                 >
                     {{ $link['label'] }}
