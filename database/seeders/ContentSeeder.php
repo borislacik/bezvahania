@@ -63,7 +63,7 @@ class ContentSeeder extends Seeder
                 'description' => '<p>Workshop pre motoristov, kutilov, športovcov a všetkých, ktorí chcú zvládnuť aj vážne úrazy.</p><ul><li>masívne krvácanie a použitie turniketu (CAT, SOFTT)</li><li>tlakové a hemostatické obväzy</li><li>postup pri autonehode a zabezpečenie miesta</li><li>stabilizácia zraneného do príchodu záchranky</li></ul>',
                 'duration_label' => 'cca 3 hodiny',
                 'equipment' => 'Turnikety CAT, izraelské obväzy, hemostatiká',
-                'price' => 200,
+                'price' => 250,
                 'image' => 'workshop-tccc.webp',
                 'is_featured' => false,
                 'is_bundled' => false,
