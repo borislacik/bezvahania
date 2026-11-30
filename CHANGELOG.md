@@ -6,7 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
-- Časté otázky: nové odpovede na „Ako prebieha workshop?“ a „Musíme mať doma špeciálny priestor?“.
+- Časté otázky: nové odpovede na „Ako prebieha workshop?“, „Musíme mať doma špeciálny priestor?“ a „Pre koho je workshop vhodný?“.
 - Poradie fotiek lektora: druhá je fotka zo záchrannej služby, tretia nácvik KPR.
 - Nový popis lektora (hasič a zdravotnícky záchranár v HaZZ, vzdelanie, kurzy PHTLS, TECC a Stop the Bleed, pôsobenie na Ukrajine s Frontline Medics, dobrovoľnícka výučba). V admine pri popise nápoveda, že každý riadok je odsek.
 - Sekcia lektora: bez troch kartičiek (osvedčenie, prax z terénu, prednemocničná starostlivosť); každý riadok popisu lektora je samostatný odsek.
