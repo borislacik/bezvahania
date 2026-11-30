@@ -274,6 +274,12 @@ nepripína (bez `sticky`, spacera a posunu), pilier sa rozsvieti, keď jeho vrch
 (ďalšie, vždy po predchádzajúcom) výšky obrazovky; rovnako na počítači aj na mobile. Ikony v paneli pribúdajú s nimi.
 Browser test `lights the pillars up one after another while scrolling …`.
 
+### Mobilné tlačidlo, postup rezervácie a kalendár (30. 11. 2026)
+Z návrhov na vylepšenie UX používateľ vybral body 5, 9 a 10: pevné tlačidlo „Rezervovať termín“ na mobile, pruh s
+postupom rezervácie na mobile a „Pridať do kalendára“ (bez pripomienkového e-mailu). Podrobnosti v
+[features/booking.md](../features/booking.md#mobil-a-kalendár). Bez nového balíka – súbor `.ics` sa skladá v
+`AppSupportBookingCalendar`.
+
 ### Vzorový formulár na odstúpenie od zmluvy (26. 11. 2026)
 - Nová právna stránka **Odstúpenie od zmluvy** (`/odstupenie-od-zmluvy`, route `legal.withdrawal`, kľúč `withdrawal`):
   krátky úvod (odkaz na článok 8 obchodných podmienok, použitie formulára nie je povinné) a vzorový formulár v znení

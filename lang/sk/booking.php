@@ -73,6 +73,14 @@ return [
     'consent_required' => 'Pred rezerváciou potvrďte súhlas s obchodnými a storno podmienkami a so spracovaním osobných údajov.',
 
     'submit' => 'Záväzne rezervovať workshop',
+
+    'progress' => [
+        'choose_course' => 'Vyberte workshop',
+        'choose_day' => 'Vyberte deň',
+        'choose_slot' => 'vyberte časť dňa',
+        'slots' => ['morning' => 'doobeda', 'afternoon' => 'poobede'],
+        'continue' => 'Pokračovať',
+    ],
     'payment_note' => 'Platba až po skončení workshopu, v hotovosti alebo kartou.',
 
     'confirmation' => [

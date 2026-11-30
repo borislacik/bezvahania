@@ -72,7 +72,7 @@
                     {{-- LEFT: workshop, date, slot --}}
                     <div class="flex flex-col gap-8 lg:col-span-7">
                         {{-- Step 1: workshop --}}
-                        <fieldset>
+                        <fieldset x-ref="courseStep" class="scroll-mt-28">
                             <legend class="mb-3 flex items-center gap-2">
                                 <x-site.step-number>1</x-site.step-number>
                                 <span
@@ -117,7 +117,7 @@
                         </fieldset>
 
                         {{-- Step 2: day --}}
-                        <fieldset>
+                        <fieldset x-ref="dateStep" class="scroll-mt-28">
                             <legend class="mb-3 flex w-full items-center justify-between gap-2">
                                 <span class="flex items-center gap-2">
                                     <x-site.step-number>2</x-site.step-number>
@@ -243,7 +243,7 @@
                         </fieldset>
 
                         {{-- Step 3: slot --}}
-                        <fieldset x-ref="slots">
+                        <fieldset x-ref="slots" class="scroll-mt-28">
                             <legend class="mb-3 flex items-center gap-2">
                                 <x-site.step-number>3</x-site.step-number>
                                 <span
@@ -302,7 +302,10 @@
 
                     {{-- RIGHT: contact details + summary --}}
                     <div class="flex flex-col lg:col-span-5">
-                        <div class="bg-surface-container-low flex flex-col gap-5 rounded-xl p-6">
+                        <div
+                            class="bg-surface-container-low flex scroll-mt-28 flex-col gap-5 rounded-xl p-6"
+                            x-ref="contactStep"
+                        >
                             <div class="flex items-center gap-2">
                                 <x-site.step-number>4</x-site.step-number>
                                 <h2 class="text-headline-sm text-on-surface font-bold">
@@ -504,6 +507,7 @@
                         <button
                             type="submit"
                             class="btn-primary text-headline-sm mt-6 w-full py-4"
+                            x-ref="submit"
                             data-testid="booking-submit"
                         >
                             {{ __('booking.submit') }}
@@ -513,6 +517,44 @@
                             <x-site.icon name="lock" class="size-4" />
                             {{ __('booking.payment_note') }}
                         </p>
+                    </div>
+                </div>
+
+                {{-- Phones and tablets: what is chosen so far, the price and a button to the next step. --}}
+                <div
+                    class="border-surface-container bg-surface-container-lowest/95 fixed inset-x-0 bottom-0 z-50 border-t px-4 py-3 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur-md transition-transform duration-300 lg:hidden"
+                    :class="submitVisible ? 'translate-y-full' : 'translate-y-0'"
+                    x-cloak
+                    data-testid="booking-progress-bar"
+                >
+                    <div class="flex items-center gap-3">
+                        <div class="text-body-sm min-w-0 flex-1">
+                            <p
+                                class="text-on-surface truncate font-bold"
+                                x-text="selectedCourse?.name ?? @js(__('booking.progress.choose_course'))"
+                            ></p>
+                            <p
+                                class="text-on-surface-variant truncate"
+                                x-text="
+                                    ! date
+                                        ? @js(__('booking.progress.choose_day'))
+                                        : shortDate + ' · ' + (slot ? @js(__('booking.progress.slots'))[slot] : @js(__('booking.progress.choose_slot')))
+                                "
+                            ></p>
+                        </div>
+                        <span
+                            class="font-heading text-headline-sm text-primary shrink-0 font-bold"
+                            x-text="priceOf(course) ?? ''"
+                        ></span>
+                        <button
+                            type="button"
+                            class="btn-primary shrink-0 px-4 py-2.5"
+                            @click="continueBooking()"
+                            data-testid="booking-progress-continue"
+                        >
+                            {{ __('booking.progress.continue') }}
+                            <x-site.icon name="arrow_forward" class="size-4" />
+                        </button>
                     </div>
                 </div>
             </form>

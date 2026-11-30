@@ -4,10 +4,12 @@ namespace App\Mail;
 
 use App\Models\Booking;
 use App\Models\Setting;
+use App\Support\BookingCalendar;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
+use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -27,5 +29,18 @@ class BookingConfirmedMail extends Mailable implements ShouldQueue
     public function content(): Content
     {
         return new Content(markdown: 'mail.booking-confirmed');
+    }
+
+    /**
+     * The workshop as a calendar event ("Pridať do kalendára").
+     *
+     * @return array<int, Attachment>
+     */
+    public function attachments(): array
+    {
+        return [
+            Attachment::fromData(fn (): string => BookingCalendar::ics($this->booking), BookingCalendar::filename($this->booking))
+                ->withMime('text/calendar; charset=UTF-8; method=PUBLISH'),
+        ];
     }
 }

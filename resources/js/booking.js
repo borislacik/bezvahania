@@ -19,9 +19,49 @@ export function bookingForm({
         priceUrl,
         bundlePrices: {},
 
+        submitVisible: false,
+
         init() {
             // A form shown again after a validation error may already contain the contact.
             this.checkBundlePrice();
+
+            // The mobile progress bar hides once the submit button is on the screen.
+            if (this.$refs.submit && 'IntersectionObserver' in window) {
+                new IntersectionObserver(([entry]) => (this.submitVisible = entry.isIntersecting)).observe(
+                    this.$refs.submit,
+                );
+            }
+        },
+
+        /** The first step that still needs an answer (ref name). */
+        get nextStep() {
+            if (!this.course) {
+                return 'courseStep';
+            }
+            if (!this.date) {
+                return 'dateStep';
+            }
+            if (!this.slot) {
+                return 'slots';
+            }
+
+            return 'contactStep';
+        },
+
+        continueBooking() {
+            this.$refs[this.nextStep]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        },
+
+        get shortDate() {
+            if (!this.date) {
+                return null;
+            }
+
+            return new Date(`${this.date}T12:00:00`).toLocaleDateString('sk-SK', {
+                weekday: 'short',
+                day: 'numeric',
+                month: 'numeric',
+            });
         },
 
         /**

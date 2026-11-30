@@ -105,3 +105,15 @@ Lokálne ich zachytáva Mailpit (http://localhost:8025), frontu spracúva služb
   zmenia na balíkové a pribudne „balíková cena“. Odpoveď obsahuje iba ceny (žiadne údaje o rezervácii), neplatný
   e-mail či telefón sa ignoruje, limit 10 dopytov za minútu na IP (`booking-price`). Cena sa pri uložení rezervácie
   vždy počíta znova (`CreateBooking`).
+
+## Mobil a kalendár
+- **Pevné tlačidlo „Rezervovať termín“** (`components/site/mobile-booking-bar.blade.php`): na mobile a tablete sa na
+  všetkých stránkach okrem rezervácie zobrazí dole po prescrolovaní 500 px; na detaile workshopu vedie na rezerváciu s
+  predvybraným workshopom.
+- **Ukazovateľ postupu v rezervácii** (mobil a tablet): pevný pruh dole s vybraným workshopom, dátumom a časťou dňa,
+  cenou (aj balíkovou) a tlačidlom „Pokračovať“, ktoré posunie na prvý nevyplnený krok (workshop → deň → časť dňa →
+  kontakt). Skryje sa, keď je na obrazovke tlačidlo „Záväzne rezervovať“.
+- **Pridať do kalendára** (`App\Support\BookingCalendar`): potvrdzovací e-mail má v prílohe udalosť `.ics` (čas v UTC,
+  miesto = adresa konania, v popise číslo rezervácie, počet účastníkov a kontakt na lektora) a potvrdzovacia stránka
+  tlačidlo na jej stiahnutie (`booking.calendar`, podpísaný odkaz platný 7 dní). Odkazy na Google Kalendár zámerne nie sú –
+  adresa by bola v URL. Pripomienkový e-mail sa zatiaľ neposiela (prevádzkovateľ sa ozve sám).

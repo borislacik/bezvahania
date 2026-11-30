@@ -194,3 +194,14 @@ it('shows the workshop badge only on the photos and the duration among the card 
     $this->get(route('workshops.show', 'kpr-a-aed'))->assertOk()
         ->assertSeeInOrder(['<h1', 'KPR a záchrana života s AED', 'data-testid="course-badge"', 'Kľúčový'], escape: false);
 });
+
+it('shows the fixed mobile booking button on the website but not on the booking page', function () {
+    $this->get(route('home'))->assertOk()->assertSee('data-testid="mobile-booking-bar"', escape: false);
+    $this->get(route('workshops.show', 'kpr-a-aed'))->assertOk()
+        ->assertSee('data-testid="mobile-booking-bar"', escape: false)
+        ->assertSee(route('booking.create', ['workshop' => 'kpr-a-aed']).'#rezervacia', escape: false);
+
+    $this->get(route('booking.create'))->assertOk()
+        ->assertDontSee('data-testid="mobile-booking-bar"', escape: false)
+        ->assertSee('data-testid="booking-progress-bar"', escape: false);
+});

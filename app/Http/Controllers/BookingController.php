@@ -11,12 +11,14 @@ use App\Models\Booking;
 use App\Models\Course;
 use App\Models\Page;
 use App\Support\Availability;
+use App\Support\BookingCalendar;
 use App\Support\BundlePricing;
 use App\Support\Seo;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Number;
 
@@ -58,6 +60,19 @@ class BookingController extends Controller
         }
 
         return redirect()->to(URL::temporarySignedRoute('booking.show', now()->addDays(7), ['booking' => $booking->reference]));
+    }
+
+    /**
+     * The booked workshop as an .ics calendar event (signed link from the confirmation page).
+     */
+    public function calendar(Booking $booking): Response
+    {
+        $booking->load('course');
+
+        return response(BookingCalendar::ics($booking), 200, [
+            'Content-Type' => 'text/calendar; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="'.BookingCalendar::filename($booking).'"',
+        ]);
     }
 
     public function show(Booking $booking): View

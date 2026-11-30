@@ -89,6 +89,14 @@
                 @endif
 
                 <p class="text-body-md text-on-surface-variant">{{ __('booking.confirmation.next') }}</p>
+                <a
+                    href="{{ URL::temporarySignedRoute('booking.calendar', now()->addDays(7), ['booking' => $booking->reference]) }}"
+                    class="btn-light ring-surface-container ring-1"
+                    data-testid="booking-calendar"
+                >
+                    <x-site.icon name="calendar_month" class="size-5" />
+                    {{ __('calendar.add') }}
+                </a>
                 <p class="text-body-sm text-on-surface-variant">
                     {!! __('booking.confirmation.change', [
                         'email' => '<a class="text-primary underline" href="mailto:'.e($settings['contact_email']).'">'.e($settings['contact_email']).'</a>',

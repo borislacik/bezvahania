@@ -20,6 +20,8 @@
 
 {{ __('mail.booking_confirmed.payment') }}
 
+{{ __('mail.booking_confirmed.calendar') }}
+
 {{ __('mail.booking_confirmed.change', ['email' => \App\Models\Setting::get('contact_email')]) }}
 
 {{ __('mail.booking_confirmed.cancellation_terms', ['url' => route('legal.cancellation'), 'phone' => \App\Models\Setting::get('contact_phone')]) }}

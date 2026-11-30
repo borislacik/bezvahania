@@ -26,6 +26,7 @@
     <main id="main" class="flex-1 pt-20" tabindex="-1">{{ $slot }}</main>
 
     <x-site.footer />
+    <x-site.mobile-booking-bar />
     <x-site.cookie-banner />
 </body>
 </html>
