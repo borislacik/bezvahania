@@ -212,3 +212,8 @@ it('has a "Viac o workshope" link under the text of each workshop card', functio
     expect(substr_count($html, 'data-testid="course-detail-link"'))->toBe(3)
         ->and($html)->toMatch('/href="'.preg_quote(route('workshops.show', 'kpr-a-aed'), '/').'"[^>]*data-testid="course-detail-link"/s');
 });
+
+it('keeps the current hero and shows the full-width hero draft only with ?navrh=hero', function () {
+    $this->get(route('home'))->assertOk()->assertDontSee('data-testid="hero-full"', escape: false);
+    $this->get(route('home', ['navrh' => 'hero']))->assertOk()->assertSee('data-testid="hero-full"', escape: false);
+});
