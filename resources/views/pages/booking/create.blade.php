@@ -394,11 +394,7 @@
                                     inputmode="numeric"
                                     class="max-w-24"
                                     required
-                                >
-                                    <p class="text-body-sm text-on-surface-variant mt-1">
-                                        {{ __('booking.participants_help', ['max' => \App\Models\Booking::MAX_PARTICIPANTS]) }}
-                                    </p>
-                                </x-site.field>
+                                />
 
                                 <x-site.field
                                     name="note"

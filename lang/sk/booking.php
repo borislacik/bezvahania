@@ -53,7 +53,6 @@ return [
         'note' => 'napr. máme malé bábätko, chceli by sme sa zamerať aj na dusenie u detí',
     ],
 
-    'participants_help' => 'Najviac :max osoby. Ak sa workshopu zúčastníte sami, napíšte 1.',
     'area_note' => 'Doprava do 60 km od Bratislavy je v cene, ďalej podľa individuálnej dohody.',
 
     'summary' => [

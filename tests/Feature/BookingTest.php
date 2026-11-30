@@ -283,8 +283,7 @@ it('lets a single person book the workshop through a short number field', functi
         ->assertSee('type="number"', escape: false)
         ->assertSee('name="participants"', escape: false)
         ->assertSee('min="1"', escape: false)
-        ->assertSee('max="4"', escape: false)
-        ->assertSee(__('booking.participants_help', ['max' => 4]));
+        ->assertSee('max="4"', escape: false);
 
     $this->post(route('booking.store'), bookingPayload(['participants' => 1]))->assertSessionHasNoErrors();
 
