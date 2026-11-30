@@ -27,6 +27,7 @@
         <env name="ADMIN_DOMAIN" value="admin.bezvahania.localhost"/>
         <env name="ADMIN_URL" value="http://admin.bezvahania.localhost"/>
         <env name="ADMIN_MFA_REQUIRED" value="false"/>
+        <env name="TRUSTED_PROXIES" value=""/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>
