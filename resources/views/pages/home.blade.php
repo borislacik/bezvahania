@@ -178,14 +178,14 @@
 
     {{--
         FAQ + TESTIMONIALS. Desktop: FAQ on the left (2/3), testimonials on the right (1/3, two at a time, rotating
-        when there are more). Mobile: as before – testimonials first, then the FAQ.
+        when there are more). Mobile: the FAQ first, then the testimonials.
     --}}
     @if ($faqs->isNotEmpty() || $testimonials->isNotEmpty())
         @php ($both = $faqs->isNotEmpty() && $testimonials->isNotEmpty())
         <section class="section bg-surface">
             <div @class (['container-page grid grid-cols-1 gap-x-12', 'lg:grid-cols-3' => $both])>
                 @if ($testimonials->isNotEmpty())
-                    <div id="skusenosti" @class (['order-1', 'lg:col-start-3 lg:row-start-1' => $both])>
+                    <div id="skusenosti" @class (['order-3', 'lg:col-start-3 lg:row-start-1' => $both])>
                         <x-site.section-heading
                             icon="reviews"
                             :eyebrow="__('site.home.testimonials_eyebrow')"
@@ -194,7 +194,7 @@
                             :compact="$both"
                         />
                     </div>
-                    <div @class (['order-2 mb-16', 'lg:col-start-3 lg:row-start-2 lg:mb-0' => $both])>
+                    <div @class (['order-4', 'lg:col-start-3 lg:row-start-2' => $both])>
                         <x-site.testimonials :testimonials="$testimonials" :stacked="$both" />
                     </div>
                 @endif
@@ -202,7 +202,7 @@
                 @if ($faqs->isNotEmpty())
                     <div
                         id="{{ \App\Support\HomeSections::FAQ }}"
-                        @class (['order-3', 'lg:col-span-2 lg:col-start-1 lg:row-start-1 lg:self-end' => $both])
+                        @class (['order-1', 'lg:col-span-2 lg:col-start-1 lg:row-start-1 lg:self-end' => $both])
                     >
                         <x-site.section-heading
                             icon="help"
@@ -211,7 +211,7 @@
                             :align="$both ? 'responsive' : 'center'"
                         />
                     </div>
-                    <div @class (['order-4', 'lg:col-span-2 lg:col-start-1 lg:row-start-2' => $both])>
+                    <div @class (['order-2', 'mb-16 lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:mb-0' => $both])>
                         <x-site.faq-list :faqs="$faqs" @class(['lg:max-w-none' => $both]) />
                     </div>
                 @endif

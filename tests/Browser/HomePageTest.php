@@ -188,3 +188,15 @@ it('lines up the blocks of the workshop cards on desktop', function () {
         ->and(array_column($tops, 5))->each->toBe($tops[0][5]);
     $page->assertNoJavaScriptErrors();
 });
+
+it('shows the FAQ before the testimonials on phones and beside them on desktop', function () {
+    $page = visit('/')->resize(375, 812);
+    $order = "() => document.getElementById('otazky').getBoundingClientRect().top < document.getElementById('skusenosti').getBoundingClientRect().top";
+
+    expect($page->script($order))->toBeTrue();
+
+    $page->resize(1366, 900);
+    $side = "() => document.getElementById('otazky').getBoundingClientRect().left < document.getElementById('skusenosti').getBoundingClientRect().left";
+    expect($page->script($side))->toBeTrue();
+    $page->assertNoJavaScriptErrors();
+});
