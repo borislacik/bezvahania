@@ -3,7 +3,7 @@
 return [
     'eyebrow' => 'Online rezervácia',
     'title' => 'Zarezervujte si termín priamo k vám',
-    'lead' => 'Vyberte deň a časť dňa v kalendári, zvoľte workshop a vyplňte kontaktné údaje. Rezervácia je potvrdená hneď a potvrdenie vám príde e-mailom.',
+    'lead' => 'Zvoľte workshop, v kalendári vyberte deň a časť dňa a vyplňte kontaktné údaje. Rezervácia je potvrdená hneď a potvrdenie vám príde e-mailom.',
 
     'steps' => [
         'date' => 'Výber dňa',

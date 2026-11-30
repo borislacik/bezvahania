@@ -289,3 +289,9 @@ it('lets a single person book the workshop through a short number field', functi
 
     expect(Booking::query()->sole()->participants)->toBe(1);
 });
+
+it('asks for the workshop before the day and the slot', function () {
+    $this->get(route('booking.create'))
+        ->assertOk()
+        ->assertSeeInOrder([__('booking.steps.course'), __('booking.steps.date'), __('booking.steps.slot'), __('booking.steps.contact')]);
+});

@@ -69,13 +69,58 @@
                 @endif
 
                 <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
-                    {{-- LEFT: date, slot, workshop --}}
+                    {{-- LEFT: workshop, date, slot --}}
                     <div class="flex flex-col gap-8 lg:col-span-7">
-                        {{-- Step 1: day --}}
+                        {{-- Step 1: workshop --}}
+                        <fieldset>
+                            <legend class="mb-3 flex items-center gap-2">
+                                <x-site.step-number>1</x-site.step-number>
+                                <span
+                                    class="text-headline-sm text-on-surface font-heading font-bold"
+                                    >{{ __('booking.steps.course') }}</span
+                                >
+                            </legend>
+                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                                @foreach ($courses as $course)
+                                    <label
+                                        class="has-[:focus-visible]:ring-primary-container cursor-pointer rounded-xl p-3.5 text-left transition-all has-[:focus-visible]:ring-2"
+                                        :class="course === '{{ $course->id }}' ? 'bg-surface-container-highest ring-primary-container shadow-sm ring-2' : 'bg-surface-container-low hover:bg-surface-container'"
+                                    >
+                                        <input
+                                            type="radio"
+                                            name="course_id"
+                                            value="{{ $course->id }}"
+                                            class="sr-only"
+                                            x-model="course"
+                                            @checked ((string) old('course_id', $selectedCourse?->id) === (string) $course->id)
+                                        />
+                                        {{-- No badge here: it belongs only on the workshop photos, so nobody takes it for the name. --}}
+                                        <span
+                                            class="font-heading text-label-lg text-on-surface block font-bold"
+                                            >{{ $course->name }}</span
+                                        >
+                                        <span class="text-body-sm text-on-surface-variant">
+                                            <span
+                                                :class="bundlePrices['{{ $course->id }}'] && 'text-primary font-bold'"
+                                                x-text="priceOf('{{ $course->id }}')"
+                                                data-course-price="{{ $course->id }}"
+                                                >{{ Number::currency((float) $course->price, 'EUR', 'sk', 0) }}</span
+                                            >
+                                            {{ __('site.common.per_group') }}
+                                        </span>
+                                    </label>
+                                @endforeach
+                            </div>
+                            @error ('course_id')
+                                <p class="field-error">{{ $message }}</p>
+                            @enderror
+                        </fieldset>
+
+                        {{-- Step 2: day --}}
                         <fieldset>
                             <legend class="mb-3 flex w-full items-center justify-between gap-2">
                                 <span class="flex items-center gap-2">
-                                    <x-site.step-number>1</x-site.step-number>
+                                    <x-site.step-number>2</x-site.step-number>
                                     <span
                                         class="text-headline-sm text-on-surface font-heading font-bold"
                                         >{{ __('booking.steps.date') }}</span
@@ -197,10 +242,10 @@
                             @enderror
                         </fieldset>
 
-                        {{-- Step 2: slot --}}
+                        {{-- Step 3: slot --}}
                         <fieldset x-ref="slots">
                             <legend class="mb-3 flex items-center gap-2">
-                                <x-site.step-number>2</x-site.step-number>
+                                <x-site.step-number>3</x-site.step-number>
                                 <span
                                     class="text-headline-sm text-on-surface font-heading font-bold"
                                     >{{ __('booking.steps.slot') }}</span
@@ -250,51 +295,6 @@
                                 @endforeach
                             </div>
                             @error ('time_slot')
-                                <p class="field-error">{{ $message }}</p>
-                            @enderror
-                        </fieldset>
-
-                        {{-- Step 3: workshop --}}
-                        <fieldset>
-                            <legend class="mb-3 flex items-center gap-2">
-                                <x-site.step-number>3</x-site.step-number>
-                                <span
-                                    class="text-headline-sm text-on-surface font-heading font-bold"
-                                    >{{ __('booking.steps.course') }}</span
-                                >
-                            </legend>
-                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                                @foreach ($courses as $course)
-                                    <label
-                                        class="has-[:focus-visible]:ring-primary-container cursor-pointer rounded-xl p-3.5 text-left transition-all has-[:focus-visible]:ring-2"
-                                        :class="course === '{{ $course->id }}' ? 'bg-surface-container-highest ring-primary-container shadow-sm ring-2' : 'bg-surface-container-low hover:bg-surface-container'"
-                                    >
-                                        <input
-                                            type="radio"
-                                            name="course_id"
-                                            value="{{ $course->id }}"
-                                            class="sr-only"
-                                            x-model="course"
-                                            @checked ((string) old('course_id', $selectedCourse?->id) === (string) $course->id)
-                                        />
-                                        {{-- No badge here: it belongs only on the workshop photos, so nobody takes it for the name. --}}
-                                        <span
-                                            class="font-heading text-label-lg text-on-surface block font-bold"
-                                            >{{ $course->name }}</span
-                                        >
-                                        <span class="text-body-sm text-on-surface-variant">
-                                            <span
-                                                :class="bundlePrices['{{ $course->id }}'] && 'text-primary font-bold'"
-                                                x-text="priceOf('{{ $course->id }}')"
-                                                data-course-price="{{ $course->id }}"
-                                                >{{ Number::currency((float) $course->price, 'EUR', 'sk', 0) }}</span
-                                            >
-                                            {{ __('site.common.per_group') }}
-                                        </span>
-                                    </label>
-                                @endforeach
-                            </div>
-                            @error ('course_id')
                                 <p class="field-error">{{ $message }}</p>
                             @enderror
                         </fieldset>

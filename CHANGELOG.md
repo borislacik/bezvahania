@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Rezervácia: najprv výber workshopu, potom deň a časť dňa.
 - Karty workshopov: trvanie je v údajoch medzi skupinou a cenou (nie na fotke). Štítok workshopu („Kľúčový“, „Univerzálny“, „Špecializovaný“) sa zobrazuje iba na fotkách (karta, detail), nie vo výbere workshopu pri rezervácii ani pri nadpise detailu.
 - Samostatné stránky workshopov (`/workshopy/{slug}`) sú späť (dočasne boli zrušené, ADR 0008): na detail vedie názov aj fotka na karte workshopu, v admine je znovu podrobný popis, vybavenie a SEO workshopu, workshopy sú v `sitemap.xml`.
 - Mobilné menu: položky sú zarovnané vpravo.
