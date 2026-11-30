@@ -124,6 +124,7 @@
                         <div>
                             <p class="font-heading text-headline-sm font-bold">{{ __('site.home.fact_title') }}</p>
                             <p class="text-body-sm text-inverse-on-surface/80">{{ __('site.home.fact_text') }}</p>
+                            <p class="text-label-md text-inverse-on-surface/60 mt-1" data-testid="fact-source">{{ __('site.home.fact_source') }}</p>
                         </div>
                     </div>
                     <p class="ecg-badge relative flex h-14 w-64 shrink-0 items-center justify-center">

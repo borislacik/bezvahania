@@ -75,7 +75,8 @@ return [
         'hero_card_title' => 'Aktuálne odporúčania ERC',
         'hero_card_text' => 'Postupy podľa European Resuscitation Council',
         'fact_title' => 'Kritický čas: prvých 3 až 5 minút',
-        'fact_text' => 'Záchranka je na mieste spravidla až o niekoľko minút neskôr. O tom, čo sa deje dovtedy, rozhodujete vy.',
+        'fact_text' => 'Každá minúta oneskorenia defibrilácie znižuje pravdepodobnosť prežitia o 10 %. Záchranka je pritom na mieste spravidla až o niekoľko minút neskôr – o tom, čo sa deje dovtedy, rozhodujete vy.',
+        'fact_source' => 'Zdroj: ERC Guidelines 2025',
         'fact_badge' => 'Pripravenosť zachraňuje',
 
         'pillars_eyebrow' => 'Prečo Bez váhania',

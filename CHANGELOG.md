@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Pás „Kritický čas“: fakt „Každá minúta oneskorenia defibrilácie znižuje pravdepodobnosť prežitia o 10 %“ so zdrojom ERC Guidelines 2025.
 - Mobil: pevné tlačidlo „Rezervovať termín“ dole po prescrolovaní úvodu (mimo rezervácie) a v rezervácii pruh s doterajším výberom, cenou a tlačidlom „Pokračovať“ na ďalší krok.
 - Pridať do kalendára: potvrdzovací e-mail má v prílohe udalosť `.ics` a potvrdzovacia stránka tlačidlo na jej stiahnutie (podpísaný odkaz `/rezervacia/{číslo}/kalendar.ics`).
 - Tri piliere: bez spomaleného (pripnutého) skrolovania. Piliere sa rozsvecujú postupne pri bežnom skrolovaní – prvý hneď, ako sa objaví na obrazovke, ďalšie po ňom (na počítači aj na mobile).
