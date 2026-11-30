@@ -3,7 +3,7 @@
 {{-- Six rows (photo, title, text, details, bundle box, button) of the parent grid via subgrid, so the same blocks
      of neighbouring cards have the same height and line up. The parent grid needs no row template. --}}
 <article
-    class="card row-span-6 grid grid-rows-subgrid gap-y-0 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
+    class="card row-span-6 grid grid-rows-subgrid gap-y-0 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl max-lg:not-last:mb-8"
     data-testid="course-card"
 >
     <div class="bg-surface-container-high relative h-56 w-full overflow-hidden">

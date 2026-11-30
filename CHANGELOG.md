@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Karty workshopov na mobile: karta bez rámika balíka už nemá zbytočnú medzeru nad tlačidlom (mriežka sekcie nemá zvislú medzeru, karty ju majú ako okraj).
 - Úvod na mobile: tri štítky nad nadpisom (100 % prax, u vás doma, komorná skupina) sa zobrazujú až od tabletu, aby nadpis začínal hneď pod hlavičkou.
 - Časté otázky: odpovede môžu obsahovať odkazy v tvare `[text](/adresa)` (Markdown cez `Str::inlineMarkdown`, HTML sa escapuje, nebezpečné odkazy sa zahodia); v štruktúrovaných dátach ostáva iba text. Nová odpoveď na „Môžem termín zrušiť alebo presunúť?“ s odkazom na storno podmienky, nová odpoveď o balíku, „Áno.“ v odpovedi o oblasti pôsobenia a posledná otázka „Sú kurzy akreditované? Dostaneme potvrdenie?“.
 - Časté otázky: nové odpovede na „Ako prebieha workshop?“, „Musíme mať doma špeciálny priestor?“, „Pre koho je workshop vhodný?“, „Koľko ľudí sa môže zúčastniť?“; otázka „Kam za vami prídete?“ sa volá „Prídete za nami aj mimo Bratislavy?“.

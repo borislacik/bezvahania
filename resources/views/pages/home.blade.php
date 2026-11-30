@@ -157,7 +157,8 @@
                     :title="__('site.home.workshops_title')"
                     :lead="__('site.home.workshops_lead')"
                 />
-                <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+                {{-- No row gap: a subgrid card would inherit it between its own rows (empty bundle row on phones). --}}
+                <div class="grid grid-cols-1 gap-x-8 lg:grid-cols-3">
                     @foreach ($courses as $course)
                         <x-site.course-card :course="$course" />
                     @endforeach
