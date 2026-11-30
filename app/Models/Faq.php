@@ -6,6 +6,8 @@ use Database\Factories\FaqFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 use Spatie\Translatable\HasTranslations;
 
 /**
@@ -38,5 +40,24 @@ class Faq extends Model
     public function scopeActive(Builder $query): void
     {
         $query->where('is_active', true)->orderBy('sort_order')->orderBy('id');
+    }
+
+    /**
+     * The answer for the website: plain text with Markdown links ("[storno podmienky](/storno-podmienky)")
+     * and line breaks. Any HTML typed in the admin is escaped, unsafe links (javascript: …) are dropped.
+     */
+    public function answerHtml(): HtmlString
+    {
+        $html = Str::inlineMarkdown($this->answer, ['html_input' => 'escape', 'allow_unsafe_links' => false]);
+
+        return new HtmlString(nl2br(trim($html)));
+    }
+
+    /**
+     * The answer as plain text (structured data): the link texts stay, the addresses are dropped.
+     */
+    public function answerText(): string
+    {
+        return trim(html_entity_decode(strip_tags($this->answerHtml()->toHtml()), ENT_QUOTES | ENT_HTML5));
     }
 }

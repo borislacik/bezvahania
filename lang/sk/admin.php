@@ -73,6 +73,7 @@ return [
         'gallery_help' => 'Na webe sa striedajú po hlavnej fotke (každých pár sekúnd, dajú sa prepnúť aj ručne). Poradie zmeníte potiahnutím. Obrázky sa uložia ako WebP.',
         'question' => 'Otázka',
         'answer' => 'Odpoveď',
+        'answer_help' => 'Odkaz zapíšte ako [text odkazu](/adresa), napr. [storno podmienkach](/storno-podmienky).',
         'author' => 'Autor',
         'text' => 'Text referencie',
         'context' => 'Doplňujúci údaj',

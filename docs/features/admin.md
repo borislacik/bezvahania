@@ -28,6 +28,12 @@ Textové polia workshopov, lektorov, FAQ, referencií a stránok sú uložené a
 (`spatie/laravel-translatable`). Formuláre upravujú slovenčinu (`App\Filament\Support\Translatable`).
 Pri pridaní ďalšieho jazyka pribudne vo formulároch prepínač jazyka.
 
+## Odkazy v odpovediach FAQ
+Odpoveď v **Časté otázky** je obyčajný text, odkaz sa zapíše ako `[text odkazu](/adresa)`, napr.
+`[storno podmienkach](/storno-podmienky)`. Web ho zobrazí ako odkaz (`Faq::answerHtml()`, `Str::inlineMarkdown`),
+HTML napísané v admine sa escapuje a nebezpečné odkazy (`javascript:` …) sa zahodia. Do štruktúrovaných dát
+`FAQPage` ide iba text bez adries (`Faq::answerText()`). Nový riadok v odpovedi = zalomenie riadku.
+
 ## Poznámky k implementácii
 - Ako *persistentný* (opakovane spúšťaný pri Livewire požiadavkách) je zaregistrovaný **iba** `AddNoIndexHeader`.
   Keď bol persistentný celý zoznam middleware, `EncryptCookies` a `StartSession` bežali pri každej Livewire

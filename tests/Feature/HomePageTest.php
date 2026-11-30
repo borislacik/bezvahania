@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Course;
+use App\Models\Faq;
 use App\Models\Page;
 use App\Models\Setting;
 use App\Models\TeamMember;
@@ -121,4 +122,22 @@ it('shows the instructor bio as paragraphs without the credential cards', functi
         ->assertSeeInOrder(['<p>Prvý odsek.</p>', '<p>Druhý odsek.</p>'], escape: false)
         ->assertDontSee('Prax z terénu')
         ->assertDontSee('Prednemocničná starostlivosť');
+});
+
+it('renders Markdown links in FAQ answers safely and keeps plain text in the structured data', function () {
+    $faq = Faq::query()->get()->firstOrFail(fn (Faq $item): bool => $item->question === 'Môžem termín zrušiť alebo presunúť?');
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('<a href="/storno-podmienky">storno podmienkach</a>', escape: false)
+        ->assertSee('"text":"Áno. Napíšte mi e-mail', escape: false)
+        ->assertDontSee('[storno podmienkach]');
+
+    $faq->update(['answer' => "Prvý riadok <b>tučne</b>\n[zlý](javascript:alert(1)) a [dobrý](https://example.com)"]);
+
+    expect($faq->answerHtml()->toHtml())
+        ->toContain('Prvý riadok &lt;b&gt;tučne&lt;/b&gt;<br />')
+        ->toContain('<a href="https://example.com">dobrý</a>')
+        ->not->toContain('javascript:')
+        ->and($faq->answerText())->toBe("Prvý riadok <b>tučne</b>\nzlý a dobrý");
 });

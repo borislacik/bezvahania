@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Časté otázky: odpovede môžu obsahovať odkazy v tvare `[text](/adresa)` (Markdown cez `Str::inlineMarkdown`, HTML sa escapuje, nebezpečné odkazy sa zahodia); v štruktúrovaných dátach ostáva iba text. Nová odpoveď na „Môžem termín zrušiť alebo presunúť?“ s odkazom na storno podmienky, nová odpoveď o balíku, „Áno.“ v odpovedi o oblasti pôsobenia a posledná otázka „Sú kurzy akreditované? Dostaneme potvrdenie?“.
 - Časté otázky: nové odpovede na „Ako prebieha workshop?“, „Musíme mať doma špeciálny priestor?“, „Pre koho je workshop vhodný?“, „Koľko ľudí sa môže zúčastniť?“; otázka „Kam za vami prídete?“ sa volá „Prídete za nami aj mimo Bratislavy?“.
 - Poradie fotiek lektora: druhá je fotka zo záchrannej služby, tretia nácvik KPR.
 - Nový popis lektora (hasič a zdravotnícky záchranár v HaZZ, vzdelanie, kurzy PHTLS, TECC a Stop the Bleed, pôsobenie na Ukrajine s Frontline Medics, dobrovoľnícka výučba). V admine pri popise nápoveda, že každý riadok je odsek.

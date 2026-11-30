@@ -47,7 +47,7 @@ class FaqResource extends Resource
     {
         return $schema->components([
             TextInput::make('question')->label(__('admin.fields.question'))->required()->maxLength(255)->columnSpanFull(),
-            Textarea::make('answer')->label(__('admin.fields.answer'))->required()->rows(5)->columnSpanFull(),
+            Textarea::make('answer')->label(__('admin.fields.answer'))->helperText(__('admin.fields.answer_help'))->required()->rows(5)->columnSpanFull(),
             TextInput::make('sort_order')->label(__('admin.fields.sort_order'))->numeric()->default(0)->required(),
             Toggle::make('is_active')->label(__('admin.fields.is_active'))->default(true),
         ]);

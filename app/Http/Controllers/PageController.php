@@ -31,7 +31,7 @@ class PageController extends Controller
                 'mainEntity' => $faqs->map(fn (Faq $faq): array => [
                     '@type' => 'Question',
                     'name' => $faq->question,
-                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => strip_tags($faq->answer)],
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq->answerText()],
                 ])->all(),
             ]);
         }

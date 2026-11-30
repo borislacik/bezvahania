@@ -18,7 +18,11 @@
                 </button>
             </h3>
             <div id="faq-{{ $faq->id }}" x-show="open === {{ $faq->id }}" x-collapse x-cloak>
-                <div class="text-body-md text-on-surface-variant px-5 pb-5">{!! nl2br(e($faq->answer)) !!}</div>
+                <div
+                    class="text-body-md text-on-surface-variant [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2 px-5 pb-5"
+                >
+                    {{ $faq->answerHtml() }}
+                </div>
             </div>
         </div>
     @endforeach
