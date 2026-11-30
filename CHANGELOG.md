@@ -6,7 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
-- Nový popis lektora (kariéra v HaZZ, vzdelanie, kurzy PHTLS, TECC a Stop the Bleed, pôsobenie na Ukrajine s Frontline Medics, dobrovoľnícka výučba). V admine pri popise nápoveda, že každý riadok je odsek.
+- Nový popis lektora (hasič a zdravotnícky záchranár v HaZZ, vzdelanie, kurzy PHTLS, TECC a Stop the Bleed, pôsobenie na Ukrajine s Frontline Medics, dobrovoľnícka výučba). V admine pri popise nápoveda, že každý riadok je odsek.
 - Sekcia lektora: bez troch kartičiek (osvedčenie, prax z terénu, prednemocničná starostlivosť); každý riadok popisu lektora je samostatný odsek.
 - Citát lektora: „…ktorí sú pri postihnutom od začiatku.“
 - Nové texty troch pilierov na úvodnej stránke (odbornosť, praktický nácvik, komfort domova).
