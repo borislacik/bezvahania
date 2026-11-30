@@ -24,21 +24,6 @@
             ></div>
 
             <div class="container-page relative">
-                <ul class="hidden flex-wrap items-center gap-2 pb-6 md:flex">
-                    <li class="eyebrow bg-surface-container-lowest text-primary shadow-sm">
-                        <x-site.icon name="verified" class="size-4" />
-                        {{ __('site.home.pills.practice') }}
-                    </li>
-                    <li class="eyebrow bg-surface-container-lowest text-on-surface-variant shadow-sm">
-                        <x-site.icon name="home_pin" class="text-primary size-4" />
-                        {{ __('site.home.pills.home') }}
-                    </li>
-                    <li class="eyebrow bg-surface-container-lowest text-on-surface-variant shadow-sm">
-                        <x-site.icon name="groups" class="text-tertiary size-4" />
-                        {{ __('site.home.pills.group') }}
-                    </li>
-                </ul>
-
                 <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:items-start">
                     <div class="flex flex-col gap-6 lg:col-span-7">
                         <div class="flex flex-col gap-3">
@@ -67,40 +52,6 @@
                                 {{ __('site.home.cta_book') }}
                                 <x-site.icon name="calendar_month" class="size-5" />
                             </a>
-                        </div>
-                    </div>
-
-                    {{-- Same place as the photo card of the current hero: the "Živý nácvik" badge and the ERC card. --}}
-                    <div class="relative hidden lg:col-span-5 lg:mt-7 lg:block lg:h-[420px]">
-                        <span
-                            class="font-heading text-label-badge text-on-surface absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-1 font-bold uppercase shadow-sm backdrop-blur-md"
-                        >
-                            <span class="relative flex size-2" aria-hidden="true">
-                                <span
-                                    class="bg-primary-container absolute inline-flex size-full animate-ping rounded-full opacity-60 motion-reduce:hidden"
-                                ></span>
-                                <span class="bg-primary-container relative inline-flex size-2 rounded-full"></span>
-                            </span>
-                            {{ __('site.home.hero_badge') }}
-                        </span>
-                        <div
-                            class="absolute -bottom-6 -left-6 flex items-center gap-3 rounded-xl bg-white/70 p-4 shadow-xl backdrop-blur-md"
-                        >
-                            <span
-                                class="bg-surface-container text-primary flex size-12 items-center justify-center rounded-lg"
-                            >
-                                <x-site.icon name="ecg_heart-filled" class="size-7" />
-                            </span>
-                            <span class="flex flex-col">
-                                <span
-                                    class="font-heading text-label-lg text-on-surface font-bold"
-                                    >{{ __('site.home.hero_card_title') }}</span
-                                >
-                                <span
-                                    class="text-body-sm text-on-surface-variant"
-                                    >{{ __('site.home.hero_card_text') }}</span
-                                >
-                            </span>
                         </div>
                     </div>
                 </div>
