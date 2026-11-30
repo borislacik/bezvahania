@@ -6,22 +6,44 @@
             {{-- Photos change every few seconds (paused on hover/focus, not with reduced motion); dots switch them. --}}
             @php ($photos = $member->photoUrls() ?: [Vite::asset('resources/images/instructor.webp')])
             <div
-                class="bg-surface relative h-[460px] overflow-hidden rounded-2xl shadow-xl"
+                class="bg-surface relative h-[460px] touch-pan-y overflow-hidden rounded-2xl shadow-xl"
                 data-testid="instructor-photos"
                 @if (count($photos) > 1)
                     x-data="{
                         current: 0,
                         count: {{ count($photos) }},
                         paused: false,
+                        touchX: null,
                         init() {
                             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
                             setInterval(() => { if (! this.paused) this.current = (this.current + 1) % this.count; }, 6000);
+                        },
+                        show(step) {
+                            this.current = (this.current + step + this.count) % this.count;
+                        },
+                        swipe(endX) {
+                            // A horizontal swipe of at least 40 px: left = next photo, right = previous one.
+                            if (this.touchX !== null && Math.abs(endX - this.touchX) >= 40) {
+                                this.show(endX < this.touchX ? 1 : -1);
+                            }
+                            this.touchX = null;
+                            this.paused = false;
                         },
                     }"
                     @mouseenter="paused = true"
                     @mouseleave="paused = false"
                     @focusin="paused = true"
                     @focusout="paused = false"
+                    @touchstart.passive="
+                        touchX = $event.touches[0].clientX;
+                        paused = true;
+                    "
+                    @touchend="swipe($event.changedTouches[0].clientX)"
+                    @touchcancel="
+                        touchX = null;
+                        paused = false;
+                    "
+                    data-swipe
                 @endif
             >
                 @foreach ($photos as $photo)

@@ -200,3 +200,23 @@ it('shows the FAQ before the testimonials on phones and beside them on desktop',
     expect($page->script($side))->toBeTrue();
     $page->assertNoJavaScriptErrors();
 });
+
+it('switches the instructor photos with a finger swipe', function () {
+    $page = visit('/')->resize(375, 812);
+
+    $swipe = <<<'JS'
+        (from, to) => {
+            const box = document.querySelector('[data-testid="instructor-photos"]');
+            const touch = (x) => new Touch({ identifier: 1, target: box, clientX: x, clientY: 200 });
+            box.dispatchEvent(new TouchEvent('touchstart', { touches: [touch(from)], changedTouches: [touch(from)], bubbles: true }));
+            box.dispatchEvent(new TouchEvent('touchend', { touches: [], changedTouches: [touch(to)], bubbles: true }));
+            return Alpine.$data(box).current;
+        }
+        JS;
+
+    expect($page->script("() => ({$swipe})(300, 100)"))->toBe(1)
+        ->and($page->script("() => ({$swipe})(100, 300)"))->toBe(0)
+        ->and($page->script("() => ({$swipe})(100, 300)"))->toBe(2)
+        ->and($page->script("() => ({$swipe})(200, 180)"))->toBe(2);
+    $page->assertNoJavaScriptErrors();
+});

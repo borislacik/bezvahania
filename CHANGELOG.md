@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Fotky lektora sa na mobile dajú prepínať aj posunom prsta (doľava ďalšia, doprava predchádzajúca), zvislé posúvanie stránky ostáva.
 - Na mobile sú časté otázky pred skúsenosťami absolventov.
 - Karty workshopov na mobile: karta bez rámika balíka už nemá zbytočnú medzeru nad tlačidlom (mriežka sekcie nemá zvislú medzeru, karty ju majú ako okraj).
 - Úvod na mobile: tri štítky nad nadpisom (100 % prax, u vás doma, komorná skupina) sa zobrazujú až od tabletu, aby nadpis začínal hneď pod hlavičkou.
