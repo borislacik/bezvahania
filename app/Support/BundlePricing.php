@@ -93,6 +93,8 @@ final class BundlePricing
 
     /**
      * A booking of the other bundled course by the same contact that is not yet part of a bundle.
+     * None when the contact has already booked this course: the bundle price is for the workshop
+     * of the pair that the customer has not booked yet.
      */
     public function findPartnerBooking(Course $course, string $email, string $phone, ?Booking $except = null): ?Booking
     {
@@ -102,21 +104,46 @@ final class BundlePricing
             return null;
         }
 
-        $email = mb_strtolower(trim($email));
-        $phone = self::normalizePhone($phone);
         $countingStatuses = [BookingStatus::Confirmed, BookingStatus::Completed];
 
-        return Booking::query()
-            ->where('course_id', $partnerCourse->id)
-            ->whereIn('status', $countingStatuses)
-            ->whereNull('anonymized_at')
+        $alreadyBooked = $this->contactBookings($course, $email, $phone, $except)->isNotEmpty();
+
+        if ($alreadyBooked) {
+            return null;
+        }
+
+        return $this->contactBookings($partnerCourse, $email, $phone, $except, fn (Builder $query): Builder => $query
             ->whereNull('bundle_booking_id')
-            ->whereDoesntHave('bundledBookings', fn (Builder $query): Builder => $query->whereIn('status', $countingStatuses))
+            ->whereDoesntHave('bundledBookings', fn (Builder $bundled): Builder => $bundled->whereIn('status', $countingStatuses)))
+            ->first();
+    }
+
+    /**
+     * Booked or attended bookings of the course by the contact (same e-mail or phone), oldest first.
+     *
+     * @param  (callable(Builder<Booking>): Builder<Booking>)|null  $constraint
+     * @return Collection<int, Booking>
+     */
+    private function contactBookings(Course $course, string $email, string $phone, ?Booking $except = null, ?callable $constraint = null): Collection
+    {
+        $email = mb_strtolower(trim($email));
+        $phone = self::normalizePhone($phone);
+
+        if ($email === '' && $phone === '') {
+            return new Collection;
+        }
+
+        return Booking::query()
+            ->where('course_id', $course->id)
+            ->whereIn('status', [BookingStatus::Confirmed, BookingStatus::Completed])
+            ->whereNull('anonymized_at')
             ->when($except !== null, fn (Builder $query): Builder => $query->whereKeyNot($except?->id))
+            ->when($constraint !== null, fn (Builder $query): Builder => $constraint($query))
             ->orderBy('date')
             ->get()
-            ->first(fn (Booking $booking): bool => ($email !== '' && mb_strtolower(trim($booking->email)) === $email)
-                || ($phone !== '' && self::normalizePhone($booking->phone) === $phone));
+            ->filter(fn (Booking $booking): bool => ($email !== '' && mb_strtolower(trim($booking->email)) === $email)
+                || ($phone !== '' && self::normalizePhone($booking->phone) === $phone))
+            ->values();
     }
 
     /**

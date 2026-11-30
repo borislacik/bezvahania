@@ -94,7 +94,7 @@ it('keeps the standard price without a matching booking of the other bundled wor
         ->and((float) bundleBooking($this->tactical)->price)->toBe(200.0);
 });
 
-it('uses each booking for one bundle only', function () {
+it('gives the bundle price only for the workshop of the pair that was not booked yet', function () {
     bundleBooking($this->civil);
     bundleBooking($this->cpr);
 
@@ -102,8 +102,21 @@ it('uses each booking for one bundle only', function () {
     $fourth = bundleBooking($this->civil);
 
     expect((float) $third->price)->toBe(200.0)
-        ->and((float) $fourth->price)->toBe(100.0)
-        ->and($fourth->bundle_booking_id)->toBe($third->id);
+        ->and((float) $fourth->price)->toBe(200.0)
+        ->and($fourth->bundle_booking_id)->toBeNull();
+});
+
+it('offers the bundle price in the form only for the workshop not booked yet', function () {
+    bundleBooking($this->civil);
+
+    $this->postJson(route('booking.price'), ['email' => 'jana@example.com'])
+        ->assertExactJson(['prices' => [(string) $this->cpr->id => bundleEur(100)]]);
+
+    // Both workshops booked separately at the standard price (e.g. under another e-mail first): no bundle price.
+    Booking::factory()->for($this->cpr)->create(['email' => 'jana@example.com', 'price' => 200]);
+
+    $this->postJson(route('booking.price'), ['email' => 'jana@example.com'])
+        ->assertExactJson(['prices' => []]);
 });
 
 it('follows the bundle price from the settings and needs exactly two bundled workshops', function () {

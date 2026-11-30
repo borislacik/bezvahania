@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Balík: balíková cena platí iba pre workshop z dvojice, ktorý zákazník ešte nemá rezervovaný; formulár ju už neukazuje pri oboch workshopoch naraz.
 - Rezervačný formulár ukáže balíkovú cenu (100 €) už po vyplnení e-mailu alebo telefónu zákazníka, ktorý má rezerváciu druhého workshopu z balíka – pri workshopoch aj v súhrne, pred odoslaním (`POST /rezervacia/cena`, limit 10 dopytov za minútu).
 - Voliteľná premenná `TRUSTED_PROXIES` (predvolene prázdna) a návod na dočasný verejný náhľad lokálneho webu cez Cloudflare Tunnel (`docs/features/public-preview.md`).
 - Fotky lektora sa na mobile dajú prepínať aj posunom prsta (doľava ďalšia, doprava predchádzajúca), zvislé posúvanie stránky ostáva.

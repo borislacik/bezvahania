@@ -89,7 +89,7 @@ Lokálne ich zachytáva Mailpit (http://localhost:8025), frontu spracúva služb
   pri vytvorení rezervácie (`CreateBooking`, web aj admin): existuje nezrušená rezervácia (potvrdená alebo
   uskutočnená, nie „neuskutočnená“) druhého kurzu z balíka s **rovnakým e-mailom alebo telefónom** (telefón sa
   porovnáva podľa posledných 9 číslic). Na poradí ani čase medzi workshopmi nezáleží. Vo formulári nie je žiadne políčko.
-- Každá rezervácia môže byť iba v jednom balíku. Väzba je v `bookings.bundle_booking_id` (zľavnená rezervácia →
+- Každá rezervácia môže byť iba v jednom balíku a balíková cena platí iba pre workshop z dvojice, ktorý zákazník (rovnaký e-mail alebo telefón) ešte nemá rezervovaný ani absolvovaný – druhá rezervácia toho istého workshopu stojí štandardnú cenu. Väzba je v `bookings.bundle_booking_id` (zľavnená rezervácia →
   rezervácia, vďaka ktorej zľavu dostala); cena sa ukladá do `bookings.price`.
 - Zrušenie (`CancelBooking`): budúce rezervácie, ktoré mali balíkovú cenu vďaka zrušenej rezervácii, sa spárujú s inou
   rezerváciou toho istého zákazníka, alebo sa vrátia na štandardnú cenu. Admin dostane v notifikácii zoznam
