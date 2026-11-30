@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Citát lektora: dekoratívne úvodzovky sú na hornom okraji rámika a neprekrývajú text.
 - Úvod: „Kritický čas: prvých 3 až 5 minút“.
 - Balík: balíková cena platí iba pre workshop z dvojice, ktorý zákazník ešte nemá rezervovaný; formulár ju už neukazuje pri oboch workshopoch naraz.
 - Rezervačný formulár ukáže balíkovú cenu (100 €) už po vyplnení e-mailu alebo telefónu zákazníka, ktorý má rezerváciu druhého workshopu z balíka – pri workshopoch aj v súhrne, pred odoslaním (`POST /rezervacia/cena`, limit 10 dopytov za minútu).

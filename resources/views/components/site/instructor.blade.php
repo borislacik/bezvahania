@@ -122,7 +122,7 @@
             >
                 <x-site.icon
                     name="format_quote"
-                    class="text-primary/30 pointer-events-none absolute top-2 right-4 size-12"
+                    class="text-primary/30 pointer-events-none absolute -top-6 right-5 size-12"
                 />
                 „{{ $member->quote }}“
             </blockquote>
