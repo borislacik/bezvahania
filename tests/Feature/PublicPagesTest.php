@@ -159,13 +159,11 @@ it('uses only WebP images for content', function () {
     }
 });
 
-it('describes the group as 2 to 4 people everywhere', function () {
+it('describes the group as 2 to 4 people, while the booking form also accepts a single person', function () {
     $this->get(route('home'))->assertOk()->assertSee('2 – 4')->assertDontSee('1 – 4')->assertDontSee('1 až 4');
 
     $html = (string) $this->get(route('booking.create'))->assertOk()->getContent();
-    expect($html)->not->toContain('name="participants" value="1"')
-        ->toContain('value="2"')
-        ->toContain('value="4"');
+    expect($html)->toMatch('/name="participants"[^>]*min="1"[^>]*max="4"/s');
 });
 
 it('uses the logo image and the generated favicons', function () {
