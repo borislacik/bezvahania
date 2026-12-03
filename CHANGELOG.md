@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Úvod na širokých obrazovkách (od 1280 px): fotka zaberá pravých ~60 % šírky a prechod do bielej je súčasťou fotky (maska), takže vyzerá rovnako pri každom rozlíšení vrátane veľkých monitorov; pod 1280 px je pôvodný úvod s fotkou v karte.
 - Logo v hlavičke je väčšie (56 – 72 px) a jeho slogan je oproti originálu zväčšený o 40 %; v pätičke je verzia bez sloganu s bielym názvom.
 - Oficiálne logo od grafika ako inline SVG v hlavičke, pätičke a na chybových stránkach (názov tmavomodrý, v pätičke biely; znak a slogan v červenej loga). Nové favicony zo znaku (`scripts/make-favicons.mjs`), pribudol `favicon.svg`.
 - Odkaz pod textom kariet workshopov sa volá „Čo sa naučíte →“.

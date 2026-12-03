@@ -1,36 +1,40 @@
 <x-layouts.public :seo="$seo">
     {{--
-        HERO. Phones and tablets: text, then the photo card with its badges (as before). Desktop (lg+): the photo spans
+        HERO. Up to 1279 px: text and the photo card with its badges (as before). Wide screens (xl+): the photo spans
         the full width (mirrored so the instructor is on the right) and fades to white behind the text; the pills, the
         photo card, its badge and the ERC card are hidden there (the same information is elsewhere on the page).
     --}}
     <section
-        class="from-surface-container-low via-surface to-surface-container-lowest relative w-full overflow-hidden bg-gradient-to-b pt-8 pb-16 lg:flex lg:min-h-[640px] lg:items-center lg:bg-none lg:pt-14 lg:pb-20"
+        class="from-surface-container-low via-surface to-surface-container-lowest relative w-full overflow-hidden bg-gradient-to-b pt-8 pb-16 lg:pt-14 xl:flex xl:min-h-[640px] xl:items-center xl:bg-none xl:pb-20 2xl:min-h-[760px]"
         data-testid="hero"
     >
-        <img
-            src="{{ Vite::asset('resources/images/hero-cpr.webp') }}"
-            alt="{{ __('site.home.hero_image_alt') }}"
-            width="1376"
-            height="768"
-            fetchpriority="high"
-            class="absolute inset-y-0 right-0 hidden h-full w-auto max-w-none -scale-x-100 lg:block"
-            data-testid="hero-full"
-        />
+        {{--
+            Desktop photo: always the right ~60 % of the screen, the fade to white is part of the photo itself (mask), so
+            it looks the same on any screen width. object-left keeps the instructor in view (mirrored to the right).
+        --}}
         <div
-            class="from-surface via-surface/70 pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-40% via-55% to-transparent to-75% lg:block"
-            aria-hidden="true"
+            class="absolute inset-y-0 right-0 hidden w-[62%] [mask-image:linear-gradient(to_right,transparent,black_45%)] xl:block 2xl:w-[60%]"
+        >
+            <img
+                src="{{ Vite::asset('resources/images/hero-cpr.webp') }}"
+                alt="{{ __('site.home.hero_image_alt') }}"
+                width="1376"
+                height="768"
+                fetchpriority="high"
+                class="size-full -scale-x-100 object-cover object-[left_25%]"
+                data-testid="hero-full"
+            />
+        </div>
+        <div
+            class="bg-primary/5 pointer-events-none absolute -top-20 -right-20 size-96 rounded-full blur-3xl xl:hidden"
         ></div>
         <div
-            class="bg-primary/5 pointer-events-none absolute -top-20 -right-20 size-96 rounded-full blur-3xl lg:hidden"
-        ></div>
-        <div
-            class="bg-secondary-container/40 pointer-events-none absolute top-1/2 left-1/4 size-80 rounded-full blur-3xl lg:hidden"
+            class="bg-secondary-container/40 pointer-events-none absolute top-1/2 left-1/4 size-80 rounded-full blur-3xl xl:hidden"
         ></div>
 
         <div class="container-page relative w-full">
             {{-- Hidden on phones so the heading starts right away. --}}
-            <ul class="hidden flex-wrap items-center gap-2 pb-6 md:flex lg:hidden" data-testid="hero-pills">
+            <ul class="hidden flex-wrap items-center gap-2 pb-6 md:flex xl:hidden" data-testid="hero-pills">
                 <li class="eyebrow bg-surface-container-lowest text-primary shadow-sm">
                     <x-site.icon name="verified" class="size-4" />
                     {{ __('site.home.pills.practice') }}
@@ -77,7 +81,7 @@
                     </div>
                 </div>
 
-                <div class="relative lg:hidden">
+                <div class="relative lg:col-span-5 lg:mt-7 xl:hidden">
                     <div class="relative mx-auto max-w-md lg:max-w-none">
                         <div class="bg-surface-container-highest relative overflow-hidden rounded-2xl shadow-xl">
                             <img
