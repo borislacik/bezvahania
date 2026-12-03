@@ -14,7 +14,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 - Mobil: štítky sekcií (Prečo Bez váhania, Ponuka výcvikov, Váš lektor, Skúsenosti absolventov, Časté otázky) sa zobrazujú iba na počítači. Sekcia lektora má na mobile nadpis „Váš lektor“ a pod ním meno a funkciu.
 - Úvod na počítači: fotka cez celú šírku (zrkadlovo otočená, lektorka vpravo), ktorá vľavo prechádza do bielej za textom; bez štítkov hore, štítku „Živý nácvik“ a karty ERC. Na mobile a tablete ostáva pôvodný úvod s fotkou pod textom.
 - Karty workshopov: pod textom je odkaz „Viac o workshope →“ na detail workshopu (na všetkých kartách v rovnakej výške).
-- Pás „Kritický čas“: fakt „Každá minúta oneskorenia defibrilácie znižuje pravdepodobnosť prežitia o 10 %“ so zdrojom ERC Guidelines 2025.
+- Pás „Kritický čas“: fakt „Každá minúta oneskorenia KPR a defibrilácie znižuje pravdepodobnosť prežitia o 10 %“ so zdrojom ERC Guidelines 2025.
 - Mobil: pevné tlačidlo „Rezervovať termín“ dole po prescrolovaní úvodu (mimo rezervácie) a v rezervácii pruh s doterajším výberom, cenou a tlačidlom „Pokračovať“ na ďalší krok.
 - Pridať do kalendára: potvrdzovací e-mail má v prílohe udalosť `.ics` a potvrdzovacia stránka tlačidlo na jej stiahnutie (podpísaný odkaz `/rezervacia/{číslo}/kalendar.ics`).
 - Tri piliere: bez spomaleného (pripnutého) skrolovania. Piliere sa rozsvecujú postupne pri bežnom skrolovaní – prvý hneď, ako sa objaví na obrazovke, ďalšie po ňom (na počítači aj na mobile).
