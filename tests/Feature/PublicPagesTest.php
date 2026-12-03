@@ -167,21 +167,27 @@ it('describes the group as 2 to 4 people, while the booking form also accepts a 
     expect($html)->toMatch('/name="participants"[^>]*min="1"[^>]*max="4"/s');
 });
 
-it('uses the logo image and the generated favicons', function () {
-    $this->withVite();
-
-    $this->get(route('home'))
+it('uses the designer logo as inline SVG and favicons made from its emblem', function () {
+    $html = (string) $this->get(route('home'))
         ->assertOk()
         ->assertSee('data-testid="site-logo"', escape: false)
         ->assertSee('/favicon.ico', escape: false)
-        ->assertSee('/apple-touch-icon.png', escape: false);
+        ->assertSee('/favicon.svg', escape: false)
+        ->assertSee('/apple-touch-icon.png', escape: false)
+        ->getContent();
 
-    foreach (['favicon.ico', 'favicon.png', 'apple-touch-icon.png'] as $file) {
+    // Header and footer: the name follows the text colour, the emblem and tagline keep the logo red.
+    expect(substr_count($html, 'viewBox="0 0 2289.89 582.38"'))->toBe(2)
+        ->and($html)->toContain('<g fill="currentColor">')
+        ->toContain('fill="#d23a2e"');
+
+    foreach (['favicon.ico', 'favicon.svg', 'favicon.png', 'apple-touch-icon.png'] as $file) {
         expect(filesize(public_path($file)))->toBeGreaterThan(0);
     }
 
-    expect(getimagesize(resource_path('images/logo.webp'))['mime'])->toBe('image/webp');
-})->skip(fn () => ! is_file(public_path('build/manifest.json')), 'needs built assets');
+    expect(getimagesize(public_path('apple-touch-icon.png'))[0])->toBe(180)
+        ->and(file_get_contents(public_path('favicon.svg')))->toBe(file_get_contents(resource_path('svg/brand/emblem.svg')));
+});
 
 it('redirects the former legal page addresses', function () {
     $this->get('/podmienky-rezervacie')->assertMovedPermanently()->assertRedirect(route('legal.terms'));

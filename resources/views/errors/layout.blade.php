@@ -19,13 +19,11 @@
 <body class="bg-surface text-on-surface flex min-h-screen items-center justify-center p-6 font-sans antialiased">
     <main class="card flex max-w-lg flex-col items-center gap-4 p-10 text-center" data-testid="error-page">
         @if (is_file(public_path('build/manifest.json')))
-            <img
-                src="{{ Vite::asset('resources/images/logo.webp') }}"
-                alt=""
-                width="512"
-                height="512"
-                class="size-16"
-            />
+            <span
+                class="text-on-surface block h-14"
+                aria-hidden="true"
+                >{!! file_get_contents(resource_path('svg/brand/logo-wide.svg')) !!}</span
+            >
         @endif
         <p class="font-heading text-headline-xl text-primary font-bold">{{ $code }}</p>
         <h1 class="text-headline-lg font-bold">{{ __("errors.{$code}.title") }}</h1>

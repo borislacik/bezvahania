@@ -287,6 +287,12 @@ plnej výške sekcie (min. 640 px), gradient zľava do bielej. Na počítači sa
 karta ERC (informácie sú inde na stránke). Mobil a tablet majú pôvodný úvod. Jedna sekcia a jeden `<h1>` pre obe
 zobrazenia. Oficiálnu fotku od fotografa je dobré nafotiť s osobou vpravo a voľným miestom vľavo.
 
+### Oficiálne logo (3. 12. 2026)
+Používateľ dodal logo od grafika (SVG s názvom a sloganom a samotný znak). Čierny názov je v tmavomodrej webu
+(`currentColor`), znak a slogan v červenej loga `#d23a2e`. Logo je inline SVG, favicony sa vyrábajú zo znaku
+skriptom `scripts/make-favicons.mjs` cez Chromium z Playwrightu (bez nového balíka). Podrobnosti v
+[features/seo-and-images.md](../features/seo-and-images.md#logo-a-favicon).
+
 ### Vzorový formulár na odstúpenie od zmluvy (26. 11. 2026)
 - Nová právna stránka **Odstúpenie od zmluvy** (`/odstupenie-od-zmluvy`, route `legal.withdrawal`, kľúč `withdrawal`):
   krátky úvod (odkaz na článok 8 obchodných podmienok, použitie formulára nie je povinné) a vzorový formulár v znení

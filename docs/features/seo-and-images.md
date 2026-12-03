@@ -24,12 +24,16 @@ Každá stránka má:
 - Test `PublicPagesTest` overuje, že všetky `<img>` na úvodnej stránke sú WebP.
 
 ## Logo a favicon
-- Dočasné logo (finálne pripravuje grafik): zdroj `design/logo/docasne-logo-zdroj.jpg` (červený znak na čiernom).
-- `php scripts/make-logo.php <zdroj>` urobí čierne pozadie priehľadné (priehľadnosť podľa červeného kanála, bez tmavej
-  obruby), oreže znak na štvorec a vytvorí `resources/images/logo.webp` (web), `design/logo/logo.png` (master),
-  `public/favicon.ico` (16 + 32 px), `public/favicon.png` a `public/apple-touch-icon.png` (biele pozadie, iOS).
-- **Výnimka z pravidla WebP:** favicony sú ICO/PNG, lebo WebP ako favicon prehliadače nepodporujú spoľahlivo.
-- Pri finálnom logu stačí spustiť skript znova s novým zdrojom (pri inej farbe upraviť farbu v skripte).
+- **Oficiálne logo od grafika** (3. 12. 2026): originály v `design/logo/logo-wide-original.svg` (logo s názvom a
+  sloganom) a `design/logo/emblem-original.svg` (iba znak).
+- Web používa upravené kópie v `resources/svg/brand/`: červená `#d23a2e` je priamo v `fill`, názov „Bez váhania“ má
+  `fill="currentColor"` – v hlavičke tmavomodrý (`text-on-surface`), v tmavej pätičke biely. Logo je inline SVG
+  (`components/site/logo.blade.php`, aj chybové stránky), takže je ostré v každej veľkosti.
+- **Favicony** zo znaku: `docker compose exec app node scripts/make-favicons.mjs` (Chromium z Playwrightu v kontajneri)
+  vytvorí `public/favicon.svg`, `favicon.ico` (16, 32, 48 px), `favicon.png` (512 px, aj ikona adminu) a
+  `apple-touch-icon.png` (180 px, biele pozadie, iOS).
+- **Výnimka z pravidla WebP:** logo je SVG a favicony SVG/ICO/PNG, lebo WebP sa na ne nehodí (vektor, podpora prehliadačov).
+- Dočasné logo a `scripts/make-logo.php` (rastrové logo z JPG) sú už nepoužívané; `resources/images/logo.webp` ostáva v repozitári.
 
 ## Písma a ikony bez tretích strán
 - Písma Space Grotesk a Work Sans sa pri builde stiahnu a servírujú z vlastnej domény (`@fonts`).
