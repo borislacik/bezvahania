@@ -232,3 +232,12 @@ it('hides the section badges on phones and titles the instructor section "Váš 
         ->and($html)->toMatch('/<span class="lg:hidden">\s*'.preg_quote(__('site.home.instructor_eyebrow'), '/').'\s*<\/span>\s*<span class="max-lg:hidden">\s*Boris Lacík/')
         ->and($html)->toMatch('/data-testid="instructor-role">\s*<span class="text-on-surface lg:hidden">\s*Boris Lacík –\s*<\/span>\s*<span class="text-primary">/');
 });
+
+it('shows the detailed text and SEO of the first aid at home workshop', function () {
+    $this->get(route('workshops.show', 'prva-pomoc-doma-a-na-cestach'))
+        ->assertOk()
+        ->assertSee('<title>Kurz prvej pomoci doma a na cestách v Bratislave | Bez váhania</title>', escape: false)
+        ->assertSee('<h3>Čo sa naučíte</h3>', escape: false)
+        ->assertSee('Hovor na linku tiesňového volania 155 alebo 112')
+        ->assertDontSee('špecifiká prvej pomoci u malých detí');
+});
