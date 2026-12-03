@@ -27,8 +27,8 @@ Každá stránka má:
 - **Oficiálne logo od grafika** (3. 12. 2026): originály v `design/logo/logo-wide-original.svg` (hlavička, so
   sloganom), `design/logo/logo-wide-notagline-white-original.svg` (pätička, bez sloganu) a
   `design/logo/emblem-original.svg` (iba znak).
-- V hlavičke je slogan oproti originálu zväčšený o 40 % (`transform` na jeho skupine v `logo-wide.svg`), aby bol
-  čitateľný; názov a znak majú pôvodnú veľkosť.
+- V hlavičke je verzia od grafika s väčším sloganom (`BV_logo_original_wide.svg`, 3. 12. 2026), aby bol slogan
+  čitateľný.
 - Web používa upravené kópie v `resources/svg/brand/`: červená `#d23a2e` je priamo v `fill`, názov „Bez váhania“ má
   `fill="currentColor"` – v hlavičke tmavomodrý (`text-on-surface`), v tmavej pätičke biely. Logo je inline SVG
   (`components/site/logo.blade.php`, aj chybové stránky), takže je ostré v každej veľkosti.
