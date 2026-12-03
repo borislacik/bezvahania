@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Detail workshopu KPR a záchrana života s AED: nový podrobný text (rozpoznanie zástavy obehu a gaspingu, kompresie, umelé dýchanie, AED), SEO titulok a popis, vybavenie podľa skutočných pomôcok. Všetky tri workshopy majú texty v `database/seeders/content/courses/`.
 - Detail workshopu Taktická prvá pomoc v kríze: nový podrobný text (MARCH, masívne krvácanie, IFAK, veľa zranených, skúsenosti z Ukrajiny), SEO titulok a popis, vybavenie podľa skutočných pomôcok.
 - Štítky workshopov (Kľúčový, Univerzálny, Špecializovaný) sa už nezobrazujú na kartách ani na detaile; pole „Štítok“ v admine je skryté (údaje v DB ostávajú).
 - Detail workshopu Prvá pomoc doma a na cestách: nový podrobný text (čo sa naučíte, priebeh, pre koho, prečo tento workshop, čo si odnesiete), SEO titulok a popis, vybavenie podľa skutočných pomôcok. Text je v `database/seeders/content/courses/prva-pomoc-doma-a-na-cestach.html`.

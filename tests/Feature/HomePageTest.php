@@ -251,3 +251,11 @@ it('shows the detailed text and SEO of the tactical first aid workshop', functio
         ->assertSee('Protokol MARCH')
         ->assertSee('Cvičné turnikety, izraelské obväzy, trenažér na tamponádu rany, chest seal, IFAK');
 });
+
+it('shows the detailed text and SEO of the KPR and AED workshop', function () {
+    $this->get(route('workshops.show', 'kpr-a-aed'))
+        ->assertOk()
+        ->assertSee('<title>Kurz KPR a AED v Bratislave – resuscitácia podľa ERC | Bez váhania</title>', escape: false)
+        ->assertSee('rozlíšiť gasping od')
+        ->assertSee('Resuscitačná figurína s vyhodnotením resuscitácie, cvičný AED');
+});
