@@ -176,9 +176,10 @@ it('uses the designer logo as inline SVG and favicons made from its emblem', fun
         ->assertSee('/apple-touch-icon.png', escape: false)
         ->getContent();
 
-    // Header and footer: the name follows the text colour, the emblem and tagline keep the logo red.
+    // Header (with the tagline) and footer (without it): the name follows the text colour, the emblem keeps the logo red.
     expect(substr_count($html, 'viewBox="0 0 2289.89 582.38"'))->toBe(2)
-        ->and($html)->toContain('<g fill="currentColor">')
+        ->and(substr_count($html, '<g fill="currentColor">'))->toBe(2)
+        ->and($html)->toContain('M728.76,288.49')
         ->toContain('fill="#d23a2e"');
 
     foreach (['favicon.ico', 'favicon.svg', 'favicon.png', 'apple-touch-icon.png'] as $file) {
