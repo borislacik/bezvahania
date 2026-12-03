@@ -6,7 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
-- Logo v hlavičke je väčšie (56 – 72 px), v pätičke je verzia bez sloganu s bielym názvom.
+- Logo v hlavičke je väčšie (56 – 72 px) a jeho slogan je oproti originálu zväčšený o 40 %; v pätičke je verzia bez sloganu s bielym názvom.
 - Oficiálne logo od grafika ako inline SVG v hlavičke, pätičke a na chybových stránkach (názov tmavomodrý, v pätičke biely; znak a slogan v červenej loga). Nové favicony zo znaku (`scripts/make-favicons.mjs`), pribudol `favicon.svg`.
 - Odkaz pod textom kariet workshopov sa volá „Čo sa naučíte →“.
 - Detail workshopu KPR a záchrana života s AED: nový podrobný text (rozpoznanie zástavy obehu a gaspingu, kompresie, umelé dýchanie, AED), SEO titulok a popis, vybavenie podľa skutočných pomôcok. Všetky tri workshopy majú texty v `database/seeders/content/courses/`.
