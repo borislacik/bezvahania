@@ -35,16 +35,6 @@
                 </span>
             </div>
         @endif
-
-        @if ($course->badge)
-            {{-- Quiet frosted label like "Živý nácvik" in the hero: red stays reserved for the booking buttons. --}}
-            <span
-                class="font-heading text-label-badge text-on-surface absolute top-4 left-4 rounded-full bg-white/70 px-2.5 py-1 font-bold uppercase shadow-sm backdrop-blur-md"
-                data-testid="course-badge"
-            >
-                {{ $course->badge }}
-            </span>
-        @endif
     </a>
 
     <{{ $headingLevel }} class="text-on-surface px-6 pt-6 pb-2 text-[20px] leading-[26px] font-bold">

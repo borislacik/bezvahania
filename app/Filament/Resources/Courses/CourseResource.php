@@ -74,7 +74,6 @@ class CourseResource extends Resource
                         ->alphaDash()
                         ->maxLength(160)
                         ->unique(ignoreRecord: true),
-                    TextInput::make('badge')->label(__('admin.fields.badge'))->helperText(__('admin.fields.badge_help'))->maxLength(40),
                     TextInput::make('price')->label(__('admin.fields.price'))->numeric()->minValue(0)->suffix('€')->required(),
                     TextInput::make('duration_label')->label(__('admin.fields.duration_label'))->required()->maxLength(60)->placeholder('cca 3 hodiny'),
                     TextInput::make('equipment')->label(__('admin.fields.equipment'))->maxLength(160)->columnSpanFull(),

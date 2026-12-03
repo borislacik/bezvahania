@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Štítky workshopov (Kľúčový, Univerzálny, Špecializovaný) sa už nezobrazujú na kartách ani na detaile; pole „Štítok“ v admine je skryté (údaje v DB ostávajú).
 - Detail workshopu Prvá pomoc doma a na cestách: nový podrobný text (čo sa naučíte, priebeh, pre koho, prečo tento workshop, čo si odnesiete), SEO titulok a popis, vybavenie podľa skutočných pomôcok. Text je v `database/seeders/content/courses/prva-pomoc-doma-a-na-cestach.html`.
 - Mobil: štítky sekcií (Prečo Bez váhania, Ponuka výcvikov, Váš lektor, Skúsenosti absolventov, Časté otázky) sa zobrazujú iba na počítači. Sekcia lektora má na mobile nadpis „Váš lektor“ a pod ním meno a funkciu.
 - Úvod na počítači: fotka cez celú šírku (zrkadlovo otočená, lektorka vpravo), ktorá vľavo prechádza do bielej za textom; bez štítkov hore, štítku „Živý nácvik“ a karty ERC. Na mobile a tablete ostáva pôvodný úvod s fotkou pod textom.

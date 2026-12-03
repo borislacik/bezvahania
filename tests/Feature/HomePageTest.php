@@ -183,16 +183,18 @@ it('links both the photo and the title of a workshop card to the workshop page',
     $this->get($url)->assertOk()->assertSee('KPR a záchrana života s AED');
 });
 
-it('shows the workshop badge only on the photos and the duration among the card details', function () {
+it('shows no workshop badge anywhere and the duration among the card details', function () {
     $home = (string) $this->get(route('home'))->assertOk()->getContent();
     $card = substr($home, (int) strpos($home, 'data-testid="course-card"'));
 
-    expect($card)->toMatch('/data-testid="course-photo-link".*Kľúčový.*<\/a>/s')
-        ->and($card)->toMatch('/data-testid="course-duration".*cca 2 hodiny/s');
+    expect($card)->toMatch('/data-testid="course-duration".*cca 2 hodiny/s')
+        ->and($home)->not->toContain('Kľúčový')
+        ->not->toContain('data-testid="course-badge"');
 
     $this->get(route('booking.create'))->assertOk()->assertDontSee('Kľúčový');
     $this->get(route('workshops.show', 'kpr-a-aed'))->assertOk()
-        ->assertSeeInOrder(['<h1', 'KPR a záchrana života s AED', 'data-testid="course-badge"', 'Kľúčový'], escape: false);
+        ->assertDontSee('Kľúčový')
+        ->assertDontSee('data-testid="course-badge"', escape: false);
 });
 
 it('shows the fixed mobile booking button on the website but not on the booking page', function () {

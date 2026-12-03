@@ -17,24 +17,13 @@
                     <p class="text-body-lg text-on-surface-variant">{{ $course->short_description }}</p>
 
                     @if ($course->imageUrl())
-                        {{-- The badge ("Kľúčový" …) is shown only on the workshop photos, never next to the name. --}}
-                        <div class="relative">
-                            <img
-                                src="{{ $course->imageUrl() }}"
-                                alt="{{ $course->name }}"
-                                width="1376"
-                                height="768"
-                                class="h-72 w-full rounded-2xl object-cover shadow-xl lg:h-96"
-                            />
-                            @if ($course->badge)
-                                <span
-                                    class="font-heading text-label-badge text-on-surface absolute top-4 left-4 rounded-full bg-white/70 px-2.5 py-1 font-bold uppercase shadow-sm backdrop-blur-md"
-                                    data-testid="course-badge"
-                                >
-                                    {{ $course->badge }}
-                                </span>
-                            @endif
-                        </div>
+                        <img
+                            src="{{ $course->imageUrl() }}"
+                            alt="{{ $course->name }}"
+                            width="1376"
+                            height="768"
+                            class="h-72 w-full rounded-2xl object-cover shadow-xl lg:h-96"
+                        />
                     @endif
 
                     @if ($course->description)
