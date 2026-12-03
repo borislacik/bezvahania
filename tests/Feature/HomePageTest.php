@@ -208,7 +208,7 @@ it('shows the fixed mobile booking button on the website but not on the booking 
         ->assertSee('data-testid="booking-progress-bar"', escape: false);
 });
 
-it('has a "Viac o workshope" link under the text of each workshop card', function () {
+it('has a "Čo sa naučíte" link under the text of each workshop card', function () {
     $html = (string) $this->get(route('home'))->assertOk()->getContent();
 
     expect(substr_count($html, 'data-testid="course-detail-link"'))->toBe(3)

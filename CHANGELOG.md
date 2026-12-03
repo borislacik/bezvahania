@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Odkaz pod textom kariet workshopov sa volá „Čo sa naučíte →“.
 - Detail workshopu KPR a záchrana života s AED: nový podrobný text (rozpoznanie zástavy obehu a gaspingu, kompresie, umelé dýchanie, AED), SEO titulok a popis, vybavenie podľa skutočných pomôcok. Všetky tri workshopy majú texty v `database/seeders/content/courses/`.
 - Detail workshopu Taktická prvá pomoc v kríze: nový podrobný text (MARCH, masívne krvácanie, IFAK, veľa zranených, skúsenosti z Ukrajiny), SEO titulok a popis, vybavenie podľa skutočných pomôcok.
 - Štítky workshopov (Kľúčový, Univerzálny, Špecializovaný) sa už nezobrazujú na kartách ani na detaile; pole „Štítok“ v admine je skryté (údaje v DB ostávajú).

@@ -54,6 +54,7 @@ return [
         'duration' => 'Trvanie',
         'book_course' => 'Rezervovať termín',
         'detail' => 'Viac o workshope',
+        'what_you_learn' => 'Čo sa naučíte',
         'all_workshops' => 'Všetky workshopy',
         'back' => 'Späť',
     ],

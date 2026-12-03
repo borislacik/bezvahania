@@ -48,7 +48,7 @@
             class="text-body-sm text-primary group mt-auto inline-flex items-center gap-1 self-start pt-2 font-semibold hover:underline"
             data-testid="course-detail-link"
         >
-            {{ __('site.common.detail') }}
+            {{ __('site.common.what_you_learn') }}
             <x-site.icon name="arrow_forward" class="size-4 transition-transform group-hover:translate-x-0.5" />
             <span class="sr-only">– {{ $course->name }}</span>
         </a>
