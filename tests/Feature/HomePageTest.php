@@ -243,3 +243,11 @@ it('shows the detailed text and SEO of the first aid at home workshop', function
         ->assertSee('Hovor na linku tiesňového volania 155 alebo 112')
         ->assertDontSee('špecifiká prvej pomoci u malých detí');
 });
+
+it('shows the detailed text and SEO of the tactical first aid workshop', function () {
+    $this->get(route('workshops.show', 'takticka-prva-pomoc'))
+        ->assertOk()
+        ->assertSee('<title>Kurz taktickej prvej pomoci (MARCH, turniket) v Bratislave | Bez váhania</title>', escape: false)
+        ->assertSee('Protokol MARCH')
+        ->assertSee('Cvičné turnikety, izraelské obväzy, trenažér na tamponádu rany, chest seal, IFAK');
+});
