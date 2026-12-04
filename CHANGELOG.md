@@ -6,7 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
-- Texty workshopu KPR: „pri náhlej zástave obehu“ zmenené na „pri zastavení obehu“ (krátky popis na karte aj detail).
+- Texty workshopu KPR: slovo „zástava“ (obehu) nahradené slovom „zastavenie“ – „pri zastavení obehu“, „Rozpoznanie náhleho zastavenia obehu“, „s náhlym zastavením obehu“ (karta, detail aj SEO popis).
 - Úvod na širokých obrazovkách (od 1280 px): fotka zaberá pravých ~60 % šírky a prechod do bielej je súčasťou fotky (maska), takže vyzerá rovnako pri každom rozlíšení vrátane veľkých monitorov; pod 1280 px je pôvodný úvod s fotkou v karte.
 - Logo v hlavičke je väčšie (56 – 72 px) a je to verzia od grafika s väčším sloganom; v pätičke je verzia bez sloganu s bielym názvom.
 - Oficiálne logo od grafika ako inline SVG v hlavičke, pätičke a na chybových stránkach (názov tmavomodrý, v pätičke biely; znak a slogan v červenej loga). Nové favicony zo znaku (`scripts/make-favicons.mjs`), pribudol `favicon.svg`.

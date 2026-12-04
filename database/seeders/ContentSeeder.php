@@ -36,7 +36,7 @@ class ContentSeeder extends Seeder
                 'short_description' => 'Okamžitá reakcia pri zastavení obehu. Nácvik kvalitných kompresií hrudníka, bezpečné použitie defibrilátora AED a správny postup podľa najnovších odporúčaní Európskej resuscitačnej rady.',
                 'description' => file_get_contents(database_path('seeders/content/courses/kpr-a-aed.html')),
                 'seo_title' => 'Kurz KPR a AED v Bratislave – resuscitácia podľa ERC',
-                'seo_description' => 'Praktický kurz KPR u vás doma podľa ERC: rozpoznanie zástavy obehu, kompresie hrudníka na figuríne a použitie AED. Skupina 2 – 4 osoby, Bratislava a okolie.',
+                'seo_description' => 'Praktický kurz KPR u vás doma podľa ERC: rozpoznanie zastavenia obehu, kompresie hrudníka na figuríne a použitie AED. Skupina 2 – 4 osoby, Bratislava a okolie.',
                 'duration_label' => 'cca 2 hodiny',
                 'equipment' => 'Resuscitačná figurína s vyhodnotením resuscitácie, cvičný AED',
                 'price' => 200,
