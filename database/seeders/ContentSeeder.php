@@ -114,7 +114,7 @@ class ContentSeeder extends Seeder
             ['Ako a kedy sa platí?', 'Platí sa až po skončení workshopu, v hotovosti alebo kartou.'],
             ['Dá sa ušetriť, ak absolvujeme viac workshopov?', 'Áno. Workshopy KPR a záchrana života s AED a Prvá pomoc doma a na cestách tvoria balík – spolu za 300 € (namiesto 400 €). Nemusíte si ich objednať naraz: prvý workshop stojí 200 € a druhý bude pre vás len za 100 € kedykoľvek neskôr. Stačí ho rezervovať s rovnakým e-mailom alebo telefónom a balíková cena sa uplatní automaticky. Na poradí ani čase medzi workshopmi nezáleží.'],
             ['Môžem termín zrušiť alebo presunúť?', 'Áno. Napíšte mi e-mail čo najskôr. Zrušenie 7 a viac dní pred termínom je bez poplatku, 3 až 6 dní pred termínom je storno poplatok 20 % a menej ako 72 hodín pred termínom 40 % z ceny workshopu. Namiesto zrušenia sa môžeme samozrejme dohodnúť aj na presune na iný termín. Podrobnosti nájdete v [storno podmienkach](/storno-podmienky).'],
-            ['Sú kurzy akreditované? Dostaneme potvrdenie?', 'Kurzy nie sú akreditované MZ SR, napríklad pre potreby vodičského preukazu alebo BOZP. Po skončení dostane každý účastník potvrdenie o absolvovaní workshopu.'],
+            ['Sú kurzy akreditované? Dostaneme osvedčenie?', 'Kurzy nie sú akreditované MZ SR, napríklad pre potreby vodičského preukazu alebo BOZP. Po skončení dostane každý účastník osvedčenie o absolvovaní workshopu.'],
         ];
 
         foreach ($faqs as $index => [$question, $answer]) {
