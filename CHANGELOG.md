@@ -6,7 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
-- Časté otázky: v otázke o akreditácii „potvrdenie“ zmenené na „osvedčenie“, rovnako ako na detailoch workshopov.
+- Časté otázky (otázka o akreditácii) a obchodné podmienky (bod 2.5): „potvrdenie“ zmenené na „osvedčenie“, rovnako ako na detailoch workshopov.
 - Texty workshopu KPR: slovo „zástava“ (obehu) nahradené slovom „zastavenie“ – „pri zastavení obehu“, „Rozpoznanie náhleho zastavenia obehu“, „s náhlym zastavením obehu“ (karta, detail aj SEO popis).
 - Úvod na širokých obrazovkách (od 1280 px): fotka zaberá pravých ~60 % šírky a prechod do bielej je súčasťou fotky (maska), takže vyzerá rovnako pri každom rozlíšení vrátane veľkých monitorov; pod 1280 px je pôvodný úvod s fotkou v karte.
 - Logo v hlavičke je väčšie (56 – 72 px) a je to verzia od grafika s väčším sloganom; v pätičke je verzia bez sloganu s bielym názvom.
