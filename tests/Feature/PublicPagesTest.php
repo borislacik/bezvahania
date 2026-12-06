@@ -78,6 +78,12 @@ it('shows active workshops and hides inactive ones', function () {
     $this->get(route('workshops.show', $inactive))->assertNotFound();
 });
 
+it('lists the workshops in the agreed order', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSeeInOrder(['Prvá pomoc doma a na cestách', 'KPR a záchrana života s AED', 'Taktická prvá pomoc v kríze']);
+});
+
 it('renders the workshop detail with Course structured data', function () {
     $this->get(route('workshops.show', 'kpr-a-aed'))
         ->assertOk()
