@@ -41,7 +41,7 @@ class ContentSeeder extends Seeder
                 'equipment' => 'Obväzový materiál, figurína na nácvik pri dusení, cvičné adrenalínové pero',
                 'price' => 200,
                 'image' => 'workshop-family.webp',
-                'is_featured' => false,
+                'is_featured' => true,
                 'is_bundled' => true,
             ],
             [
@@ -56,7 +56,7 @@ class ContentSeeder extends Seeder
                 'equipment' => 'Resuscitačná figurína s vyhodnotením resuscitácie, cvičný AED',
                 'price' => 200,
                 'image' => 'hero-cpr.webp',
-                'is_featured' => true,
+                'is_featured' => false,
                 'is_bundled' => true,
             ],
             [

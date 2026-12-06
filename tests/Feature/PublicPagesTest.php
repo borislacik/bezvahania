@@ -84,6 +84,16 @@ it('lists the workshops in the agreed order', function () {
         ->assertSeeInOrder(['Prvá pomoc doma a na cestách', 'KPR a záchrana života s AED', 'Taktická prvá pomoc v kríze']);
 });
 
+it('preselects the first workshop in the booking form when none is chosen', function () {
+    $firstWorkshop = Course::query()->where('slug', 'prva-pomoc-doma-a-na-cestach')->sole();
+
+    expect($firstWorkshop->is_featured)->toBeTrue();
+
+    $html = (string) $this->get(route('booking.create'))->assertOk()->getContent();
+
+    expect($html)->toMatch('/value="'.$firstWorkshop->id.'"[^>]*checked/s');
+});
+
 it('renders the workshop detail with Course structured data', function () {
     $this->get(route('workshops.show', 'kpr-a-aed'))
         ->assertOk()

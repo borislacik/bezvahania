@@ -6,7 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
-- Poradie workshopov: 1. Prvá pomoc doma a na cestách, 2. KPR a záchrana života s AED, 3. Taktická prvá pomoc v kríze (na úvode aj vo formulári rezervácie).
+- Poradie workshopov: 1. Prvá pomoc doma a na cestách, 2. KPR a záchrana života s AED, 3. Taktická prvá pomoc v kríze (na úvode aj vo formulári rezervácie). Formulár rezervácie bez zvoleného workshopu má predvolenú Prvú pomoc doma a na cestách (zvýraznený workshop).
 - Časté otázky (otázka o akreditácii) a obchodné podmienky (bod 2.5): „potvrdenie“ zmenené na „osvedčenie“, rovnako ako na detailoch workshopov.
 - Texty workshopu KPR: slovo „zástava“ (obehu) nahradené slovom „zastavenie“ – „pri zastavení obehu“, „Rozpoznanie náhleho zastavenia obehu“, „s náhlym zastavením obehu“ (karta, detail aj SEO popis).
 - Úvod na širokých obrazovkách (od 1280 px): fotka zaberá pravých ~60 % šírky a prechod do bielej je súčasťou fotky (maska), takže vyzerá rovnako pri každom rozlíšení vrátane veľkých monitorov; pod 1280 px je pôvodný úvod s fotkou v karte.
