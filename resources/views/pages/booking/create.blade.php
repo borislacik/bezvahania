@@ -28,10 +28,6 @@
     <section class="section bg-surface" id="rezervacia">
         <div class="container-page">
             <div class="mx-auto mb-12 flex max-w-3xl flex-col items-center gap-3 text-center">
-                <span class="eyebrow bg-primary-container text-on-primary">
-                    <x-site.icon name="edit_calendar" class="size-4" />
-                    {{ __('booking.eyebrow') }}
-                </span>
                 <h1 class="text-headline-xl-mobile lg:text-headline-xl text-on-surface font-bold">
                     {{ __('booking.title') }}
                 </h1>

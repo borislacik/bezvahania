@@ -294,6 +294,7 @@ zobrazenia. Oficiálnu fotku od fotografa je dobré nafotiť s osobou vpravo a v
   prvá pomoc doma 240). Rovnaký čas je v súhrne, na potvrdení, v e-mailoch, v `.ics` a v admine. Termín stále obsadí celú
   časť dňa.
 - Ikonka „i“ pri kroku „Výber dňa“ rozbalí pravidlá rezervácie s aktuálnymi dátumami.
+  Uvádza aj, že čas začiatku sa dá po dohode upraviť. Štítok „Online rezervácia“ nad nadpisom je odstránený.
 - FAQ „Ako prebieha workshop?“: namiesto pevných štvorhodinových okien začiatok o 9:00 / 15:00 a dĺžka 2 až 4 hodiny.
 
 ### Oficiálne logo (3. 12. 2026)

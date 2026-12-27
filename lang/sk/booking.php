@@ -1,7 +1,6 @@
 <?php
 
 return [
-    'eyebrow' => 'Online rezervácia',
     'title' => 'Zarezervujte si termín priamo k vám',
     'lead' => 'Zvoľte workshop, v kalendári vyberte deň a časť dňa a vyplňte kontaktné údaje. Rezervácia je potvrdená hneď a potvrdenie vám príde e-mailom.',
 
@@ -32,7 +31,7 @@ return [
         'button' => 'Pravidlá rezervácie termínu',
         'first' => '{0} Rezervovať sa dá už na dnes (:date).|{1} Najskorší termín je zajtra (:date).|[2,4] Najskorší termín je o :count dni, teda :date.|[5,*] Najskorší termín je o :count dní, teda :date.',
         'last' => 'Rezervovať sa dá najviac dva mesiace dopredu, dnes teda do :date.',
-        'slots' => 'Na výber je každý voľný deň vrátane víkendov, doobeda od 9:00 alebo poobede od 15:00. Koniec závisí od dĺžky workshopu.',
+        'slots' => 'Na výber je každý voľný deň vrátane víkendov, doobeda od 9:00 alebo poobede od 15:00. Čas začiatku sa dá po dohode upraviť.',
         'unavailable' => 'Sivé prečiarknuté dni sú obsadené alebo nedostupné.',
     ],
 
