@@ -38,6 +38,7 @@ class ContentSeeder extends Seeder
                 'seo_title' => 'Kurz prvej pomoci doma a na cestách v Bratislave',
                 'seo_description' => 'Praktický kurz prvej pomoci u vás doma: krvácanie, bezvedomie, dusenie, popáleniny, infarkt, NCMP aj dopravná nehoda. Skupina 2 – 4 osoby, Bratislava a okolie.',
                 'duration_label' => 'cca 3,5 – 4 hodiny',
+                'duration_minutes' => 240,
                 'equipment' => 'Obväzový materiál, figurína na nácvik pri dusení, cvičné adrenalínové pero',
                 'price' => 200,
                 'image' => 'workshop-family.webp',
@@ -53,6 +54,7 @@ class ContentSeeder extends Seeder
                 'seo_title' => 'Kurz KPR a AED v Bratislave – resuscitácia podľa ERC',
                 'seo_description' => 'Praktický kurz KPR u vás doma podľa ERC: rozpoznanie zastavenia obehu, kompresie hrudníka na figuríne a použitie AED. Skupina 2 – 4 osoby, Bratislava a okolie.',
                 'duration_label' => 'cca 2 hodiny',
+                'duration_minutes' => 120,
                 'equipment' => 'Resuscitačná figurína s vyhodnotením resuscitácie, cvičný AED',
                 'price' => 200,
                 'image' => 'hero-cpr.webp',
@@ -68,6 +70,7 @@ class ContentSeeder extends Seeder
                 'seo_title' => 'Kurz taktickej prvej pomoci (MARCH, turniket) v Bratislave',
                 'seo_description' => 'Taktická prvá pomoc u vás doma: masívne krvácanie, turniket, tamponáda rany, poranenia hrudníka, IFAK a protokol MARCH. Skupina 2 – 4 osoby, Bratislava a okolie.',
                 'duration_label' => 'cca 3 hodiny',
+                'duration_minutes' => 180,
                 'equipment' => 'Cvičné turnikety, izraelské obväzy, trenažér na tamponádu rany, chest seal, IFAK',
                 'price' => 250,
                 'image' => 'workshop-tccc.webp',
@@ -106,7 +109,7 @@ class ContentSeeder extends Seeder
     private function faqs(): void
     {
         $faqs = [
-            ['Ako prebieha workshop?', 'Termín si vyberiete v kalendári – doobeda (9:00 – 13:00) alebo poobede (15:00 – 19:00). Presný čas môžeme doladiť podľa potreby. Prídem k vám s predstihom a pripravím potrebné pomôcky, stačí bežná obývačka alebo zasadačka. Postupne si prejdeme všetky okruhy workshopu a každý si vyskúša praktické postupy, koľkokrát bude potrebovať. Na záver si prejdeme nezodpovedané otázky a dostanete osvedčenie o absolvovaní.'],
+            ['Ako prebieha workshop?', 'Termín si vyberiete v kalendári – doobeda od 9:00 alebo poobede od 15:00. Podľa typu workshopu trvá približne 2 až 4 hodiny. Presný čas môžeme doladiť podľa potreby. Prídem k vám s predstihom a pripravím potrebné pomôcky, stačí bežná obývačka alebo zasadačka. Postupne si prejdeme všetky okruhy workshopu a každý si vyskúša praktické postupy, koľkokrát bude potrebovať. Na záver si prejdeme nezodpovedané otázky a dostanete osvedčenie o absolvovaní.'],
             ['Musíme mať doma špeciálny priestor?', 'Vôbec nie. Stačí bežná obývačka alebo zasadačka s voľným miestom na podlahe (približne 2 × 2 metre), kde položíme podložku a figurínu. Všetky potrebné pomôcky prinesiem.'],
             ['Pre koho je workshop vhodný? Môžu sa zúčastniť aj deti?', 'Workshop je určený primárne pre dospelých. Po dohode je možné, aby sa workshopu zúčastnili aj staršie deti (odporúčam od 12 rokov, keď už majú dosť sily na účinné stláčanie hrudníka). Dajte mi, prosím, vedieť v poznámke k rezervácii alebo mi napíšte správu a určite sa dohodneme.'],
             ['Koľko ľudí sa môže zúčastniť?', 'Workshop je pre 2 až 4 osoby, aby mal každý dostatok priestoru na praktický nácvik a zodpovedanie akýchkoľvek otázok. Cena je za celú skupinu. Pokiaľ máte záujem o individuálny workshop len pre jedného, napíšte mi správu a dohodneme si výhodnejšie podmienky.'],

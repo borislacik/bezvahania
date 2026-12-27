@@ -162,6 +162,22 @@ class Booking extends Model
         return $this->date->copy()->setTimeFromTimeString($this->time_slot->startsAt());
     }
 
+    /**
+     * Time of the workshop by its length, e.g. "9:00 – 11:00".
+     */
+    public function timeRange(): string
+    {
+        return $this->time_slot->range($this->course->duration_minutes);
+    }
+
+    /**
+     * Part of the day with the time of the workshop, e.g. "Doobeda (9:00 – 11:00)".
+     */
+    public function timeLabel(): string
+    {
+        return $this->time_slot->label($this->course->duration_minutes);
+    }
+
     public function isCancellable(): bool
     {
         return $this->status === BookingStatus::Confirmed;

@@ -25,7 +25,7 @@
                     <div class="flex justify-between gap-4">
                         <dt class="text-on-surface-variant">{{ __('booking.summary.date') }}</dt>
                         <dd class="text-on-surface text-right font-bold">
-                            {{ ucfirst($booking->date->translatedFormat('l j. F Y')) }}, {{ $booking->time_slot->range() }}
+                            {{ ucfirst($booking->date->translatedFormat('l j. F Y')) }}, {{ $booking->timeRange() }}
                         </dd>
                     </div>
                     <div class="flex justify-between gap-4">

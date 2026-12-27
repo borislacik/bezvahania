@@ -9,6 +9,7 @@
             'name' => $course->name,
             'price' => Number::currency((float) $course->price, 'EUR', 'sk', 0),
             'duration' => $course->duration_label,
+            'times' => collect($slots)->mapWithKeys(fn (\App\Enums\TimeSlot $slot) => [$slot->value => $slot->range($course->duration_minutes)]),
             'bundle_note' => $bundle->isBundled($course)
                 ? __('booking.summary.bundle_note', [
                     'course' => $bundle->partnerCourse($course)?->name,
@@ -20,7 +21,7 @@
     $selectedBundleNote = $selectedCourse ? $courseMap[$selectedCourse->id]['bundle_note'] : null;
 
     $oldDate = old('date');
-    $initialMonth = $oldDate && str_starts_with($oldDate, $months[1]['key']) ? 1 : 0;
+    $initialMonth = (int) collect($months)->search(fn (array $month) => $oldDate && str_starts_with($oldDate, $month['key']));
 @endphp
 
 <x-layouts.public :seo="$seo">
@@ -125,8 +126,36 @@
                                         class="text-headline-sm text-on-surface font-heading font-bold"
                                         >{{ __('booking.steps.date') }}</span
                                     >
+                                    <button
+                                        type="button"
+                                        class="text-primary hover:bg-surface-container focus-visible:ring-primary-container -my-1 flex size-9 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                                        @click="rulesOpen = !rulesOpen"
+                                        :aria-expanded="rulesOpen"
+                                        aria-expanded="false"
+                                        aria-controls="booking-rules"
+                                        aria-label="{{ __('booking.rules.button') }}"
+                                        title="{{ __('booking.rules.button') }}"
+                                        data-testid="booking-rules-toggle"
+                                    >
+                                        <x-site.icon name="info" class="size-5" />
+                                    </button>
                                 </span>
                             </legend>
+
+                            <div id="booking-rules" x-show="rulesOpen" x-collapse x-cloak data-testid="booking-rules">
+                                <ul
+                                    class="bg-surface-container text-body-sm text-on-surface-variant mb-3 list-disc space-y-1.5 rounded-xl py-4 pr-4 pl-9"
+                                >
+                                    <li>
+                                        {{ trans_choice('booking.rules.first', $leadDays, ['date' => $firstDay->format("j.\u{a0}n.\u{a0}Y")]) }}
+                                    </li>
+                                    <li>
+                                        {{ __('booking.rules.last', ['date' => $lastDay->format("j.\u{a0}n.\u{a0}Y")]) }}
+                                    </li>
+                                    <li>{{ __('booking.rules.slots') }}</li>
+                                    <li>{{ __('booking.rules.unavailable') }}</li>
+                                </ul>
+                            </div>
 
                             <div class="bg-surface-container-low rounded-xl p-4">
                                 @foreach ($months as $index => $month)
@@ -146,7 +175,7 @@
                                                 <button
                                                     type="button"
                                                     class="bg-surface-container-lowest text-on-surface hover:bg-surface-container flex size-9 items-center justify-center rounded-lg disabled:opacity-30"
-                                                    @click="month = 0"
+                                                    @click="month = {{ $index - 1 }}"
                                                     @disabled ($index === 0)
                                                     aria-label="{{ __('booking.calendar.previous') }}"
                                                 >
@@ -155,8 +184,8 @@
                                                 <button
                                                     type="button"
                                                     class="bg-surface-container-lowest text-on-surface hover:bg-surface-container flex size-9 items-center justify-center rounded-lg disabled:opacity-30"
-                                                    @click="month = 1"
-                                                    @disabled ($index === 1)
+                                                    @click="month = {{ $index + 1 }}"
+                                                    @disabled ($loop->last)
                                                     aria-label="{{ __('booking.calendar.next') }}"
                                                     data-testid="next-month"
                                                 >
@@ -277,9 +306,14 @@
                                             :disabled="date && @js($slotMap)[date]?.['{{ $slot->value }}'] !== 'available'"
                                             @checked (old('time_slot') === $slot->value)
                                         />
-                                        <span
-                                            class="font-heading text-label-lg text-on-surface font-bold"
-                                            >{{ $slot->label() }}</span
+                                        <span class="font-heading text-label-lg text-on-surface font-bold"
+                                            >{{ __('booking.slots.'.$slot->value) }}
+                                            <span class="whitespace-nowrap"
+                                                >(<span
+                                                    x-text="slotTime('{{ $slot->value }}')"
+                                                    >{{ $slot->range($selectedCourse?->duration_minutes) }}</span
+                                                >)</span
+                                            ></span
                                         >
                                         <span class="text-body-sm text-on-surface-variant" x-show="date" x-cloak>
                                             <span
@@ -450,14 +484,9 @@
                                         <dt class="text-on-surface-variant">{{ __('booking.summary.date') }}:</dt>
                                         <dd class="text-on-surface text-right font-bold">
                                             <span
-                                                x-text="dateLabel ?? @js(__('booking.summary.not_selected'))"
+                                                x-text="dateLabel ? dateLabel + (slot ? ', ' + slotTime(slot) : '') : @js(__('booking.summary.not_selected'))"
+                                                data-testid="booking-summary-time"
                                                 >{{ __('booking.summary.not_selected') }}</span
-                                            >
-                                            <span x-show="slot === 'morning'" x-cloak
-                                                >, {{ \App\Enums\TimeSlot::Morning->range() }}</span
-                                            >
-                                            <span x-show="slot === 'afternoon'" x-cloak
-                                                >, {{ \App\Enums\TimeSlot::Afternoon->range() }}</span
                                             >
                                         </dd>
                                     </div>

@@ -51,7 +51,7 @@ class ListBookings extends ListRecords
                 fputcsv($out, [
                     $booking->reference,
                     $booking->date->format('j. n. Y'),
-                    $booking->time_slot->label(),
+                    $booking->timeLabel(),
                     $booking->course->name,
                     $booking->status->label(),
                     $booking->contact_name,

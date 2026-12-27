@@ -35,6 +35,7 @@ it('lists, creates and edits workshops', function () {
             'slug' => 'novy-workshop',
             'price' => 220,
             'duration_label' => 'cca 3 hodiny',
+            'duration_minutes' => 180,
             'short_description' => 'Krátky popis nového workshopu.',
             'is_active' => true,
             'sort_order' => 4,
@@ -46,6 +47,7 @@ it('lists, creates and edits workshops', function () {
 
     $course = Course::query()->where('slug', 'novy-workshop')->sole();
     expect($course->name)->toBe('Nový workshop')
+        ->and($course->duration_minutes)->toBe(180)
         ->and($course->getTranslation('name', 'sk'))->toBe('Nový workshop')
         ->and($course->seo_title)->toBe('SEO titulok');
 

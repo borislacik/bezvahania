@@ -29,9 +29,14 @@ class BookingController extends Controller
         $courses = Course::query()->active()->get();
         $selectedCourse = $courses->firstWhere('slug', $request->query('workshop')) ?? $courses->firstWhere('is_featured', true) ?? $courses->first();
 
+        $availability = new Availability;
+
         return view('pages.booking.create', [
             'seo' => Seo::forPage(Page::forKey('booking')),
-            'months' => (new Availability)->months(),
+            'months' => $availability->months(),
+            'firstDay' => $availability->firstBookableDay(),
+            'lastDay' => $availability->lastBookableDay(),
+            'leadDays' => (int) today()->diffInDays($availability->firstBookableDay()),
             'courses' => $courses,
             'selectedCourse' => $selectedCourse,
             'slots' => TimeSlot::cases(),

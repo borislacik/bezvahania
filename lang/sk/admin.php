@@ -37,6 +37,8 @@ return [
         'short_description' => 'Krátky popis',
         'description' => 'Podrobný popis',
         'duration_label' => 'Trvanie',
+        'duration_minutes' => 'Dĺžka v minútach',
+        'duration_minutes_help' => 'Podľa nej sa počíta čas konca vo formulári, v e-mailoch a v kalendári (120 = 9:00 – 11:00 alebo 15:00 – 17:00). Najviac 240.',
         'equipment' => 'Vybavenie',
         'price' => 'Cena za skupinu',
         'booking_price_help' => 'Cena sa vypočíta automaticky (štandardná alebo balíková). Tu ju môžete upraviť podľa dohody so zákazníkom.',

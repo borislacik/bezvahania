@@ -23,7 +23,7 @@ class NewBookingAdminMail extends Mailable implements ShouldQueue
             replyTo: [new Address($this->booking->email, $this->booking->contact_name)],
             subject: __('mail.new_booking_admin.subject', [
                 'date' => $this->booking->date->format('j. n. Y'),
-                'slot' => $this->booking->time_slot->label(),
+                'slot' => $this->booking->timeLabel(),
             ]),
         );
     }

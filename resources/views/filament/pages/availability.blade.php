@@ -82,7 +82,7 @@
                                     data-slot="{{ $slot }}"
                                     data-state="booked"
                                 >
-                                    {{ $state['range'] }} · {{ $state['booking']->contact_name }}
+                                    {{ $state['booking']->timeRange() }} · {{ $state['booking']->contact_name }}
                                 </span>
                             @else
                                 <button

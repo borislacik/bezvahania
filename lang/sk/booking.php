@@ -26,6 +26,16 @@ return [
         'slot_free' => 'Voľné',
     ],
 
+    'slots' => ['morning' => 'Doobeda', 'afternoon' => 'Poobede'],
+
+    'rules' => [
+        'button' => 'Pravidlá rezervácie termínu',
+        'first' => '{0} Rezervovať sa dá už na dnes (:date).|{1} Najskorší termín je zajtra (:date).|[2,4] Najskorší termín je o :count dni, teda :date.|[5,*] Najskorší termín je o :count dní, teda :date.',
+        'last' => 'Rezervovať sa dá najviac dva mesiace dopredu, dnes teda do :date.',
+        'slots' => 'Na výber je každý voľný deň vrátane víkendov, doobeda od 9:00 alebo poobede od 15:00. Koniec závisí od dĺžky workshopu.',
+        'unavailable' => 'Sivé prečiarknuté dni sú obsadené alebo nedostupné.',
+    ],
+
     'fields' => [
         'course' => 'Workshop',
         'date' => 'Dátum',

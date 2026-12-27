@@ -23,7 +23,7 @@ final class BookingCalendar
         $timezone = (string) config('app.timezone');
         $date = $booking->date->toDateString();
         $start = Carbon::parse($date.' '.$booking->time_slot->startsAt(), $timezone)->utc();
-        $end = Carbon::parse($date.' '.$booking->time_slot->endsAt(), $timezone)->utc();
+        $end = Carbon::parse($date.' '.$booking->time_slot->endsAt($booking->course->duration_minutes), $timezone)->utc();
 
         $description = implode("\n", [
             __('calendar.reference', ['reference' => $booking->reference]),

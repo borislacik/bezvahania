@@ -287,6 +287,15 @@ plnej výške sekcie (min. 640 px), gradient zľava do bielej. Na počítači sa
 karta ERC (informácie sú inde na stránke). Mobil a tablet majú pôvodný úvod. Jedna sekcia a jeden `<h1>` pre obe
 zobrazenia. Oficiálnu fotku od fotografa je dobré nafotiť s osobou vpravo a voľným miestom vľavo.
 
+### Okno rezervácií, časy podľa workshopu a pravidlá (27. 12. 2026)
+- Rezervovať sa dá **najviac dva mesiace dopredu** (27. 12. do 26. 2.), predtým do konca nasledujúceho mesiaca. Kalendár
+  prechádza všetky mesiace okna. Najskorší termín ostáva podľa nastavenia (2 dni).
+- Časy doobeda/poobede sa menia podľa vybraného workshopu (nový stĺpec `courses.duration_minutes`: KPR 120, taktická 180,
+  prvá pomoc doma 240). Rovnaký čas je v súhrne, na potvrdení, v e-mailoch, v `.ics` a v admine. Termín stále obsadí celú
+  časť dňa.
+- Ikonka „i“ pri kroku „Výber dňa“ rozbalí pravidlá rezervácie s aktuálnymi dátumami.
+- FAQ „Ako prebieha workshop?“: namiesto pevných štvorhodinových okien začiatok o 9:00 / 15:00 a dĺžka 2 až 4 hodiny.
+
 ### Oficiálne logo (3. 12. 2026)
 Používateľ dodal logo od grafika (SVG s názvom a sloganom a samotný znak). Čierny názov je v tmavomodrej webu
 (`currentColor`), znak a slogan v červenej loga `#d23a2e`. Logo je inline SVG, favicony sa vyrábajú zo znaku

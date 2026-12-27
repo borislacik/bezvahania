@@ -2,8 +2,8 @@
 
 return [
     'time_slot' => [
-        'morning' => 'Doobeda (9:00 – 13:00)',
-        'afternoon' => 'Poobede (15:00 – 19:00)',
+        'morning' => 'Doobeda (:range)',
+        'afternoon' => 'Poobede (:range)',
     ],
     'booking_status' => [
         'confirmed' => 'Potvrdená',

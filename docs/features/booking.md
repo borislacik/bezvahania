@@ -1,10 +1,10 @@
 # Rezervácie
 
 ## Ako to funguje pre zákazníka
-1. Na stránke `/rezervacia` vidí kalendár **aktuálneho a nasledujúceho mesiaca**.
+1. Na stránke `/rezervacia` vidí kalendár všetkých mesiacov, v ktorých sa dá rezervovať (2 – 3 mesiace).
 2. Vyberie **deň** (sivé dni sú obsadené, zablokované adminom alebo mimo okna rezervácií; deň s jedným voľným
    termínom ostáva voľný).
-3. Vyberie **časť dňa**: doobeda 9:00 – 13:00 alebo poobede 15:00 – 19:00.
+3. Vyberie **časť dňa**: doobeda od 9:00 alebo poobede od 15:00. Čas konca sa mení podľa vybraného workshopu.
 4. Vyberie **typ workshopu** (predvolený je workshop označený v admine ako „Predvolený vo formulári“,
    alebo ten, z ktorého karty prišiel – `?workshop=<slug>`).
 5. Vyplní kontakt, **adresu konania**, prípadne **fakturačné údaje** (iba ak sú iné – zaškrtávacie pole), počet osôb (krátke číselné pole 1 – 4, `Booking::MIN_PARTICIPANTS`/`MAX_PARTICIPANTS`; ponuka je pre 2 – 4, jednotlivec sa môže rezervovať tiež), poznámku a súhlas s obchodnými a storno podmienkami.
@@ -15,8 +15,13 @@ Formulár funguje aj bez JavaScriptu (radio prvky). Alpine.js iba prepína mesia
 a zobrazuje súhrn.
 
 ## Pravidlá dostupnosti (`App\Support\Availability`)
-- Okno rezervácií: od **dnes + `booking_lead_days`** (nastavenie v admine, predvolene 2 dni) do **konca
-  nasledujúceho mesiaca**.
+- Okno rezervácií: od **dnes + `booking_lead_days`** (nastavenie v admine, predvolene 2 dni) **najviac dva
+  mesiace dopredu** (`Availability::MONTHS_AHEAD`; 27. 12. sa dá rezervovať do 26. 2.).
+- Pravidlá s aktuálnymi dátumami ukáže ikonka „i“ pri kroku „Výber dňa“ (`lang/sk/booking.php`, `rules`).
+- **Čas workshopu**: termín vždy obsadí celú časť dňa (štvorhodinové okno), ale zákazník vidí čas podľa dĺžky workshopu
+  (`courses.duration_minutes`, admin: **Dĺžka v minútach**, najviac 240): KPR 9:00 – 11:00, taktická 9:00 – 12:00,
+  prvá pomoc doma 9:00 – 13:00. Rovnaký čas je v súhrne, v e-mailoch, v udalosti `.ics` a v admine (`Booking::timeRange()`).
+  Text trvania pre návštevníkov (`duration_label`) sa upravuje zvlášť.
 - Admin blokuje celý deň alebo iba jeden termín (`blocked_days.slot` = `day`, `morning`, `afternoon`, jeden riadok
   na dátum a časť dňa). Zablokovaný termín je nedostupný; celý deň blokuje oba termíny.
 - Časť dňa s aktívnou rezerváciou je obsadená. Zrušená rezervácia termín uvoľní.

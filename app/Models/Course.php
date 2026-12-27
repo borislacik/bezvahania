@@ -20,6 +20,7 @@ use Spatie\Translatable\HasTranslations;
  * @property string $short_description
  * @property string|null $description
  * @property string $duration_label
+ * @property int $duration_minutes
  * @property string|null $equipment
  * @property string $price
  * @property string|null $image
@@ -43,7 +44,7 @@ class Course extends Model
     ];
 
     protected $fillable = [
-        'slug', 'name', 'badge', 'short_description', 'description', 'duration_label', 'equipment', 'price', 'image',
+        'slug', 'name', 'badge', 'short_description', 'description', 'duration_label', 'duration_minutes', 'equipment', 'price', 'image',
         'is_featured', 'is_bundled', 'is_active', 'sort_order', 'seo_title', 'seo_description',
     ];
 
@@ -51,6 +52,7 @@ class Course extends Model
     {
         return [
             'price' => 'decimal:2',
+            'duration_minutes' => 'integer',
             'is_featured' => 'boolean',
             'is_bundled' => 'boolean',
             'is_active' => 'boolean',

@@ -36,6 +36,7 @@ zrušené ([ADR 0008](adr/0008-no-workshop-detail-pages.md)) a 30. 11. 2026 vrá
 | 3 | Repozitár, CI | GitHub, **verejný** repozitár. CI nebude. |
 | 4 | Model rezervácie | Rezervuje sa **celý termín** pre jednu skupinu (**2 – 4 osoby**, zmena z 1 – 4 dňa 24. 11. 2026). Obsadené a zablokované termíny sa nedajú zvoliť. |
 | 4 | Kalendár | Mesačný kalendár: aktuálny mesiac + prepnutie na nasledujúci. Admin označí nedostupné dni (sivé). Ostatné dni majú termín **doobeda 9–13** a **poobede 15–19**. Zákazník vyberie deň a termín, potom typ workshopu. |
+| 4 | Okno rezervácií | Od 27. 12. 2026: najskôr o 2 dni (nastavenie v admine), **najviac dva mesiace dopredu** (27. 12. → 26. 2.), nahrádza „do konca nasledujúceho mesiaca“. Čas konca sa zobrazuje podľa dĺžky workshopu. |
 | 5 | Potvrdzovanie | **Bez potvrdzovania adminom** – rezervácia voľného termínu je potvrdená hneď. |
 | 6 | Zrušenie zákazníkom | Upresní sa neskôr. |
 | 7 | Pripomienka | Predvolené: e-mail 24 h pred začiatkom (zatiaľ nepotvrdené). |

@@ -46,7 +46,7 @@
 | `ContactMessage` | `contact_messages` | správy z kontaktného formulára (mažú sa po 12 mesiacoch) |
 | `User` | `users` | administrátor (MFA cez aplikáciu) |
 
-Enums: `TimeSlot` (doobeda 9 – 13, poobede 15 – 19), `BookingStatus` (confirmed, completed, no_show, cancelled).
+Enums: `TimeSlot` (doobeda 9 – 13, poobede 15 – 19; koniec sa skracuje podľa `courses.duration_minutes`), `BookingStatus` (confirmed, completed, no_show, cancelled).
 
 ## Tok rezervácie
 1. `BookingController@create` – `Availability::months()` pripraví kalendár (aktuálny + ďalší mesiac).

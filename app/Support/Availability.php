@@ -12,7 +12,7 @@ use Carbon\CarbonInterface;
 /**
  * Computes which days and slots can be booked (docs/features/booking.md).
  *
- * Bookable window: from today + "booking_lead_days" (admin setting) to the end of next month.
+ * Bookable window: from today + "booking_lead_days" (admin setting) for two months (on 27 December until 26 February).
  * A slot is unavailable when the admin blocked the whole day or that slot, or the slot already has an active booking.
  */
 final class Availability
@@ -24,6 +24,8 @@ final class Availability
     public const STATUS_BLOCKED = 'blocked';
 
     public const STATUS_UNAVAILABLE = 'unavailable';
+
+    public const MONTHS_AHEAD = 2;
 
     private CarbonImmutable $today;
 
@@ -45,7 +47,7 @@ final class Availability
 
     public function lastBookableDay(): CarbonImmutable
     {
-        return $this->today->addMonthNoOverflow()->endOfMonth()->startOfDay();
+        return $this->today->addMonthsNoOverflow(self::MONTHS_AHEAD)->subDay();
     }
 
     public function slotStatus(CarbonInterface $date, TimeSlot $slot): string
@@ -75,16 +77,19 @@ final class Availability
     }
 
     /**
-     * The current and the next month, ready for rendering the calendar.
+     * All months from today to the last bookable day, ready for rendering the calendar.
      *
      * @return list<array{key: string, label: string, weeks: list<list<array{date: string, day: int, in_month: bool, status: string, slots: array<string, string>}>>}>
      */
     public function months(): array
     {
-        return [
-            $this->month($this->today->startOfMonth()),
-            $this->month($this->today->addMonthNoOverflow()->startOfMonth()),
-        ];
+        $months = [];
+
+        for ($month = $this->today->startOfMonth(); $month->lte($this->lastBookableDay()); $month = $month->addMonth()) {
+            $months[] = $this->month($month);
+        }
+
+        return $months;
     }
 
     /**

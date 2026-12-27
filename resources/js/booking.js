@@ -20,6 +20,7 @@ export function bookingForm({
         bundlePrices: {},
 
         submitVisible: false,
+        rulesOpen: false,
 
         init() {
             // A form shown again after a validation error may already contain the contact.
@@ -111,6 +112,11 @@ export function bookingForm({
 
         get selectedCourse() {
             return this.courses[this.course] ?? null;
+        },
+
+        /** Time of the chosen workshop in a part of the day, e.g. "9:00 – 11:00". */
+        slotTime(slot) {
+            return (this.selectedCourse ?? Object.values(this.courses)[0])?.times[slot] ?? '';
         },
 
         get dateLabel() {

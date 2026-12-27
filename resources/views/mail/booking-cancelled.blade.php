@@ -3,7 +3,7 @@
 
 {{ __('mail.greeting', ['name' => $booking->contact_name]) }}
 
-{{ __('mail.booking_cancelled.intro', ['reference' => $booking->reference, 'course' => $booking->course->name, 'date' => $booking->date->format('j. n. Y'), 'slot' => $booking->time_slot->range()]) }}
+{{ __('mail.booking_cancelled.intro', ['reference' => $booking->reference, 'course' => $booking->course->name, 'date' => $booking->date->format('j. n. Y'), 'slot' => $booking->timeRange()]) }}
 
 @if ($booking->cancellation_reason)
 <x-mail::panel>

@@ -63,13 +63,32 @@ it('does not offer a fully booked day', function () {
         ->assertNoJavaScriptErrors();
 });
 
-it('switches to the next month', function () {
+it('switches through all bookable months', function () {
     visit('/rezervacia')
         ->click('[data-cookie-reject]')
         ->assertSee('November 2026')
         ->click('[data-month="2026-11"] [data-testid="next-month"]')
         ->assertVisible('[data-month="2026-12"]')
-        ->assertPresent('label[data-date="2026-12-15"]');
+        ->assertPresent('label[data-date="2026-12-15"]')
+        ->click('[data-month="2026-12"] [data-testid="next-month"]')
+        ->assertVisible('[data-month="2027-01"]')
+        ->assertPresent('label[data-date="2027-01-22"]')
+        ->assertMissing('label[data-date="2027-01-23"]');
+});
+
+it('shows the time of the chosen workshop and the booking rules', function () {
+    visit('/rezervacia?workshop=kpr-a-aed')
+        ->click('[data-cookie-reject]')
+        ->assertSeeIn('label[data-slot="morning"]', '9:00 – 11:00')
+        ->click('Taktická prvá pomoc v kríze')
+        ->assertSeeIn('label[data-slot="morning"]', '9:00 – 12:00')
+        ->click('label[data-date="2026-11-27"]')
+        ->click('label[data-slot="afternoon"]')
+        ->assertSeeIn('[data-testid="booking-summary-time"]', '15:00 – 18:00')
+        ->assertMissing('[data-testid="booking-rules"]')
+        ->click('[data-testid="booking-rules-toggle"]')
+        ->assertVisible('[data-testid="booking-rules"]')
+        ->assertNoJavaScriptErrors();
 });
 
 it('shows the bundle price as soon as a known contact is typed', function () {

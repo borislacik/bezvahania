@@ -125,7 +125,7 @@ class BookingResource extends Resource
                 TextEntry::make('status')->label(__('admin.fields.status'))->badge(),
                 TextEntry::make('course.name')->label(__('admin.fields.course')),
                 TextEntry::make('date')->label(__('admin.fields.date'))->date('l j. n. Y'),
-                TextEntry::make('time_slot')->label(__('admin.fields.time_slot')),
+                TextEntry::make('time_slot')->label(__('admin.fields.time_slot'))->formatStateUsing(fn (Booking $record): string => $record->timeLabel()),
                 TextEntry::make('participants')->label(__('admin.fields.participants')),
                 TextEntry::make('price')->label(__('admin.fields.price'))->money('EUR', locale: 'sk'),
                 TextEntry::make('bundle')
@@ -154,7 +154,7 @@ class BookingResource extends Resource
             ->defaultSort('date')
             ->columns([
                 TextColumn::make('date')->label(__('admin.fields.date'))->date('D j. n. Y')->sortable(),
-                TextColumn::make('time_slot')->label(__('admin.fields.time_slot')),
+                TextColumn::make('time_slot')->label(__('admin.fields.time_slot'))->formatStateUsing(fn (Booking $record): string => $record->timeLabel()),
                 TextColumn::make('course.name')->label(__('admin.fields.course'))->wrap(),
                 TextColumn::make('contact_name')->label(__('admin.fields.contact_name'))->searchable(),
                 TextColumn::make('phone')->label(__('admin.fields.phone'))->searchable()->toggleable(),

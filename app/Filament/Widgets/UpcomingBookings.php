@@ -24,7 +24,7 @@ class UpcomingBookings extends TableWidget
             ->recordUrl(fn (Booking $record): string => BookingResource::getUrl('view', ['record' => $record]))
             ->columns([
                 TextColumn::make('date')->label(__('admin.fields.date'))->date('D j. n. Y'),
-                TextColumn::make('time_slot')->label(__('admin.fields.time_slot')),
+                TextColumn::make('time_slot')->label(__('admin.fields.time_slot'))->formatStateUsing(fn (Booking $record): string => $record->timeLabel()),
                 TextColumn::make('course.name')->label(__('admin.fields.course')),
                 TextColumn::make('contact_name')->label(__('admin.fields.contact_name')),
                 TextColumn::make('phone')->label(__('admin.fields.phone')),

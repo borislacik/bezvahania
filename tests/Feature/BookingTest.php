@@ -11,8 +11,10 @@ use App\Mail\NewBookingAdminMail;
 use App\Models\BlockedDay;
 use App\Models\Booking;
 use App\Models\Course;
+use App\Support\BookingCalendar;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\URL;
 
 beforeEach(function () {
     $this->travelTo(Carbon::parse('2026-11-23 10:00'));
@@ -113,14 +115,14 @@ it('allows booking the other slot of the same day and a cancelled slot', functio
     expect(Booking::query()->whereNotNull('active_slot')->count())->toBe(2);
 });
 
-it('rejects blocked days, past days, days inside the lead time and days after next month', function (string $date) {
+it('rejects blocked days, past days, days inside the lead time and days more than two months ahead', function (string $date) {
     BlockedDay::factory()->create(['date' => '2026-12-05']);
 
     $this->post(route('booking.store'), bookingPayload(['date' => $date]))
         ->assertSessionHasErrors('date');
 
     expect(Booking::query()->count())->toBe(0);
-})->with(['blocked' => '2026-12-05', 'past' => '2026-11-20', 'today' => '2026-11-23', 'lead time' => '2026-11-24', 'too far' => '2027-01-04']);
+})->with(['blocked' => '2026-12-05', 'past' => '2026-11-20', 'today' => '2026-11-23', 'lead time' => '2026-11-24', 'too far' => '2027-01-23']);
 
 it('never lets two bookings occupy the same slot', function () {
     Booking::factory()->create(['date' => '2026-12-02', 'time_slot' => TimeSlot::Morning]);
@@ -242,6 +244,27 @@ it('cancels a booking, frees the slot and informs the customer', function () {
     Mail::assertQueued(BookingCancelledMail::class, fn ($mail) => $mail->hasTo($booking->email));
 
     expect(fn () => app(CancelBooking::class)->handle($booking))->toThrow(InvalidArgumentException::class);
+});
+
+it('shows the time of a shorter workshop everywhere', function () {
+    $course = Course::factory()->create(['duration_minutes' => 120]);
+    $booking = Booking::factory()->for($course)->create(['date' => '2026-12-02', 'time_slot' => TimeSlot::Afternoon]);
+
+    (new BookingConfirmedMail($booking))->assertSeeInHtml('15:00 – 17:00');
+    (new BookingCancelledMail($booking))->assertSeeInHtml('15:00 – 17:00');
+    (new NewBookingAdminMail($booking))->assertSeeInHtml('15:00 – 17:00')
+        ->assertHasSubject(__('mail.new_booking_admin.subject', ['date' => '2. 12. 2026', 'slot' => 'Poobede (15:00 – 17:00)']));
+
+    expect(BookingCalendar::ics($booking))->toContain('DTSTART:20261202T140000Z')->toContain('DTEND:20261202T160000Z');
+
+    $this->get(URL::temporarySignedRoute('booking.show', now()->addDay(), $booking))->assertOk()->assertSee('15:00 – 17:00');
+});
+
+it('explains the booking rules with the current dates', function () {
+    $this->get(route('booking.create'))
+        ->assertOk()
+        ->assertSee("Najskorší termín je o 2 dni, teda 25.\u{a0}11.\u{a0}2026.")
+        ->assertSee("dnes teda do 22.\u{a0}1.\u{a0}2027.");
 });
 
 it('renders the booking e-mails in Slovak', function () {
