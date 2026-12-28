@@ -297,6 +297,13 @@ zobrazenia. Oficiálnu fotku od fotografa je dobré nafotiť s osobou vpravo a v
   Uvádza aj, že čas začiatku sa dá po dohode upraviť. Štítok „Online rezervácia“ nad nadpisom je odstránený.
 - FAQ „Ako prebieha workshop?“: namiesto pevných štvorhodinových okien začiatok o 9:00 / 15:00 a dĺžka 2 až 4 hodiny.
 
+### Osvedčenia pre účastníkov (28. 12. 2026)
+Tri osvedčenia o absolvovaní (pre každý workshop jedno) ako PDF na tlač, A5 na šírku: `design/certificates/`. Meno, dátum
+a podpis sa dopisujú ručne. Vyrába ich `scripts/make-certificates.mjs` (Chromium z Playwrightu v kontajneri, písma z buildu,
+logo z `resources/svg/brand`); texty sa menia priamo v skripte. Na web sa nedostanú, sú iba na tlač.
+
+Zároveň opravené: „ako ho spoznať“ v popise workshopu KPR a „ochorenie lektora“ v obchodných podmienkach (seeder aj lokálna DB).
+
 ### Oficiálne logo (3. 12. 2026)
 Používateľ dodal logo od grafika (SVG s názvom a sloganom a samotný znak). Čierny názov je v tmavomodrej webu
 (`currentColor`), znak a slogan v červenej loga `#d23a2e`. Logo je inline SVG, favicony sa vyrábajú zo znaku

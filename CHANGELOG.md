@@ -6,6 +6,8 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Osvedčenia o absolvovaní pre účastníkov: tri PDF (A5 na šírku) na tlač v `design/certificates/` s miestom na meno, dátum a podpis, vyrába ich `scripts/make-certificates.mjs`.
+- Texty: v popise workshopu KPR opravené „ako ho spoznať“, v obchodných podmienkach (bod 7.2) „lektora“ namiesto „inštruktora“, ako všade na webe.
 - Rezervácia: termín sa dá vybrať najviac dva mesiace dopredu, časy doobeda/poobede sa menia podľa dĺžky vybraného workshopu (aj v e-mailoch, kalendári a admine) a ikonka „i“ pri výbere dňa vysvetlí pravidlá (aj to, že čas začiatku sa dá po dohode upraviť). Stránka rezervácie je bez štítku „Online rezervácia“. Migrácia: `courses.duration_minutes`.
 - Poradie workshopov: 1. Prvá pomoc doma a na cestách, 2. KPR a záchrana života s AED, 3. Taktická prvá pomoc v kríze (na úvode aj vo formulári rezervácie). Formulár rezervácie bez zvoleného workshopu má predvolenú Prvú pomoc doma a na cestách (zvýraznený workshop).
 - Časté otázky (otázka o akreditácii) a obchodné podmienky (bod 2.5): „potvrdenie“ zmenené na „osvedčenie“, rovnako ako na detailoch workshopov.

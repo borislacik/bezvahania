@@ -60,6 +60,7 @@ Všetky príkazy sa spúšťajú v kontajneri `app`:
 | `docker compose exec app php artisan app:create-admin` | vytvorí administrátora (meno, e-mail, heslo min. 12 znakov) |
 | `docker compose exec app php artisan app:anonymize-bookings` | anonymizuje rezervácie staršie ako 3 roky (spúšťa sa aj denne automaticky) |
 | `docker compose exec app node scripts/make-favicons.mjs` | favicony zo znaku loga (`resources/svg/brand/emblem.svg`) |
+| `docker compose exec app node scripts/make-certificates.mjs` | osvedčenia pre účastníkov na tlač (`design/certificates/*.pdf`, A5 na šírku) |
 | `docker compose exec app php artisan migrate:fresh --seed` | znovu vytvorí lokálnu databázu s ukážkovými dátami (**zmaže lokálne dáta**) |
 
 ### Lokálny admin
