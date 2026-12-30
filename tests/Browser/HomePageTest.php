@@ -227,3 +227,14 @@ it('switches the instructor photos with a finger swipe', function () {
         ->and($page->script("() => ({$swipe})(200, 180)"))->toBe(2);
     $page->assertNoJavaScriptErrors();
 });
+
+it('fills in the company enquiry but keeps a message already written', function () {
+    visit('/')
+        ->click('[data-cookie-reject]')
+        ->click('[data-testid="company-offer-cta"]')
+        ->assertValue('#cta-message', __('contact.company_outline'))
+        ->fill('#cta-message', 'Moja vlastná správa')
+        ->click('[data-testid="company-offer-cta"]')
+        ->assertValue('#cta-message', 'Moja vlastná správa')
+        ->assertNoJavaScriptErrors();
+});

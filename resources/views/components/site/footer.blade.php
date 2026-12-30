@@ -3,6 +3,11 @@
         <div class="flex flex-col gap-4">
             <x-site.logo dark />
             <p class="text-body-sm text-inverse-on-surface/80">{{ __('site.footer.about') }}</p>
+            <a
+                class="text-body-sm text-inverse-on-surface/80 hover:text-inverse-on-surface underline underline-offset-2"
+                href="{{ \App\Support\HomeSections::url(\App\Support\HomeSections::COMPANIES) }}"
+                >{{ __('site.footer.companies') }}</a
+            >
         </div>
 
         <nav aria-label="{{ __('site.footer.legal') }}">

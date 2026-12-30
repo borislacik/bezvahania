@@ -191,6 +191,7 @@
                         <x-site.course-card :course="$course" />
                     @endforeach
                 </div>
+                <x-site.company-offer />
             </div>
         </section>
     </x-site.pillars-scrolly>

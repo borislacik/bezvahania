@@ -10,6 +10,9 @@ final class HomeSections
 {
     public const WORKSHOPS = 'workshopy';
 
+    /** Company offer inside the workshops section; linked from the footer, not in the menu. */
+    public const COMPANIES = 'pre-firmy';
+
     public const INSTRUCTOR = 'lektor';
 
     public const FAQ = 'otazky';

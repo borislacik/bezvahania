@@ -33,6 +33,7 @@ return [
 
     'footer' => [
         'about' => 'Praktické workshopy prvej pomoci v malých skupinách ľudí, ktorí sa poznajú. Prídem za vami domov alebo do kancelárie.',
+        'companies' => 'Workshop pre firmy',
         'legal' => 'Právne informácie',
         'privacy' => 'Ochrana osobných údajov a cookies',
         'contact' => 'Kontakt',
@@ -105,6 +106,17 @@ return [
         'workshops_title' => 'Tri intenzívne praktické workshopy',
         'workshops_lead' => 'Vyberte si zameranie, ktoré najlepšie zodpovedá vašim potrebám.',
 
+        'company' => [
+            'eyebrow' => 'Pre firmy',
+            'title' => 'Prvá pomoc pre váš tím',
+            'text' => 'Resuscitácia s AED aj najčastejšie úrazy a náhle stavy v jednom workshope. Prídem k vám do firmy a obsah prispôsobím vášmu pracovisku.',
+            'group' => 'Najviac 8 ľudí',
+            'duration' => 'Približne 5 hodín',
+            'terms' => 'Termín a cena po dohode',
+            'note' => 'Workshop nie je akreditovaný MZ SR.',
+            'cta' => 'Nezáväzný dopyt',
+        ],
+
         'instructor_eyebrow' => 'Váš lektor',
         'instructor_photo_alt' => ':name – fotka :number',
         'instructor_photo_show' => 'Zobraziť fotku :number',
@@ -120,7 +132,7 @@ return [
 
         'contact_eyebrow' => 'Osobná konzultácia',
         'contact_facebook' => 'Bez váhania na Facebooku',
-        'contact_title' => 'Máte špecifické požiadavky alebo firmu?',
+        'contact_title' => 'Máte otázku alebo špecifické požiadavky?',
         'contact_text' => 'Workshop prispôsobíme vašej rodine, firemnému tímu či športovému klubu. Zavolajte alebo napíšte, odpoviem obratom.',
     ],
 

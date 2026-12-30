@@ -51,7 +51,15 @@
             </div>
             <form
                 id="kontaktny-formular"
-                x-data
+                x-data="{ companyOutline: @js(__('contact.company_outline')) }"
+                {{-- Room for the whole outline; never overwrite what the visitor has already written. --}}
+                @company-enquiry.window="
+                    const message = $el.elements.message;
+                    if (!message.value.trim()) {
+                        message.value = companyOutline;
+                        message.rows = 7;
+                    }
+                "
                 x-init="$el.querySelector('.field-error, [role=status]') && $el.scrollIntoView({ block: 'center' })"
                 method="POST"
                 action="{{ route('contact.store') }}"

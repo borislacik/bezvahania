@@ -15,6 +15,8 @@ return [
         'placeholder' => 'Čo by ste chceli prebrať? Napr. workshop pre firmu, iný termín, počet ľudí…',
     ],
 
+    'company_outline' => "Dobrý deň, mám záujem o workshop pre firmu.\nNázov firmy: \nPočet ľudí: \nMiesto: \nPribližný termín: ",
+
     'privacy_notice' => 'Odoslaním správy beriete na vedomie :privacy na účel odpovede na vašu správu.',
 
     'submit' => 'Odoslať správu',

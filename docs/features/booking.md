@@ -55,8 +55,10 @@ menia v admine (**Nastavenia → Kontakt a prevádzkovateľ**).
 Lokálne ich zachytáva Mailpit (http://localhost:8025), frontu spracúva služba `queue`.
 
 ## Kontaktné formuláre
-- Formulár v bloku „Máte špecifické požiadavky alebo firmu?“ (`components/site/contact-cta.blade.php`), na úvodnej
+- Formulár v bloku „Máte otázku alebo špecifické požiadavky?“ (`components/site/contact-cta.blade.php`), na úvodnej
   stránke je to sekcia `#kontakt`, zobrazuje sa aj na detaile workshopu: meno, e-mail, telefón (nepovinne), správa.
+- Karta pre firmy na úvodnej stránke (`#pre-firmy`) vedie na tento formulár a predvyplní osnovu dopytu. Firemný workshop
+  sa online nerezervuje, dohodnutý deň treba zablokovať v admine.
 - Kontaktné formuláre **nemajú zaškrtávacie pole súhlasu**, iba informačnú vetu o spracovaní osobných údajov
   (`components/site/privacy-notice.blade.php`). `consent_at` pri správe zaznamenáva čas odoslania s touto informáciou.
   Rezervačný formulár zaškrtávacie pole má (súhlas s obchodnými a storno podmienkami).

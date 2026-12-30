@@ -112,3 +112,14 @@ it('prunes contact messages older than the retention period', function () {
     expect(ContactMessage::query()->find($old->id))->toBeNull()
         ->and(ContactMessage::query()->find($recent->id))->not->toBeNull();
 });
+
+it('offers the company workshop on the home page without a price or online booking', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSeeInOrder(['id="workshopy"', 'id="pre-firmy"', 'id="kontakt"'], escape: false)
+        ->assertSee(__('site.home.company.title'))
+        ->assertSee(__('site.home.company.group'))
+        ->assertSee('href="#kontaktny-formular"', escape: false);
+
+    $this->get(route('legal.terms'))->assertSee(route('home').'#pre-firmy', escape: false);
+});

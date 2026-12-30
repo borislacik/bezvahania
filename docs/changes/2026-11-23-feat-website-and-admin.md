@@ -297,6 +297,14 @@ zobrazenia. Oficiálnu fotku od fotografa je dobré nafotiť s osobou vpravo a v
   Uvádza aj, že čas začiatku sa dá po dohode upraviť. Štítok „Online rezervácia“ nad nadpisom je odstránený.
 - FAQ „Ako prebieha workshop?“: namiesto pevných štvorhodinových okien začiatok o 9:00 / 15:00 a dĺžka 2 až 4 hodiny.
 
+### Ponuka pre firmy (30. 12. 2026)
+Pod tromi workshopmi je široká karta pre firmy (`components/site/company-offer.blade.php`, sekcia `#pre-firmy`): jeden
+workshop, ktorý spája prvé dva, najviac 8 ľudí, približne 5 hodín, termín a cena po dohode. Nie je to `Course`, preto nie je
+v online rezervácii (5 hodín sa nezmestí do štvorhodinového termínu), po dohode sa deň zablokuje v admine. Texty sú v
+`lang/sk/site.php` (`home.company`). „Nezáväzný dopyt“ vedie na kontaktný formulár a predvyplní osnovu správy
+(`contact.company_outline`), už napísanú správu neprepíše. V pätičke pribudol odkaz „Workshop pre firmy“, nadpis kontaktu je
+„Máte otázku alebo špecifické požiadavky?“. Osvedčenie pre firemný workshop sa vyrobí neskôr.
+
 ### Osvedčenia pre účastníkov (28. 12. 2026)
 Tri osvedčenia o absolvovaní (pre každý workshop jedno) ako PDF na tlač, A5 na šírku: `design/certificates/`. Meno, dátum
 a podpis sa dopisujú ručne. Vyrába ich `scripts/make-certificates.mjs` (Chromium z Playwrightu v kontajneri, písma z buildu,
