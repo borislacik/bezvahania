@@ -6,7 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
-- Fotky lektora sa začnú striedať, až keď sú na obrazovke, a vždy od prvej.
+- Fotky lektora sa striedajú po 5 sekundách, začnú až keď sú na obrazovke, a vždy od prvej.
 - Nová prvá fotka lektora (v sanitke, štvorcový výrez, rozmazané EČV).
 - Lokálny Docker: kontajner `app` má domény `*.localhost` v `extra_hosts`, aby testy v prehliadači nezáviseli od DNS Dockeru.
 - Ponuka pre firmy pod workshopmi na úvodnej stránke (`#pre-firmy`): najviac 8 ľudí, približne 5 hodín, termín a cena po dohode. Tlačidlo „Nezáväzný dopyt“ predvyplní správu v kontaktnom formulári, odkaz je aj v pätičke.
@@ -58,7 +58,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 - Karty workshopov: nové krátke popisy všetkých troch workshopov, KPR má štítok „Kľúčový“ a trvanie cca 2 hodiny, riadok „Vybavenie“ sa na kartách nezobrazuje (ostáva v detaile workshopu).
 - Workshop „Civilná prvá pomoc doma a na cestách“ sa volá „Prvá pomoc doma a na cestách“ (aj v FAQ a bode 4.3 obchodných podmienok). Na kartách workshopov sú údaje (skupina, vybavenie, cena) hneď pod popisom, dole je iba tlačidlo – karta bez balíka už nemá prázdne miesto nad údajmi.
 - Balík workshopov: KPR a AED + Prvá pomoc doma a na cestách spolu za 300 € (druhý workshop 100 €), bez ohľadu na poradie a čas. Nárok sa overí automaticky podľa e-mailu alebo telefónu, pri zrušení prvého workshopu sa cena druhého vráti na 200 €. Na kartách oboch workshopov malý čiarkovaný rámik so spoločnou cenou (300 € namiesto prečiarknutých 400 €), poznámka v detaile kurzu a vo formulári, ponuka v potvrdení, FAQ, bod 4.3 obchodných podmienok. Admin: cena balíka v nastaveniach, prepínač „Súčasť balíka“ pri kurze, väzba medzi rezerváciami, úprava ceny rezervácie. Migrácia `add_bundle_to_courses_and_bookings`.
-- Lektor: viac fotiek, ktoré sa na webe každých 6 sekúnd striedajú a dajú sa prepnúť bodkami; v admine nové pole „Ďalšie fotky“ (poradie potiahnutím), migrácia `add_gallery_to_team_members_table`. Pribudli dve fotky (nácvik KPR, záchranná služba). Prepínač fotiek a odznak „Aktívna služba“ sú z matného skla s tmavomodrým textom.
+- Lektor: viac fotiek, ktoré sa na webe každých 5 sekúnd striedajú a dajú sa prepnúť bodkami; v admine nové pole „Ďalšie fotky“ (poradie potiahnutím), migrácia `add_gallery_to_team_members_table`. Pribudli dve fotky (nácvik KPR, záchranná služba). Prepínač fotiek a odznak „Aktívna služba“ sú z matného skla s tmavomodrým textom.
 - Vzorový formulár na odstúpenie od zmluvy na stránke `/odstupenie-od-zmluvy` (odkaz v pätičke a v bode 8.6 obchodných podmienok).
 - Obchodné podmienky: text prevádzkovateľa (účinnosť od 1. 1. 2027) na stránke `/obchodne-podmienky`, článok o zrušení odkazuje na storno podmienky.
 - Ochrana osobných údajov a cookies: text prevádzkovateľa (účinnosť od 1. 1. 2027) na stránke `/ochrana-osobnych-udajov`.

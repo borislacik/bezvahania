@@ -126,7 +126,7 @@ workshop?“ (`ContentSeeder`). Piliere sa už nepodobajú na karty workshopov: 
   obrázok `lg:mt-7`) a sekcia je nižšia.
 
 ### Viac fotiek lektora (25. 11. 2026)
-- Sekcia O lektorovi: hlavná fotka a ďalšie fotky sa striedajú každých 6 s (prelínanie), pauza pri prejdení myšou
+- Sekcia O lektorovi: hlavná fotka a ďalšie fotky sa striedajú každých 5 s (prelínanie), pauza pri prejdení myšou
   alebo fokuse, pri obmedzení pohybu sa samé nemenia. Bodky vľavo dole na fotke (matné sklo) ich prepínajú ručne.
   Pri jednej fotke sa bodky nezobrazia.
 - Model `TeamMember`: nové pole `gallery` (JSON zoznam ciest, migrácia `2026_11_25_114106_add_gallery_to_team_members_table`),

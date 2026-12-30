@@ -244,12 +244,12 @@ it('always starts with the first instructor photo when the section comes into vi
     $scroll = fn (string $target) => $page->script("document.querySelector('{$target}').scrollIntoView({ block: 'center', behavior: 'instant' })");
     $visible = fn () => $page->script("[...document.querySelectorAll('[data-photo]')].findIndex((photo) => photo.classList.contains('opacity-100'))");
 
-    // Longer than one 6 s step at the top of the page: nothing may change out of sight.
-    $page->wait(6.5);
+    // Longer than one 5 s step at the top of the page: nothing may change out of sight.
+    $page->wait(5.5);
     expect($visible())->toBe(0);
 
     $scroll('[data-testid="instructor-photos"]');
-    $page->wait(6.8);
+    $page->wait(5.8);
     expect($visible())->toBe(1);
 
     $scroll('[data-testid="hero"]');

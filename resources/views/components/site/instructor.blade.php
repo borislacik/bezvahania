@@ -25,7 +25,7 @@
                                         timer = null;
                                         this.current = 0;
                                     } else if (entry.intersectionRatio >= 0.5 && ! timer) {
-                                        timer = setInterval(() => { if (! this.paused) this.show(1); }, 6000);
+                                        timer = setInterval(() => { if (! this.paused) this.show(1); }, 5000);
                                     }
                                 },
                                 { threshold: [0, 0.5] },
