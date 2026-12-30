@@ -297,6 +297,13 @@ zobrazenia. Oficiálnu fotku od fotografa je dobré nafotiť s osobou vpravo a v
   Uvádza aj, že čas začiatku sa dá po dohode upraviť. Štítok „Online rezervácia“ nad nadpisom je odstránený.
 - FAQ „Ako prebieha workshop?“: namiesto pevných štvorhodinových okien začiatok o 9:00 / 15:00 a dĺžka 2 až 4 hodiny.
 
+### Nová prvá fotka lektora (30. 12. 2026)
+Fotka v sanitke nahradila `resources/images/instructor.webp` (aj v lokálnom `storage/app/public/team/`): štvorcový výrez
+682 × 682 so stredom na lektorovi, EČV je nenávratne rozmazané. Zdroj mal iba 1024 × 682 px.
+
+Testy v prehliadači po reštarte Dockeru padali na „Playwright is not installed“, skutočná príčina bola
+`getaddrinfo ENOTFOUND bezvahania.localhost`. Domény sú preto v `compose.yaml` (`extra_hosts` služby `app`).
+
 ### Ponuka pre firmy (30. 12. 2026)
 Pod tromi workshopmi je široká karta pre firmy (`components/site/company-offer.blade.php`, sekcia `#pre-firmy`): jeden
 workshop, ktorý spája prvé dva, najviac 8 ľudí, približne 5 hodín, termín a cena po dohode. Nie je to `Course`, preto nie je

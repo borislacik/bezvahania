@@ -6,6 +6,8 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Nová prvá fotka lektora (v sanitke, štvorcový výrez, rozmazané EČV).
+- Lokálny Docker: kontajner `app` má domény `*.localhost` v `extra_hosts`, aby testy v prehliadači nezáviseli od DNS Dockeru.
 - Ponuka pre firmy pod workshopmi na úvodnej stránke (`#pre-firmy`): najviac 8 ľudí, približne 5 hodín, termín a cena po dohode. Tlačidlo „Nezáväzný dopyt“ predvyplní správu v kontaktnom formulári, odkaz je aj v pätičke.
 - Osvedčenia o absolvovaní pre účastníkov: tri PDF (A5 na šírku) na tlač v `design/certificates/` s miestom na meno, dátum a podpis, vyrába ich `scripts/make-certificates.mjs`.
 - Texty: v popise workshopu KPR opravené „ako ho spoznať“, v obchodných podmienkach (bod 7.2) „lektora“ namiesto „inštruktora“, ako všade na webe.
