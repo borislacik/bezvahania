@@ -3,7 +3,7 @@
 <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
     <div class="relative order-2 lg:order-1 lg:col-span-5">
         <div class="relative mx-auto max-w-md">
-            {{-- Photos change every few seconds (paused on hover/focus, not with reduced motion); dots switch them. --}}
+            {{-- Photos change every few seconds, always starting with the first one when they come into view (paused on hover/focus, not with reduced motion); dots switch them. --}}
             @php ($photos = $member->photoUrls() ?: [Vite::asset('resources/images/instructor.webp')])
             <div
                 class="bg-surface relative h-[460px] touch-pan-y overflow-hidden rounded-2xl shadow-xl"
@@ -16,7 +16,20 @@
                         touchX: null,
                         init() {
                             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-                            setInterval(() => { if (! this.paused) this.current = (this.current + 1) % this.count; }, 6000);
+                            // The timer runs only while the photos are on screen; out of sight they go back to the first one.
+                            let timer = null;
+                            new IntersectionObserver(
+                                ([entry]) => {
+                                    if (! entry.isIntersecting) {
+                                        clearInterval(timer);
+                                        timer = null;
+                                        this.current = 0;
+                                    } else if (entry.intersectionRatio >= 0.5 && ! timer) {
+                                        timer = setInterval(() => { if (! this.paused) this.show(1); }, 6000);
+                                    }
+                                },
+                                { threshold: [0, 0.5] },
+                            ).observe(this.$el);
                         },
                         show(step) {
                             this.current = (this.current + step + this.count) % this.count;

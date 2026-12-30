@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Fotky lektora sa začnú striedať, až keď sú na obrazovke, a vždy od prvej.
 - Nová prvá fotka lektora (v sanitke, štvorcový výrez, rozmazané EČV).
 - Lokálny Docker: kontajner `app` má domény `*.localhost` v `extra_hosts`, aby testy v prehliadači nezáviseli od DNS Dockeru.
 - Ponuka pre firmy pod workshopmi na úvodnej stránke (`#pre-firmy`): najviac 8 ľudí, približne 5 hodín, termín a cena po dohode. Tlačidlo „Nezáväzný dopyt“ predvyplní správu v kontaktnom formulári, odkaz je aj v pätičke.

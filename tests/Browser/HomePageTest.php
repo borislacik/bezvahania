@@ -238,3 +238,21 @@ it('fills in the company enquiry but keeps a message already written', function 
         ->assertValue('#cta-message', 'Moja vlastná správa')
         ->assertNoJavaScriptErrors();
 });
+
+it('always starts with the first instructor photo when the section comes into view', function () {
+    $page = visit('/')->resize(1366, 768)->click('[data-cookie-reject]');
+    $scroll = fn (string $target) => $page->script("document.querySelector('{$target}').scrollIntoView({ block: 'center', behavior: 'instant' })");
+    $visible = fn () => $page->script("[...document.querySelectorAll('[data-photo]')].findIndex((photo) => photo.classList.contains('opacity-100'))");
+
+    // Longer than one 6 s step at the top of the page: nothing may change out of sight.
+    $page->wait(6.5);
+    expect($visible())->toBe(0);
+
+    $scroll('[data-testid="instructor-photos"]');
+    $page->wait(6.8);
+    expect($visible())->toBe(1);
+
+    $scroll('[data-testid="hero"]');
+    $page->wait(0.5);
+    expect($visible())->toBe(0);
+});

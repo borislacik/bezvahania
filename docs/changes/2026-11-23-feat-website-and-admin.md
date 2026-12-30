@@ -300,6 +300,8 @@ zobrazenia. Oficiálnu fotku od fotografa je dobré nafotiť s osobou vpravo a v
 ### Nová prvá fotka lektora (30. 12. 2026)
 Fotka v sanitke nahradila `resources/images/instructor.webp` (aj v lokálnom `storage/app/public/team/`): štvorcový výrez
 682 × 682 so stredom na lektorovi, EČV je nenávratne rozmazané. Zdroj mal iba 1024 × 682 px.
+Fotky sa striedajú, iba keď je vidieť aspoň polovicu fotky (`IntersectionObserver`), mimo obrazovky sa vrátia na prvú.
+Návštevník tak v sekcii vždy najprv uvidí fotku č. 1.
 
 Testy v prehliadači po reštarte Dockeru padali na „Playwright is not installed“, skutočná príčina bola
 `getaddrinfo ENOTFOUND bezvahania.localhost`. Domény sú preto v `compose.yaml` (`extra_hosts` služby `app`).
