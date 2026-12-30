@@ -308,7 +308,7 @@ Testy v prehliadači po reštarte Dockeru padali na „Playwright is not install
 
 ### Ponuka pre firmy (30. 12. 2026)
 Pod tromi workshopmi je široká karta pre firmy (`components/site/company-offer.blade.php`, sekcia `#pre-firmy`): jeden
-workshop, ktorý spája prvé dva, najviac 8 ľudí, približne 5 hodín, termín a cena po dohode. Nie je to `Course`, preto nie je
+workshop, ktorý spája prvé dva, najviac 8 ľudí, približne 5 hodín, termín a cena po dohode, pri dlhodobej spolupráci výhodnejšie podmienky. Nie je to `Course`, preto nie je
 v online rezervácii (5 hodín sa nezmestí do štvorhodinového termínu), po dohode sa deň zablokuje v admine. Texty sú v
 `lang/sk/site.php` (`home.company`). „Nezáväzný dopyt“ vedie na kontaktný formulár a predvyplní osnovu správy
 (`contact.company_outline`), už napísanú správu neprepíše. V pätičke pribudol odkaz „Workshop pre firmy“, nadpis kontaktu je

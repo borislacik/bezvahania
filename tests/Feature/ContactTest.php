@@ -119,6 +119,7 @@ it('offers the company workshop on the home page without a price or online booki
         ->assertSeeInOrder(['id="workshopy"', 'id="pre-firmy"', 'id="kontakt"'], escape: false)
         ->assertSee(__('site.home.company.title'))
         ->assertSee(__('site.home.company.group'))
+        ->assertSee(__('site.home.company.long_term'))
         ->assertSee('href="#kontaktny-formular"', escape: false);
 
     $this->get(route('legal.terms'))->assertSee(route('home').'#pre-firmy', escape: false);

@@ -22,6 +22,7 @@
         >
         <h3 class="text-headline-xl-mobile lg:text-headline-xl font-bold">{{ __('site.home.company.title') }}</h3>
         <p class="text-body-md text-inverse-on-surface/80">{{ __('site.home.company.text') }}</p>
+        <p class="text-body-md text-inverse-on-surface/80">{{ __('site.home.company.long_term') }}</p>
         <p class="text-body-sm text-inverse-on-surface/60">{{ __('site.home.company.note') }}</p>
     </div>
     <div class="flex flex-col gap-6">
