@@ -45,7 +45,7 @@ zrušené ([ADR 0008](adr/0008-no-workshop-detail-pages.md)) a 30. 11. 2026 vrá
 | 4 | Okno rezervácií | Od 27. 12. 2026: najskôr o 2 dni (nastavenie v admine), **najviac dva mesiace dopredu** (27. 12. → 26. 2.), nahrádza „do konca nasledujúceho mesiaca“. Čas konca sa zobrazuje podľa dĺžky workshopu. |
 | 5 | Potvrdzovanie | **Bez potvrdzovania adminom** – rezervácia voľného termínu je potvrdená hneď. |
 | 6 | Zrušenie zákazníkom | Upresní sa neskôr. |
-| 7 | Pripomienka | Predvolené: e-mail 24 h pred začiatkom (zatiaľ nepotvrdené). |
+| 7 | Pripomienka | Od 31. 12. 2026: **žiadne plánované e-maily.** Potvrdenie príde hneď po odoslaní formulára, pripomienku posiela prevádzkovateľ ručne z adminu. |
 | 8 | Údaje | Predvolené: kontaktná osoba + počet účastníkov + **adresa konania**. |
 | 9 | Osvedčenia | Na konci workshopu sa vydávajú osvedčenia o absolvovaní, **rieši ich prevádzkovateľ mimo webu**. Bez akreditácie (nie je to kurz BOZP). |
 | 10 | Miesto konania | **U zákazníka doma alebo v kancelárii.** Malé skupiny ľudí, ktorí sa poznajú – hlavná konkurenčná výhoda. |

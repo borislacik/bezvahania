@@ -33,6 +33,7 @@ use Illuminate\Support\Str;
  * @property int|null $bundle_booking_id
  * @property Carbon|null $consent_at
  * @property string|null $consent_version
+ * @property Carbon|null $reminded_at
  * @property Carbon|null $cancelled_at
  * @property string|null $cancellation_reason
  * @property Carbon|null $anonymized_at
@@ -53,7 +54,7 @@ class Booking extends Model
 
     protected $fillable = [
         'reference', 'course_id', 'date', 'time_slot', 'status', 'contact_name', 'email', 'phone', 'address',
-        'billing_address', 'participants', 'note', 'price', 'bundle_booking_id', 'consent_at', 'consent_version', 'cancelled_at', 'cancellation_reason',
+        'billing_address', 'participants', 'note', 'price', 'bundle_booking_id', 'consent_at', 'consent_version', 'reminded_at', 'cancelled_at', 'cancellation_reason',
         'anonymized_at',
     ];
 
@@ -66,6 +67,7 @@ class Booking extends Model
             'participants' => 'integer',
             'price' => 'decimal:2',
             'consent_at' => 'datetime',
+            'reminded_at' => 'datetime',
             'cancelled_at' => 'datetime',
             'anonymized_at' => 'datetime',
         ];
@@ -176,6 +178,11 @@ class Booking extends Model
     public function timeLabel(): string
     {
         return $this->time_slot->label($this->course->duration_minutes);
+    }
+
+    public function isRemindable(): bool
+    {
+        return $this->status === BookingStatus::Confirmed && $this->startsAt()->isFuture();
     }
 
     public function isCancellable(): bool

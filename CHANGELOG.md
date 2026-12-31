@@ -8,11 +8,13 @@ bez číslovania verzií: každý merge do `main` sa nasadí.
 ### Zmenené – prostredie
 - Merge do `main` vyžaduje zelené GitHub Actions a automaticky nasadí web aj admin (`docs/ci-cd.md`, `docs/deploy.md`).
 - Bezpečnostné aktualizácie balíkov (Laravel 13.50, Filament 5.12.7, Livewire 4.4.14, Symfony 8.2 a ďalšie).
-- E-maily vo fronte sa pri výpadku SMTP skúšajú znova; vymyslené referencie sa na produkciu nevkladajú.
+- E-maily sa posielajú hneď po odoslaní formulára cez poštový program hostingu, bez fronty, cronu a hesla k schránke.
+- Vymyslené referencie sa na produkciu nevkladajú.
 - Projekt vyžaduje a beží na PHP 8.6 (lokálny Docker aj `composer.json`), rovnako ako hosting.
 - `main` je na GitHube chránený, zmeny idú iba cez pull request.
 
 ### Pridané – web a administrácia
+- Admin: tlačidlo „Poslať pripomienku“ pri nadchádzajúcej rezervácii pošle zákazníkovi e-mail s termínom, adresou a cenou; v detaile je čas poslednej pripomienky. Automatické pripomienky nie sú. Migrácia: `bookings.reminded_at`.
 - Odkaz na Facebook v kontakte je dočasne skrytý, kým je profil prázdny (nastavenie `social_facebook` je predvolene prázdne).
 - Ponuka pre firmy: „Pre firmy“ je v oválnom štítku s ikonou ako pri ostatných sekciách.
 - Nový predvolený obrázok pri zdieľaní odkazu: logo, nadpis a fotka z úvodu (`scripts/make-og-image.mjs`).

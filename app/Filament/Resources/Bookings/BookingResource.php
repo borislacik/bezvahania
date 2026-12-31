@@ -135,6 +135,7 @@ class BookingResource extends Resource
                     ->url(fn (Booking $record): ?string => ($counterpart = $record->bundleCounterpart()) ? self::getUrl('view', ['record' => $counterpart]) : null)
                     ->columnSpan(2),
                 TextEntry::make('created_at')->label(__('admin.fields.created_at'))->dateTime('j. n. Y H:i'),
+                TextEntry::make('reminded_at')->label(__('admin.fields.reminded_at'))->dateTime('j. n. Y H:i')->placeholder(__('admin.fields.reminded_never')),
                 TextEntry::make('cancellation_reason')->label(__('admin.fields.cancellation_reason'))->visible(fn (Booking $record): bool => $record->status === BookingStatus::Cancelled),
             ]),
             Section::make(__('admin.sections.customer'))->columns(2)->schema([

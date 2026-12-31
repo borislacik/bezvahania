@@ -141,5 +141,4 @@ jobs:
           DB_DATABASE: ${{ secrets.DB_DATABASE }}
           DB_USERNAME: ${{ secrets.DB_USERNAME }}
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
-          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
         run: bash scripts/deploy/run.sh deploy release.tar.gz "$(tar -xzOf release.tar.gz ./RELEASE)"

@@ -158,7 +158,6 @@ deploy() {
     switch_to "$release"
     link_web_root web app/current/public
     link_web_root sub/admin ../app/current/public
-    "$PHP" artisan queue:restart
     install_cron
 }
 
@@ -182,7 +181,6 @@ rollback() {
     "$PHP" artisan optimize --no-interaction
     switch_to "$previous"
     rm -f "$APP/releases/$current/.healthy"
-    "$PHP" artisan queue:restart
     log "rolled back; database migrations are NOT reverted"
     echo "release=$previous"
 }

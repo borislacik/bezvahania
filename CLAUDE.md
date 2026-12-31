@@ -48,13 +48,13 @@ toho, aby si ho používateľ musel vyžiadať alebo poznať:
 
 ## Stack
 PHP 8.6 · Laravel 13 · Filament 5 (admin na subdoméne `admin.`) · Blade + Tailwind 4 (Vite) · Alpine.js iba ak treba ·
-MariaDB 11.4 · Pest 5 + browser plugin · Pint · Larastan · Prettier · Laravel Boost · Mailpit · fronta/cache/session `database`.
+MariaDB 11.4 · Pest 5 + browser plugin · Pint · Larastan · Prettier · Laravel Boost · Mailpit · cache/session `database`, fronta `deferred`.
 
 ## Architektúra (skrátene)
 - Jedna aplikácia, dve domény z `.env` (`APP_DOMAIN`, `ADMIN_DOMAIN`) cez `config('app.domain')` / `config('app.admin_domain')`. Nikdy natvrdo.
 - Verejné routy v `Route::domain(config('app.domain'))`, Filament panel `->domain(config('app.admin_domain'))->path('')`.
 - Tenké controllery, biznis logika v `App\Actions\…` (volá ich web aj Filament). Validácia vo Form Requests.
-- Stavy ako PHP Enums s `label()` cez preklady. E-maily vo fronte.
+- Stavy ako PHP Enums s `label()` cez preklady. E-maily sa posielajú hneď po odpovedi (`deferred`), žiadne plánované.
 - Rezervácia: celý termín (deň + doobeda 9–13 / poobede 15–19) pre jednu skupinu 2–4 osôb (vo formulári sa dá zadať aj 1 osoba), bez potvrdzovania adminom.
   Dvojitej rezervácii bráni unikátny index na `bookings.active_slot` (ADR 0005), nie `lockForUpdate()`.
 - SEO (title, description, OG obrázok) je editovateľné v admine. **Všetky obrázky na webe sú WebP**, nahraté obrázky sa automaticky konvertujú na WebP.

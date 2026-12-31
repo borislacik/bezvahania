@@ -3,6 +3,7 @@
 use App\Models\Course;
 use App\Models\Testimonial;
 use Database\Seeders\ContentSeeder;
+use Dotenv\Dotenv;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Storage;
 
@@ -30,8 +31,12 @@ it('never publishes the invented testimonials in production', function () {
         ->and(Course::query()->count())->toBeGreaterThan(0);
 });
 
-it('retries queued e-mails when the mail server is temporarily unavailable', function () {
-    $command = collect(app(Schedule::class)->events())->first(fn ($event): bool => str_contains((string) $event->command, 'queue:work'))->command;
+it('sends production e-mails with the web request, not from cron', function () {
+    $production = Dotenv::parse((string) file_get_contents(base_path('deploy/production.env')));
+    $scheduled = collect(app(Schedule::class)->events())->pluck('command')->implode(' ');
 
-    expect($command)->toContain('--tries=5')->toContain('--backoff=60');
+    expect($production['QUEUE_CONNECTION'])->toBe('deferred')
+        ->and($production['MAIL_MAILER'])->toBe('sendmail')
+        ->and($production['MAIL_SENDMAIL_PATH'])->toBe('/usr/apachebin/sendmail -bs')
+        ->and($scheduled)->toContain('model:prune')->not->toContain('queue:work');
 });

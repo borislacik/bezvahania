@@ -15,6 +15,14 @@ return [
         'bundle_offer' => 'Tip: workshop „:course“ si môžete doplniť za :price – za oba workshopy tak zaplatíte spolu :total. Rezervujte ho kedykoľvek [v kalendári](:url) s rovnakým e-mailom alebo telefónom a balíková cena sa uplatní automaticky.',
     ],
 
+    'booking_reminder' => [
+        'subject' => 'Pripomienka workshopu prvej pomoci :date',
+        'heading' => 'Pripomienka vášho workshopu',
+        'intro' => 'pripomínam vám workshop prvej pomoci, ktorý máte rezervovaný:',
+        'payment' => 'Platba prebieha až po skončení workshopu, v hotovosti alebo kartou.',
+        'contact' => 'Ak sa niečo zmenilo alebo máte otázky, zavolajte mi na :phone alebo napíšte na :email.',
+    ],
+
     'booking_cancelled' => [
         'subject' => 'Zrušenie rezervácie :reference',
         'heading' => 'Rezervácia bola zrušená',

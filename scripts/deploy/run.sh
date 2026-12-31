@@ -9,7 +9,7 @@ cd "$(dirname "$0")/../.."
 fail() { echo "::error::$*"; exit 1; }
 
 DB_PORT="${DB_PORT:-3306}"
-for name in SSH_HOST SSH_PORT SSH_USER SSH_PRIVATE_KEY SSH_KNOWN_HOSTS DB_HOST DB_PORT DB_DATABASE DB_USERNAME DB_PASSWORD MAIL_PASSWORD; do
+for name in SSH_HOST SSH_PORT SSH_USER SSH_PRIVATE_KEY SSH_KNOWN_HOSTS DB_HOST DB_PORT DB_DATABASE DB_USERNAME DB_PASSWORD; do
     [[ -n "${!name:-}" ]] || fail "Secret $name is missing in the GitHub environment \"production\"."
 done
 
@@ -36,7 +36,7 @@ upload() { ssh -F "$work/config" production "umask 077; cat > bezvahania.sk/app/
 
 upload_env() {
     cp deploy/production.env "$work/env"
-    for name in DB_HOST DB_PORT DB_DATABASE DB_USERNAME DB_PASSWORD MAIL_PASSWORD; do
+    for name in DB_HOST DB_PORT DB_DATABASE DB_USERNAME DB_PASSWORD; do
         [[ "${!name}" != *"'"* && "${!name}" != *$'\n'* ]] || fail "Secret $name must not contain an apostrophe or a line break."
         printf "%s='%s'\n" "$name" "${!name}" >> "$work/env"
     done

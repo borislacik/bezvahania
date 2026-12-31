@@ -76,7 +76,6 @@ Kontroly a nasadenie bežia v GitHub Actions: [docs/ci-cd.md](docs/ci-cd.md), [d
 | `web` | nginx pre obe domény | 80 (`APP_PORT`) |
 | `db` | MariaDB 11.4 (`bezvahania`, `bezvahania_testing`) | 3306 (`FORWARD_DB_PORT`) |
 | `mailpit` | zachytáva odoslané e-maily | 8025 (`FORWARD_MAILPIT_UI_PORT`) |
-| `queue` | spracúva frontu (odosielanie e-mailov) | – |
 | `scheduler` | plánované úlohy (`model:prune`, anonymizácia rezervácií) | – |
 | `vite` | Vite dev server (profil `vite`) | 5173 (`VITE_PORT`) |
 
@@ -93,7 +92,7 @@ Kontroly a nasadenie bežia v GitHub Actions: [docs/ci-cd.md](docs/ci-cd.md), [d
 | `APP_LOCALE`, `APP_FALLBACK_LOCALE`, `APP_FAKER_LOCALE` | `sk`, `sk`, `sk_SK` |
 | `APP_TIMEZONE` | `Europe/Bratislava` |
 | `DB_*` | MariaDB (lokálne služba `db`) |
-| `MAIL_*` | lokálne Mailpit, na produkcii SMTP Websupport, odosielateľ `rezervacie@bezvahania.sk` (iba automatické e-maily; kontakt na webe je `info@bezvahania.sk` v nastaveniach adminu) |
+| `MAIL_*` | lokálne Mailpit, na produkcii poštový program hostingu (`MAIL_SENDMAIL_PATH`), odosielateľ `rezervacie@bezvahania.sk` (iba automatické e-maily; kontakt na webe je `info@bezvahania.sk` v nastaveniach adminu) |
 | `GOOGLE_ANALYTICS_ID` | GA4, iba na produkcii a iba po súhlase s cookies |
 | `APP_PORT`, `VITE_PORT`, `FORWARD_DB_PORT`, `FORWARD_MAILPIT_UI_PORT` | porty Docker služieb na hoste |
 

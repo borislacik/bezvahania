@@ -29,7 +29,7 @@ git switch -c feat/booking-calendar
 
 ## 2. Implementácia
 - Dodrž štruktúru z `docs/architecture.md`: tenké controllery, logika v `App\Actions\…`, validácia vo Form Requests,
-  stavy ako Enums s `label()` cez preklady, e-maily vo fronte.
+  stavy ako Enums s `label()` cez preklady, e-maily hneď po odpovedi (`deferred`), žiadne plánované.
 - Žiadne texty natvrdo: všetko cez `__()` a `lang/sk/*.php` alebo `lang/sk.json`.
 - Domény iba cez `config('app.domain')` / `config('app.admin_domain')`.
 - Obrázky na webe iba WebP, nahraté obrázky sa konvertujú na WebP. SEO údaje editovateľné v admine.

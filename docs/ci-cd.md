@@ -28,7 +28,7 @@ GitHub → Settings → Environments → **production** → Environment secrets.
 | `SSH_PRIVATE_KEY` | samostatný kľúč iba na nasadenie, bez hesla (nie osobný kľúč) |
 | `SSH_KNOWN_HOSTS` | odtlačok servera, výstup `ssh-keyscan` overený voči známemu odtlačku |
 | `DB_HOST`, `DB_PORT` (predvolene 3306), `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | databáza z WebAdminu |
-| `MAIL_PASSWORD` | heslo schránky `rezervacie@bezvahania.sk` |
 
+Heslo k e-mailu netreba, posiela sa poštovým programom hostingu ([hosting-websupport.md](hosting-websupport.md)).
 Heslá nesmú obsahovať apostrof (`'`). Zmena tajomstva sa prejaví pri ďalšom nasadení. Ostatné nastavenia produkcie sú
 v [deploy/production.env](../deploy/production.env). `APP_KEY` vznikne na serveri pri prvej inštalácii a nikdy ho neopustí.
