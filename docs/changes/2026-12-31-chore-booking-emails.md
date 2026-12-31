@@ -1,4 +1,4 @@
-# feat/booking-emails – potvrdenie hneď, pripomienka ručne
+# chore/production-readiness (e-maily) – potvrdenie hneď, pripomienka ručne
 
 ## Požiadavka
 „confirmation email should go on submit of the form, while reminder email should be sent manually from admin… he plans no
