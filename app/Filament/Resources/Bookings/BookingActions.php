@@ -3,11 +3,13 @@
 namespace App\Filament\Resources\Bookings;
 
 use App\Actions\Bookings\CancelBooking;
+use App\Actions\Bookings\SendBookingReminder;
 use App\Enums\BookingStatus;
 use App\Models\Booking;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 /**
  * Status actions shared by the bookings table and the booking detail page.
@@ -19,7 +21,33 @@ final class BookingActions
      */
     public static function all(): array
     {
-        return [self::complete(), self::noShow(), self::cancel()];
+        return [self::remind(), self::complete(), self::noShow(), self::cancel()];
+    }
+
+    public static function remind(): Action
+    {
+        return Action::make('remind')
+            ->label(__('admin.actions.remind'))
+            ->icon('heroicon-o-bell-alert')
+            ->color('gray')
+            ->visible(fn (Booking $record): bool => $record->isRemindable())
+            ->requiresConfirmation()
+            ->modalHeading(fn (Booking $record): string => __('admin.actions.remind_heading', ['reference' => $record->reference]))
+            ->modalDescription(fn (Booking $record): string => $record->reminded_at !== null
+                ? __('admin.actions.remind_again', ['date' => $record->reminded_at->format('j. n. Y H:i')])
+                : __('admin.actions.remind_description', ['email' => $record->email]))
+            ->action(function (Booking $record): void {
+                try {
+                    app(SendBookingReminder::class)->handle($record);
+                } catch (TransportExceptionInterface $exception) {
+                    report($exception);
+                    Notification::make()->danger()->title(__('admin.actions.remind_failed'))->body(__('admin.actions.remind_failed_help'))->send();
+
+                    return;
+                }
+
+                Notification::make()->success()->title(__('admin.actions.reminded'))->send();
+            });
     }
 
     public static function cancel(): Action

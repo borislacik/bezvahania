@@ -1,6 +1,6 @@
 ---
 name: new-change
-description: "Celý postup jednej požiadavky v projekte bezvahania.sk: vetva z main → implementácia → testy → záznam v docs/changes/ → CHANGELOG → README → composer check → zhrnutie → merge a push až po súhlase. Použi vždy, keď používateľ zadá novú funkcionalitu, opravu, úpravu dokumentácie alebo inú zmenu v repozitári (feat, fix, chore, docs, test), aj keď to výslovne nenazve „zmena“."
+description: "Celý postup jednej požiadavky v projekte bezvahania.sk: vetva z main → implementácia → testy → záznam v docs/changes/ → CHANGELOG → README → composer check → pull request → zelená kontrola → zhrnutie → po súhlase merge a nasadenie, všetko riadi agent. Použi vždy, keď používateľ zadá novú funkcionalitu, opravu, úpravu dokumentácie alebo inú zmenu v repozitári (feat, fix, chore, docs, test), aj keď to výslovne nenazve „zmena“."
 ---
 
 # new-change – postup jednej požiadavky
@@ -29,7 +29,7 @@ git switch -c feat/booking-calendar
 
 ## 2. Implementácia
 - Dodrž štruktúru z `docs/architecture.md`: tenké controllery, logika v `App\Actions\…`, validácia vo Form Requests,
-  stavy ako Enums s `label()` cez preklady, e-maily vo fronte.
+  stavy ako Enums s `label()` cez preklady, e-maily hneď po odpovedi (`deferred`), žiadne plánované.
 - Žiadne texty natvrdo: všetko cez `__()` a `lang/sk/*.php` alebo `lang/sk.json`.
 - Domény iba cez `config('app.domain')` / `config('app.admin_domain')`.
 - Obrázky na webe iba WebP, nahraté obrázky sa konvertujú na WebP. SEO údaje editovateľné v admine.
@@ -97,14 +97,22 @@ docker compose exec app composer check
 - ako to otestovať ručne (URL na `bezvahania.localhost`, Mailpit…),
 - výsledok `composer check` (počet testov, pokrytie),
 - riziká a čo nie je overené,
-- otázka, či môžeš mergnúť do `main`.
+- zrozumiteľná otázka, či to môžeš zverejniť na webe (používateľ nie je technický, nehovor mu o vetvách a mergi).
 
-## 7. Merge a push – iba po výslovnom súhlase
-```bash
-git switch main && git pull --ff-only
-git merge --no-ff <vetva>
-docker compose exec app composer check    # musí prejsť aj na main
-git push                                  # pre-push hook overí .check-passed
-git branch -d <vetva>
-```
-Nasadenie na produkciu **nie je** súčasťou tohto skillu. Robí sa iba na výslovný pokyn „nasaď na produkciu“.
+## 7. Pull request, zverejnenie a overenie – riadi agent
+`main` je chránený a **merge automaticky nasadí web aj admin na produkciu** (`docs/ci-cd.md`). Používateľ nie je technický,
+celý postup rob sám.
+1. `git push -u origin <vetva>` a otvor pull request do `main` (cez `gh`, ak je nainštalované, inak v prehliadači).
+2. Počkaj na „Quality gate“. Ak zlyhá, prečítaj log, oprav príčinu na vetve a pushni znova. Ak vetva zaostáva za `main`,
+   zlúč do nej `origin/main`. Kontroly nikdy neobchádzaj ani neoslabuj.
+3. Pošli zhrnutie (krok 6) a **raz sa opýtaj**, či to môžeš zverejniť.
+4. Po súhlase pull request zmerguj (merge commit) a sleduj CI na `main` až po úlohu „Deploy to production“.
+   Ak je `DEPLOY_ENABLED` iné ako `true`, nasadenie sa preskočí. Povedz to používateľovi.
+5. Over živý web aj admin, oznám výsledok a uprac:
+   ```bash
+   git switch main && git pull --ff-only
+   git branch -d <vetva> && git push origin --delete <vetva>
+   ```
+6. Ak nasadenie zlyhá, over, či sa vrátila predchádzajúca verzia (`docs/deploy.md`), a hneď to používateľovi povedz.
+
+Migrácie musia fungovať aj s predchádzajúcou verziou kódu (`docs/deploy.md`).

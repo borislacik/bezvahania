@@ -22,7 +22,12 @@ class ContentSeeder extends Seeder
         $this->courses();
         $this->team();
         $this->faqs();
-        $this->testimonials();
+
+        // The bundled testimonials are invented examples, they must never be published.
+        if (! app()->isProduction()) {
+            $this->testimonials();
+        }
+
         $this->pages();
     }
 

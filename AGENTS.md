@@ -1,3 +1,9 @@
+# AGENTS.md
+
+**Read [CLAUDE.md](CLAUDE.md) first. It holds the binding project rules for every agent, whatever tool it runs in.**
+The project owner is not technical: the agent drives branches, commits, pull requests, CI fixes and merges on its own,
+and asks once, in plain Slovak, before publishing. A merge to `main` deploys to production immediately.
+
 <laravel-boost-guidelines>
 === foundation rules ===
 

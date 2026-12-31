@@ -39,12 +39,13 @@ nemôžu vytvoriť dve rezervácie na ten istý termín. Pozri [ADR 0005](../adr
 | `no_show` | neuskutočnená (zákazník neprišiel) | áno |
 | `cancelled` | zrušená (adminom, s dôvodom) | nie |
 
-## E-maily (fronta, Markdown šablóny v `resources/views/mail`)
+## E-maily (Markdown šablóny v `resources/views/mail`)
 | E-mail | Komu | Kedy |
 |---|---|---|
 | `BookingConfirmedMail` | zákazník | nová rezervácia (web aj admin, ak je zapnuté „Poslať potvrdenie“) |
 | `NewBookingAdminMail` | `notification_email` z nastavení | nová rezervácia z webu |
 | `BookingCancelledMail` | zákazník | zrušenie rezervácie adminom |
+| `BookingReminderMail` | zákazník | **iba ručne** z adminu, tlačidlo „Poslať pripomienku“ |
 | `ContactMessageAdminMail` | `notification_email` | správa z kontaktného formulára |
 
 Odosielateľ všetkých e-mailov je `MAIL_FROM_ADDRESS` = `rezervacie@bezvahania.sk` (iba automatické e-maily).
@@ -52,7 +53,13 @@ E-maily zákazníkom majú Reply-To na kontaktný e-mail (`contact_email`, `info
 prevádzkovateľovi idú na `notification_email` (predvolene `info@bezvahania.sk`). Telefón a e-mail na webe sa
 menia v admine (**Nastavenia → Kontakt a prevádzkovateľ**).
 
-Lokálne ich zachytáva Mailpit (http://localhost:8025), frontu spracúva služba `queue`.
+E-maily sa odošlú hneď po odoslaní formulára, zákazník na ne nečaká (`QUEUE_CONNECTION=deferred`). Ak sa e-mail nepodarí
+odoslať, rezervácia ostane uložená, chyba sa zapíše do logu a e-mail sa sám nezopakuje. Žiadne e-maily sa neplánujú.
+
+**Pripomienka** (`SendBookingReminder`) sa posiela v admine pri rezervácii, ktorá je potvrdená a ešte sa nezačala. Admin
+hneď vidí, či sa odoslala. Čas poslednej pripomienky je v detaile rezervácie (`bookings.reminded_at`), dá sa poslať znova.
+
+Lokálne ich zachytáva Mailpit (http://localhost:8025).
 
 ## Kontaktné formuláre
 - Formulár v bloku „Máte otázku alebo špecifické požiadavky?“ (`components/site/contact-cta.blade.php`), na úvodnej
@@ -79,7 +86,6 @@ Lokálne ich zachytáva Mailpit (http://localhost:8025), frontu spracúva služb
 
 ## Otvorené
 - Zrušenie rezervácie zákazníkom (odkaz v e-maile, lehota) – upresní prevádzkovateľ.
-- Pripomienkový e-mail pred workshopom – zatiaľ nie je.
 
 ## Zrušenie rezervácie
 - Zákazník si rezerváciu na webe sám nezruší; zrušenie alebo presun oznámi e-mailom (storno podmienky vyžadujú
@@ -123,4 +129,4 @@ Lokálne ich zachytáva Mailpit (http://localhost:8025), frontu spracúva služb
 - **Pridať do kalendára** (`App\Support\BookingCalendar`): potvrdzovací e-mail má v prílohe udalosť `.ics` (čas v UTC,
   miesto = adresa konania, v popise číslo rezervácie, počet účastníkov a kontakt na lektora) a potvrdzovacia stránka
   tlačidlo na jej stiahnutie (`booking.calendar`, podpísaný odkaz platný 7 dní). Odkazy na Google Kalendár zámerne nie sú –
-  adresa by bola v URL. Pripomienkový e-mail sa zatiaľ neposiela (prevádzkovateľ sa ozve sám).
+  adresa by bola v URL. Pripomienku posiela prevádzkovateľ ručne z adminu.

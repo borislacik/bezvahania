@@ -52,7 +52,7 @@ Enums: `TimeSlot` (doobeda 9 – 13, poobede 15 – 19; koniec sa skracuje podľ
 1. `BookingController@create` – `Availability::months()` pripraví kalendár (aktuálny + ďalší mesiac).
 2. `StoreBookingRequest` – validácia, honeypot, súhlas; rate limit `bookings`.
 3. `CreateBooking` – kontrola dostupnosti, vloženie v transakcii, unikátny `active_slot`
-   ([ADR 0005](adr/0005-unique-slot-booking.md)), e-maily do fronty.
+   ([ADR 0005](adr/0005-unique-slot-booking.md)), e-maily sa odošlú hneď po odpovedi (`QUEUE_CONNECTION=deferred`).
 4. Presmerovanie na podpísanú adresu potvrdenia (`booking.show`).
 
 ## Verejné routy (`routes/web.php`, doména `APP_DOMAIN`)
@@ -64,5 +64,5 @@ Web je one-pager ([ADR 0007](adr/0007-one-page-website.md)): úvodná stránka `
 a `/cookies` na `/ochrana-osobnych-udajov`. Health check `/up`.
 
 ## Plánované úlohy (`routes/console.php`)
-`model:prune` (správy z formulára), `app:anonymize-bookings` (rezervácie po 3 rokoch), na produkcii aj
-`queue:work --stop-when-empty` každú minútu. Lokálne beží služba `scheduler` a `queue`.
+`model:prune` (správy z formulára), `app:anonymize-bookings` (rezervácie po 3 rokoch). Lokálne beží služba `scheduler`.
+E-maily sa neplánujú ani nečakajú vo fronte.

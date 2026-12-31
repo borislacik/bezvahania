@@ -10,7 +10,7 @@ Na PC je Docker Desktop a Git for Windows.
 
 ## Rozhodnutie
 - Vlastný `compose.yaml` (nie Laravel Sail) so službami:
-  - `app` – PHP 8.4-FPM, Composer 2, Node 26 LTS, Playwright Chromium (`docker/php/Dockerfile`),
+  - `app` – PHP 8.6-FPM, Composer 2, Node 26 LTS, Playwright Chromium (`docker/php/Dockerfile`),
   - `web` – nginx, obsluhuje `bezvahania.localhost` aj `admin.bezvahania.localhost`,
   - `db` – MariaDB 11.4, databázy `bezvahania` a `bezvahania_testing` (+ `bezvahania_testing_test_N` pre paralelné testy),
   - `mailpit` – lokálny e-mail (UI na porte 8025),

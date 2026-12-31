@@ -67,16 +67,15 @@ Všetky príkazy sa spúšťajú v kontajneri `app`:
 Seeder vytvorí lokálneho administrátora `admin@bezvahania.localhost` s heslom `password` (iba v prostredí `local`).
 Lokálne je MFA nepovinné (`ADMIN_MFA_REQUIRED=false`), na produkcii povinné.
 
-Pripravuje sa neskôr (až po schválení lokálnej verzie): overenie hostingu a deploy (`scripts/deploy.sh`, `scripts/rollback.sh`).
+Kontroly a nasadenie bežia v GitHub Actions: [docs/ci-cd.md](docs/ci-cd.md), [docs/deploy.md](docs/deploy.md). **Merge do `main` nasadí web aj admin na produkciu.**
 
 ### Služby v Dockeri
 | Služba | Účel | Port na hoste |
 |---|---|---|
-| `app` | PHP 8.4-FPM, Composer, Node 26, Playwright | – |
+| `app` | PHP 8.6-FPM, Composer, Node 26, Playwright | – |
 | `web` | nginx pre obe domény | 80 (`APP_PORT`) |
 | `db` | MariaDB 11.4 (`bezvahania`, `bezvahania_testing`) | 3306 (`FORWARD_DB_PORT`) |
 | `mailpit` | zachytáva odoslané e-maily | 8025 (`FORWARD_MAILPIT_UI_PORT`) |
-| `queue` | spracúva frontu (odosielanie e-mailov) | – |
 | `scheduler` | plánované úlohy (`model:prune`, anonymizácia rezervácií) | – |
 | `vite` | Vite dev server (profil `vite`) | 5173 (`VITE_PORT`) |
 
@@ -93,7 +92,7 @@ Pripravuje sa neskôr (až po schválení lokálnej verzie): overenie hostingu a
 | `APP_LOCALE`, `APP_FALLBACK_LOCALE`, `APP_FAKER_LOCALE` | `sk`, `sk`, `sk_SK` |
 | `APP_TIMEZONE` | `Europe/Bratislava` |
 | `DB_*` | MariaDB (lokálne služba `db`) |
-| `MAIL_*` | lokálne Mailpit, na produkcii SMTP Websupport, odosielateľ `rezervacie@bezvahania.sk` (iba automatické e-maily; kontakt na webe je `info@bezvahania.sk` v nastaveniach adminu) |
+| `MAIL_*` | lokálne Mailpit, na produkcii poštový program hostingu (`MAIL_SENDMAIL_PATH`), odosielateľ `rezervacie@bezvahania.sk` (iba automatické e-maily; kontakt na webe je `info@bezvahania.sk` v nastaveniach adminu) |
 | `GOOGLE_ANALYTICS_ID` | GA4, iba na produkcii a iba po súhlase s cookies |
 | `APP_PORT`, `VITE_PORT`, `FORWARD_DB_PORT`, `FORWARD_MAILPIT_UI_PORT` | porty Docker služieb na hoste |
 
@@ -103,7 +102,7 @@ Mimo `.env` (premenná prostredia na hoste): `STITCH_API_KEY` pre Stitch MCP v C
 - `main` je vždy nasaditeľný, priamo naň sa necommituje.
 - Každá požiadavka = vetva z `main` (`feat/…`, `fix/…`, `chore/…`, `docs/…`, `test/…`), Conventional Commits.
 - Zmena je hotová až s testami a dokumentáciou (`docs/changes/`, `CHANGELOG.md`, tento README) a so zeleným `composer check`.
-- Merge do `main` s `--no-ff`, potom `composer check` na `main` a push. Hook `pre-push` overuje `.check-passed`.
+- Vetva sa pushne a do `main` ide iba cez pull request so zelenou kontrolou „Quality gate“ (merge commit). Priamy push, force push aj zmazanie `main` blokuje ruleset „Protect main“ na GitHube.
 - Repozitár je verejný: nikdy necommituj `.env`, kľúče, heslá ani dumpy DB.
 
 ## Claude Code

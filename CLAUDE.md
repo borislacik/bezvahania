@@ -3,6 +3,21 @@
 Web pre domáce workshopy prvej pomoci (max. 4 osoby, u zákazníka doma alebo v kancelárii) + administrácia.
 Úplné zadanie: `docs/brief.md`. Rozhodnutia: `docs/adr/`. Architektúra: `docs/architecture.md`.
 
+## Kto je používateľ a čo riadi agent
+Projekt vedie a vyvíja **netechnický človek**. Zadáva, čo chce, bežnou rečou. **Celý technický postup riadi agent sám**, bez
+toho, aby si ho používateľ musel vyžiadať alebo poznať:
+- Každú zmenu začni sám na novej vetve z aktuálneho `main`. Nepýtaj sa na názov vetvy, typ commitu ani na git.
+- Sám commituj, pushuj vetvu, otvor pull request, sleduj GitHub Actions a oprav, čo zlyhá, kým nie je „Quality gate“ zelená.
+  Ak sa `main` medzitým posunul, sám vetvu aktualizuj.
+- **Pred zverejnením sa raz opýtaj** zrozumiteľne, napr. „Hotovo, môžem to zverejniť na webe?“. Po súhlase pull request sám
+  zmerguj, počkaj na nasadenie, over živý web aj admin, zmaž vetvu a oznám výsledok. Merge nenechávaj na používateľa.
+- Súhlas platí iba pre danú zmenu. Bez neho nemerguj, lebo merge ide hneď na živý web.
+- Ak nasadenie zlyhá alebo je web rozbitý, povedz to hneď, over, či sa vrátila predchádzajúca verzia, a navrhni opravu.
+- Vysvetľuj bez odborných slov: čo sa zmení pre návštevníka, čo pre admina, aké je riziko. Ukáž snímku obrazovky.
+- Pýtaj sa iba na rozhodnutia o obsahu, vzhľade, peniazoch, údajoch a zverejnení. Technické voľby rob sám a krátko ich oznám.
+- Ak musí niečo urobiť používateľ (heslá, WebAdmin, GitHub nastavenia), daj presný postup po jednom kroku. Heslá a kľúče
+  zadáva iba používateľ, nikdy ich nepýtaj do chatu.
+
 ## Komunikácia a jazyk
 - S používateľom **po slovensky**. Kód, názvy, DB stĺpce, commit správy **po anglicky**.
 - Texty pre návštevníka aj admina iba cez `__()` a `lang/sk/*.php` / `lang/sk.json`, nikdy natvrdo.
@@ -32,14 +47,14 @@ Web pre domáce workshopy prvej pomoci (max. 4 osoby, u zákazníka doma alebo v
 | `docker compose exec app composer check` | všetko vyššie + `npm run build`, zapíše `.check-passed` |
 
 ## Stack
-PHP 8.4 · Laravel 13 · Filament 5 (admin na subdoméne `admin.`) · Blade + Tailwind 4 (Vite) · Alpine.js iba ak treba ·
-MariaDB 11.4 · Pest 5 + browser plugin · Pint · Larastan · Prettier · Laravel Boost · Mailpit · fronta/cache/session `database`.
+PHP 8.6 · Laravel 13 · Filament 5 (admin na subdoméne `admin.`) · Blade + Tailwind 4 (Vite) · Alpine.js iba ak treba ·
+MariaDB 11.4 · Pest 5 + browser plugin · Pint · Larastan · Prettier · Laravel Boost · Mailpit · cache/session `database`, fronta `deferred`.
 
 ## Architektúra (skrátene)
 - Jedna aplikácia, dve domény z `.env` (`APP_DOMAIN`, `ADMIN_DOMAIN`) cez `config('app.domain')` / `config('app.admin_domain')`. Nikdy natvrdo.
 - Verejné routy v `Route::domain(config('app.domain'))`, Filament panel `->domain(config('app.admin_domain'))->path('')`.
 - Tenké controllery, biznis logika v `App\Actions\…` (volá ich web aj Filament). Validácia vo Form Requests.
-- Stavy ako PHP Enums s `label()` cez preklady. E-maily vo fronte.
+- Stavy ako PHP Enums s `label()` cez preklady. E-maily sa posielajú hneď po odpovedi (`deferred`), žiadne plánované.
 - Rezervácia: celý termín (deň + doobeda 9–13 / poobede 15–19) pre jednu skupinu 2–4 osôb (vo formulári sa dá zadať aj 1 osoba), bez potvrdzovania adminom.
   Dvojitej rezervácii bráni unikátny index na `bookings.active_slot` (ADR 0005), nie `lockForUpdate()`.
 - SEO (title, description, OG obrázok) je editovateľné v admine. **Všetky obrázky na webe sú WebP**, nahraté obrázky sa automaticky konvertujú na WebP.
@@ -49,7 +64,9 @@ MariaDB 11.4 · Pest 5 + browser plugin · Pint · Larastan · Prettier · Larav
 ## Git workflow
 - `main` je vždy nasaditeľný, **nikdy necommituj priamo na `main`**. Každá požiadavka = vetva z `main`: `feat/…`, `fix/…`, `chore/…`, `docs/…`, `test/…`.
 - Conventional Commits v angličtine. Hooky v `.githooks/` (`git config core.hooksPath .githooks`).
-- Postup: vetva → implementácia + testy → dokumentácia (`docs/changes/`, `CHANGELOG.md`, `README.md`) → `composer check` zelený → zhrnutie → po súhlase merge `--no-ff` → `composer check` na `main` → push.
+- Postup: vetva → implementácia + testy → dokumentácia (`docs/changes/`, `CHANGELOG.md`, `README.md`) → `composer check` zelený → push vetvy → pull request → zelená „Quality gate“ → zhrnutie a otázka na zverejnenie → po súhlase merge (merge commit) robí agent → overenie živého webu.
+- `main` je na GitHube chránený (ruleset „Protect main“): zmeny iba cez pull request so zelenou kontrolou „Quality gate“, bez force push a bez výnimiek.
+- **Merge do `main` = nasadenie na produkciu** (`docs/ci-cd.md`). Pull request nikdy nemerguj bez výslovného súhlasu používateľa.
 - Repozitár je **verejný**: žiadne tajomstvá, `.env`, kľúče, dumpy DB. API kľúče iba v premenných prostredia (napr. `STITCH_API_KEY`).
 - **Zakázané:** `--no-verify`, `push --force` na `main`, mazanie/preskakovanie testov, znižovanie prahov kvality.
 
@@ -60,7 +77,7 @@ MariaDB 11.4 · Pest 5 + browser plugin · Pint · Larastan · Prettier · Larav
 - Skills projektu v `.claude/skills/<nazov>/SKILL.md` (nikdy iba v `~/.claude/`). Nový skill navrhni, vytvor až po súhlase.
 
 ## Nikdy
-- nasadzovať bez výslovného „nasaď na produkciu“ (staging neexistuje)
+- mergnúť pull request alebo inak nasadiť bez výslovného súhlasu (merge = produkcia, staging neexistuje)
 - pushovať do `main` bez zeleného `composer check`
 - mergnúť zmenu bez dokumentácie
 - upravovať nasadené migrácie (vždy nová migrácia)
@@ -79,10 +96,10 @@ lokálnej verzie. Po každom väčšom celku sa zastav, zhrň a počkaj na „po
 - Lokálny admin: `admin@bezvahania.localhost` / `password` (seeder, iba `local`).
 
 ## Vzťah k Boost guidelines nižšie
-Blok `<laravel-boost-guidelines>` generuje `php artisan boost:update`, ručne ho neupravuj. Pri konflikte platia pravidlá projektu vyššie:
+Blok „Laravel Boost guidelines“ nižšie (medzi značkami `laravel-boost-guidelines`) generuje `php artisan boost:update`, ručne ho neupravuj. Pri konflikte platia pravidlá projektu vyššie:
 - príkazy `php`, `composer`, `vendor/bin/*` z guidelines spúšťaj v kontajneri (`docker compose exec app …`),
 - dokumentácia zmien je **povinná** (sekcia Dokumentácia), nie iba na požiadanie,
-- nasadzuje sa na Websupport cez `scripts/deploy.sh`, nie cez Laravel Cloud.
+- nasadzuje sa na Websupport cez GitHub Actions (`docs/deploy.md`), nie cez Laravel Cloud.
 
 ===
 
@@ -93,7 +110,7 @@ Blok `<laravel-boost-guidelines>` generuje `php artisan boost:update`, ručne ho
 
 ## Foundational Context
 
-This application is a Laravel application running on PHP 8.4. Always use the APIs that match the installed major version of each package — do not assume a version.
+This application is a Laravel application running on PHP 8.6. Always use the APIs that match the installed major version of each package — do not assume a version.
 
 Before relying on a package's API, confirm its installed version:
 - PHP packages: run `composer show --direct` to list direct dependencies with versions, or `composer show <vendor/package>` for a single package.
