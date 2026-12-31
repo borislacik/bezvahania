@@ -306,6 +306,12 @@ Návštevník tak v sekcii vždy najprv uvidí fotku č. 1.
 Testy v prehliadači po reštarte Dockeru padali na „Playwright is not installed“, skutočná príčina bola
 `getaddrinfo ENOTFOUND bezvahania.localhost`. Domény sú preto v `compose.yaml` (`extra_hosts` služby `app`).
 
+### Fotky workshopov (31. 12. 2026)
+`resources/images/workshop-family.webp` (1376 × 768) je skutočná fotka z kurzu, vybraná z troch. Výrez na šírku,
+jemne rozostrené pozadie a rovnaké farebné nastavenie ako `hero-home.webp`; výrazy a polohy osôb sú bez zmeny.
+Všetky tri workshopy majú mať jednotnú, relatívne teplú farebnosť; KPR a taktická prvá pomoc zatiaľ čakajú na fotky.
+Názov súboru je rovnaký, preto sa údaje v databáze nemenili, iba súbor v `storage/app/public/courses`.
+
 ### Nová fotka v úvode (31. 12. 2026)
 `resources/images/hero-home.webp` (1600 × 1200) nahradila v úvode `hero-cpr.webp`, na počítači aj v karte pod 1280 px.
 Osoby, figurína a AED sú z pôvodnej fotky bez zásahu do výrazov a polôh; rozostrené je iba pozadie za nimi, farby sú
