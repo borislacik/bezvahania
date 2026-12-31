@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Odkaz na Facebook v kontakte je dočasne skrytý, kým je profil prázdny (nastavenie `social_facebook` je predvolene prázdne).
 - Ponuka pre firmy: „Pre firmy“ je v oválnom štítku s ikonou ako pri ostatných sekciách.
 - Nový predvolený obrázok pri zdieľaní odkazu: logo, nadpis a fotka z úvodu (`scripts/make-og-image.mjs`).
 - Úvod na počítači je nižší (560 px namiesto 640 px, na veľkých monitoroch podľa šírky), fotka má odrezanú prázdnu stenu hore a teplejšie farby.

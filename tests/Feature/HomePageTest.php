@@ -75,18 +75,21 @@ it('shows all instructor photos, the main one first, with dots to switch them', 
         ->assertDontSee(__('site.home.instructor_photo_show', ['number' => 1]));
 });
 
-it('links the Facebook page from the contact block and can hide it', function () {
+it('hides the Facebook link by default and shows it once the address is set', function () {
     $url = 'https://www.facebook.com/profile.php?id=61596209436961';
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertDontSee(__('site.home.contact_facebook'))
+        ->assertDontSee('facebook.com', escape: false);
+
+    Setting::put(['social_facebook' => $url]);
 
     $this->get(route('home'))
         ->assertOk()
         ->assertSee('href="'.e($url).'"', escape: false)
         ->assertSee(__('site.home.contact_facebook'))
         ->assertSee('"sameAs":["'.$url.'"]', escape: false);
-
-    Setting::put(['social_facebook' => '']);
-
-    $this->get(route('home'))->assertOk()->assertDontSee(__('site.home.contact_facebook'));
 });
 
 it('shows the business details in the footer by default', function () {

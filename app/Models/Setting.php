@@ -25,7 +25,7 @@ class Setting extends Model
         'operator_address' => 'Studenohorská 2061/17, 841 03 Bratislava',
         'booking_lead_days' => '2',
         'bundle_price' => '300',
-        'social_facebook' => 'https://www.facebook.com/profile.php?id=61596209436961',
+        'social_facebook' => '',
     ];
 
     private const CACHE_KEY = 'settings.all';

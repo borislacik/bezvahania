@@ -366,6 +366,9 @@ skriptom `scripts/make-favicons.mjs` cez Chromium z Playwrightu (bez nového bal
 - Testy: stránka, odkazy z obchodných podmienok a pätičky, uloženie v admine, stránka bez JS chýb (browser).
 
 ### Facebook v kontaktnom bloku (25. 11. 2026)
+**Od 31. 12. 2026 dočasne skrytý**, profil je zatiaľ prázdny: predvolená hodnota `social_facebook` je prázdna, tým zmizol
+aj zo `sameAs`. Obnovenie: vrátiť adresu nižšie do `Setting::DEFAULTS` alebo ju vyplniť v admine.
+
 - Pod telefón a e-mail v bloku „Osobná konzultácia“ pribudol odkaz **Bez váhania na Facebooku** s ikonou
   (nové okno, `rel="noopener"`).
 - Adresa stránky je nové nastavenie `social_facebook` (admin → Kontakt a prevádzkovateľ, validácia URL), predvolene
