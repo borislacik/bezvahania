@@ -263,3 +263,10 @@ it('shows the detailed text and SEO of the KPR and AED workshop', function () {
         ->assertSee('rozlíšiť gasping od')
         ->assertSee('Resuscitačná figurína s vyhodnotením resuscitácie, cvičný AED');
 });
+
+it('labels the company offer with a badge and limits it to six people', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('class="eyebrow bg-surface-container text-primary" data-testid="company-offer-badge"', escape: false)
+        ->assertSee('Najviac 6 ľudí');
+});

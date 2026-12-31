@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Ponuka pre firmy: „Pre firmy“ je v oválnom štítku s ikonou ako pri ostatných sekciách.
 - Nový predvolený obrázok pri zdieľaní odkazu: logo, nadpis a fotka z úvodu (`scripts/make-og-image.mjs`).
 - Úvod na počítači je nižší (560 px namiesto 640 px, na veľkých monitoroch podľa šírky), fotka má odrezanú prázdnu stenu hore a teplejšie farby.
 - Karty workshopov: pri balíku je namiesto ceny druhého workshopu text „zľava vám bude započítaná automaticky“.
@@ -14,7 +15,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 - Fotky lektora sa striedajú po 5 sekundách, začnú až keď sú na obrazovke, a vždy od prvej.
 - Nová prvá fotka lektora (v sanitke, štvorcový výrez, rozmazané EČV).
 - Lokálny Docker: kontajner `app` má domény `*.localhost` v `extra_hosts`, aby testy v prehliadači nezáviseli od DNS Dockeru.
-- Ponuka pre firmy pod workshopmi na úvodnej stránke (`#pre-firmy`): najviac 8 ľudí, približne 5 hodín, termín a cena po dohode, výhodnejšie podmienky pri dlhodobej spolupráci. Tlačidlo „Nezáväzný dopyt“ predvyplní správu v kontaktnom formulári, odkaz je aj v pätičke.
+- Ponuka pre firmy pod workshopmi na úvodnej stránke (`#pre-firmy`): najviac 6 ľudí, približne 5 hodín, termín a cena po dohode, výhodnejšie podmienky pri dlhodobej spolupráci. Tlačidlo „Nezáväzný dopyt“ predvyplní správu v kontaktnom formulári, odkaz je aj v pätičke.
 - Osvedčenia o absolvovaní pre účastníkov: tri PDF (A5 na šírku) na tlač v `design/certificates/` s miestom na meno, dátum a podpis, vyrába ich `scripts/make-certificates.mjs`.
 - Texty: v popise workshopu KPR opravené „ako ho spoznať“, v obchodných podmienkach (bod 7.2) „lektora“ namiesto „inštruktora“, ako všade na webe.
 - Rezervácia: termín sa dá vybrať najviac dva mesiace dopredu, časy doobeda/poobede sa menia podľa dĺžky vybraného workshopu (aj v e-mailoch, kalendári a admine) a ikonka „i“ pri výbere dňa vysvetlí pravidlá (aj to, že čas začiatku sa dá po dohode upraviť). Stránka rezervácie je bez štítku „Online rezervácia“. Migrácia: `courses.duration_minutes`.

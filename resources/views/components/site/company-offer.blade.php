@@ -16,10 +16,10 @@
     data-testid="company-offer"
 >
     <div class="flex flex-col gap-4">
-        <span
-            class="font-heading text-label-badge text-inverse-primary font-bold tracking-wider uppercase"
-            >{{ __('site.home.company.eyebrow') }}</span
-        >
+        <span class="eyebrow bg-surface-container text-primary" data-testid="company-offer-badge">
+            <x-site.icon name="apartment" class="size-4" />
+            {{ __('site.home.company.eyebrow') }}
+        </span>
         <h3 class="text-headline-xl-mobile lg:text-headline-xl font-bold">{{ __('site.home.company.title') }}</h3>
         <p class="text-body-md text-inverse-on-surface/80">{{ __('site.home.company.text') }}</p>
         <p class="text-body-md text-inverse-on-surface/80">{{ __('site.home.company.long_term') }}</p>
