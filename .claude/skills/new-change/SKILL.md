@@ -99,12 +99,14 @@ docker compose exec app composer check
 - riziká a čo nie je overené,
 - otázka, či môžeš mergnúť do `main`.
 
-## 7. Merge a push – iba po výslovnom súhlase
+## 7. Pull request a merge
+`main` je na GitHube chránený (ruleset „Protect main“): priamy push nejde, zmena ide vždy cez pull request.
+```bash
+git push -u origin <vetva>                # potom otvor pull request do main
+```
+Merge pull requestu (merge commit) **iba po výslovnom súhlase**, potom lokálne:
 ```bash
 git switch main && git pull --ff-only
-git merge --no-ff <vetva>
-docker compose exec app composer check    # musí prejsť aj na main
-git push                                  # pre-push hook overí .check-passed
 git branch -d <vetva>
 ```
 Nasadenie na produkciu **nie je** súčasťou tohto skillu. Robí sa iba na výslovný pokyn „nasaď na produkciu“.

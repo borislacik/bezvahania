@@ -5,6 +5,10 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 
 ## [Unreleased]
 
+### Zmenené – prostredie
+- Projekt vyžaduje a beží na PHP 8.6 (lokálny Docker aj `composer.json`), rovnako ako hosting.
+- `main` je na GitHube chránený, zmeny idú iba cez pull request.
+
 ### Pridané – web a administrácia
 - Odkaz na Facebook v kontakte je dočasne skrytý, kým je profil prázdny (nastavenie `social_facebook` je predvolene prázdne).
 - Ponuka pre firmy: „Pre firmy“ je v oválnom štítku s ikonou ako pri ostatných sekciách.

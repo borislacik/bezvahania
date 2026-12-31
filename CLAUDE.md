@@ -32,7 +32,7 @@ Web pre domáce workshopy prvej pomoci (max. 4 osoby, u zákazníka doma alebo v
 | `docker compose exec app composer check` | všetko vyššie + `npm run build`, zapíše `.check-passed` |
 
 ## Stack
-PHP 8.4 · Laravel 13 · Filament 5 (admin na subdoméne `admin.`) · Blade + Tailwind 4 (Vite) · Alpine.js iba ak treba ·
+PHP 8.6 · Laravel 13 · Filament 5 (admin na subdoméne `admin.`) · Blade + Tailwind 4 (Vite) · Alpine.js iba ak treba ·
 MariaDB 11.4 · Pest 5 + browser plugin · Pint · Larastan · Prettier · Laravel Boost · Mailpit · fronta/cache/session `database`.
 
 ## Architektúra (skrátene)
@@ -49,7 +49,8 @@ MariaDB 11.4 · Pest 5 + browser plugin · Pint · Larastan · Prettier · Larav
 ## Git workflow
 - `main` je vždy nasaditeľný, **nikdy necommituj priamo na `main`**. Každá požiadavka = vetva z `main`: `feat/…`, `fix/…`, `chore/…`, `docs/…`, `test/…`.
 - Conventional Commits v angličtine. Hooky v `.githooks/` (`git config core.hooksPath .githooks`).
-- Postup: vetva → implementácia + testy → dokumentácia (`docs/changes/`, `CHANGELOG.md`, `README.md`) → `composer check` zelený → zhrnutie → po súhlase merge `--no-ff` → `composer check` na `main` → push.
+- Postup: vetva → implementácia + testy → dokumentácia (`docs/changes/`, `CHANGELOG.md`, `README.md`) → `composer check` zelený → zhrnutie → push vetvy → pull request → merge (merge commit) po súhlase.
+- `main` je na GitHube chránený (ruleset „Protect main“): zmeny iba cez pull request, bez force push a bez výnimiek.
 - Repozitár je **verejný**: žiadne tajomstvá, `.env`, kľúče, dumpy DB. API kľúče iba v premenných prostredia (napr. `STITCH_API_KEY`).
 - **Zakázané:** `--no-verify`, `push --force` na `main`, mazanie/preskakovanie testov, znižovanie prahov kvality.
 
@@ -79,21 +80,14 @@ lokálnej verzie. Po každom väčšom celku sa zastav, zhrň a počkaj na „po
 - Lokálny admin: `admin@bezvahania.localhost` / `password` (seeder, iba `local`).
 
 ## Vzťah k Boost guidelines nižšie
-Blok `<laravel-boost-guidelines>` generuje `php artisan boost:update`, ručne ho neupravuj. Pri konflikte platia pravidlá projektu vyššie:
-- príkazy `php`, `composer`, `vendor/bin/*` z guidelines spúšťaj v kontajneri (`docker compose exec app …`),
-- dokumentácia zmien je **povinná** (sekcia Dokumentácia), nie iba na požiadanie,
-- nasadzuje sa na Websupport cez `scripts/deploy.sh`, nie cez Laravel Cloud.
-
-===
-
-<laravel-boost-guidelines>
+Blok `<laravel-boost-guidelines>
 === foundation rules ===
 
 # Laravel Boost Guidelines
 
 ## Foundational Context
 
-This application is a Laravel application running on PHP 8.4. Always use the APIs that match the installed major version of each package — do not assume a version.
+This application is a Laravel application running on PHP 8.6. Always use the APIs that match the installed major version of each package — do not assume a version.
 
 Before relying on a package's API, confirm its installed version:
 - PHP packages: run `composer show --direct` to list direct dependencies with versions, or `composer show <vendor/package>` for a single package.
@@ -120,7 +114,7 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 ## Frontend Bundling
 
-- If a frontend change doesn't show in the UI or you get a "Unable to locate file in Vite manifest" error, run `npm run build` or ask the user to run `npm run dev` or `composer run dev`.
+- If a frontend change doesn't show in the UI or you get a "Unable to locate file in Vite manifest" error, run `npm run build` or ask the user to run `npm run dev`.
 
 ## Documentation Files
 
@@ -162,6 +156,16 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 # Deployment
 
 - Laravel can be deployed using [Laravel Cloud](https://cloud.laravel.com/), which is the fastest way to deploy and scale production Laravel applications.
+
+=== tests rules ===
+
+# Test Enforcement
+
+- Add or update tests for behavior and logic changes when a test provides meaningful regression coverage.
+- Pure copy, styling, and layout-only changes do not require new or updated tests.
+- When test coverage applies, run the affected tests and ensure they pass.
+- Test the changed behavior and its important failure modes, but do not add tests beyond them.
+- Read the `testing-best-practices` skill before writing tests.
 
 === laravel/core rules ===
 

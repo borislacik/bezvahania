@@ -10,7 +10,7 @@
   ],
   "license": "proprietary",
   "require": {
-    "php": "^8.4",
+    "php": "^8.6",
     "filament/filament": "^5.12",
     "laravel/framework": "^13.17",
     "laravel/tinker": "^3.0",
@@ -105,7 +105,7 @@
       "php-http/discovery": true
     },
     "platform": {
-      "php": "8.4.28"
+      "php": "8.6.0"
     }
   },
   "minimum-stability": "stable",

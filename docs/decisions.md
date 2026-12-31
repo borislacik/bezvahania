@@ -9,6 +9,11 @@ Posledná aktualizácia: 23. 11. 2026
 Overenie hostingu, deploy skripty a nasadenie sa robia **až keď bude prevádzkovateľ spokojný s lokálnou verziou**.
 Dovtedy sa vyvíja celý web aj admin lokálne v Dockeri (pôvodné fázy 2 – 5 zo zadania sa spojili).
 
+## PHP 8.6 a ochrana `main` (31. 12. 2026)
+- Hosting beží na **PHP 8.6** pre web aj admin, preto je rovnaká verzia aj lokálne (nahrádza PHP 8.4 zo zadania).
+- `main` je na GitHube chránený: zmeny iba cez pull request (0 schválení, vývojár je jeden), bez force push, bez zmazania a bez výnimiek.
+  Povinná zelená kontrola sa pridá, keď bude v repozitári CI.
+
 ## Štruktúra webu (24. 11. 2026)
 Web je **jedna stránka**: menu skroluje na sekcie úvodnej stránky. Samostatné stránky sú iba rezervácia, detail
 workshopu a právne stránky. Pozri [ADR 0007](adr/0007-one-page-website.md). Detaily workshopov boli 29. 11. 2026 dočasne

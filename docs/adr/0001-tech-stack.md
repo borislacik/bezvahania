@@ -8,7 +8,7 @@ Web pre domáce workshopy prvej pomoci s rezerváciami a administráciou. Beží
 Websupport (bez VPS, bez Redisu a supervisora). Vývojár je jeden, kód píše hlavne Claude Code.
 
 ## Rozhodnutie
-- PHP 8.4, Laravel 13 (čistá inštalácia bez starter kitu), Filament 5 pre admin.
+- PHP 8.6 (do 31. 12. 2026 PHP 8.4), Laravel 13 (čistá inštalácia bez starter kitu), Filament 5 pre admin.
 - Blade komponenty + Tailwind CSS 4 cez Vite, Alpine.js iba kde treba. Žiadne SPA.
 - MariaDB 11.4 lokálne aj na produkcii (overí sa vo Fáze 2).
 - Fronta, cache a session cez `database` driver.

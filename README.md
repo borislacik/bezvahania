@@ -72,7 +72,7 @@ Pripravuje sa neskôr (až po schválení lokálnej verzie): overenie hostingu a
 ### Služby v Dockeri
 | Služba | Účel | Port na hoste |
 |---|---|---|
-| `app` | PHP 8.4-FPM, Composer, Node 26, Playwright | – |
+| `app` | PHP 8.6-FPM, Composer, Node 26, Playwright | – |
 | `web` | nginx pre obe domény | 80 (`APP_PORT`) |
 | `db` | MariaDB 11.4 (`bezvahania`, `bezvahania_testing`) | 3306 (`FORWARD_DB_PORT`) |
 | `mailpit` | zachytáva odoslané e-maily | 8025 (`FORWARD_MAILPIT_UI_PORT`) |
@@ -103,7 +103,7 @@ Mimo `.env` (premenná prostredia na hoste): `STITCH_API_KEY` pre Stitch MCP v C
 - `main` je vždy nasaditeľný, priamo naň sa necommituje.
 - Každá požiadavka = vetva z `main` (`feat/…`, `fix/…`, `chore/…`, `docs/…`, `test/…`), Conventional Commits.
 - Zmena je hotová až s testami a dokumentáciou (`docs/changes/`, `CHANGELOG.md`, tento README) a so zeleným `composer check`.
-- Merge do `main` s `--no-ff`, potom `composer check` na `main` a push. Hook `pre-push` overuje `.check-passed`.
+- Vetva sa pushne a do `main` ide iba cez pull request (merge commit). Priamy push, force push aj zmazanie `main` blokuje ruleset „Protect main“ na GitHube.
 - Repozitár je verejný: nikdy necommituj `.env`, kľúče, heslá ani dumpy DB.
 
 ## Claude Code

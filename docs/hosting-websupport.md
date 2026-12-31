@@ -11,6 +11,10 @@
 | Štruktúra domovského adresára | `~/bezvahania.sk/` obsahuje `web/` (koreň domény), `sub/` (subdomény), `logs/`. |
 | Starý obsah | WordPress zmazaný z `web/` 23. 11. 2026. Databáza WordPressu vo WebAdmine ešte existuje. |
 
+| PHP (31. 12. 2026) | Prevádzkovateľ nastavil **8.6** pre `bezvahania.sk` aj `admin.`; na serveri existuje FPM konfigurácia pre 8.6. Predvolené `php` v SSH je tiež 8.6.0. Verzia cez web sa ešte overí skutočnou požiadavkou. |
+| Rozšírenia PHP 8.6 (CLI) | `intl`, `gd` s WebP, `zip`, `bcmath`, `pdo_mysql`, `fileinfo`, `mbstring`, `dom`, `curl`, `exif` sú k dispozícii. |
+| Nástroje v SSH | `tar`, `gzip`, `rsync`, `mysqldump`, `flock`, `crontab` existujú. |
+
 ## Na overenie vo Fáze 2
 1. Verzia PHP pre web vs. CLI v SSH a cesta k binárke.
 2. PHP rozšírenia: `intl`, `gd` (s **WebP**) / `imagick`, `zip`, `bcmath`, `pdo_mysql`, `fileinfo`.
