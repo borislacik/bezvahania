@@ -39,4 +39,10 @@ return [
         'id' => env('GOOGLE_ANALYTICS_ID'),
     ],
 
+    // Service account key (the whole JSON file) encoded as base64; empty = calendar is off.
+    'google_calendar' => [
+        'id' => env('GOOGLE_CALENDAR_ID'),
+        'credentials' => env('GOOGLE_CALENDAR_CREDENTIALS'),
+    ],
+
 ];

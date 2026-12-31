@@ -5,6 +5,7 @@ namespace App\Actions\Bookings;
 use App\Enums\BookingStatus;
 use App\Enums\TimeSlot;
 use App\Exceptions\SlotUnavailableException;
+use App\Jobs\UpdateGoogleCalendar;
 use App\Mail\BookingConfirmedMail;
 use App\Mail\NewBookingAdminMail;
 use App\Models\Booking;
@@ -75,6 +76,8 @@ final class CreateBooking
             Mail::to($booking->email)->queue(new BookingConfirmedMail($booking));
             Mail::to(Setting::get('notification_email'))->queue(new NewBookingAdminMail($booking));
         }
+
+        UpdateGoogleCalendar::dispatch($booking);
 
         return $booking;
     }

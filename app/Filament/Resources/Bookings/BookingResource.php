@@ -10,6 +10,7 @@ use App\Filament\Resources\Bookings\Pages\ListBookings;
 use App\Filament\Resources\Bookings\Pages\ViewBooking;
 use App\Models\Booking;
 use App\Models\Course;
+use App\Support\GoogleCalendar;
 use BackedEnum;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\EditAction;
@@ -136,6 +137,11 @@ class BookingResource extends Resource
                     ->columnSpan(2),
                 TextEntry::make('created_at')->label(__('admin.fields.created_at'))->dateTime('j. n. Y H:i'),
                 TextEntry::make('reminded_at')->label(__('admin.fields.reminded_at'))->dateTime('j. n. Y H:i')->placeholder(__('admin.fields.reminded_never')),
+                TextEntry::make('calendar')
+                    ->label(__('admin.fields.calendar'))
+                    ->state(fn (Booking $record): string => $record->calendar_synced_at !== null ? __('admin.fields.calendar_yes') : __('admin.fields.calendar_no'))
+                    ->color(fn (Booking $record): ?string => $record->needsCalendarSync() ? 'warning' : null)
+                    ->visible(fn (): bool => app(GoogleCalendar::class)->isEnabled()),
                 TextEntry::make('cancellation_reason')->label(__('admin.fields.cancellation_reason'))->visible(fn (Booking $record): bool => $record->status === BookingStatus::Cancelled),
             ]),
             Section::make(__('admin.sections.customer'))->columns(2)->schema([
@@ -165,7 +171,10 @@ class BookingResource extends Resource
                     ->money('EUR', locale: 'sk')
                     ->description(fn (Booking $record): ?string => $record->bundle_booking_id !== null ? __('admin.fields.bundle_price_applied') : null)
                     ->toggleable(),
-                TextColumn::make('status')->label(__('admin.fields.status'))->badge(),
+                TextColumn::make('status')
+                    ->label(__('admin.fields.status'))
+                    ->badge()
+                    ->description(fn (Booking $record): ?string => BookingActions::isMissingInCalendar($record) ? __('admin.fields.calendar_mismatch') : null),
                 TextColumn::make('reference')->label(__('admin.fields.reference'))->searchable()->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')->label(__('admin.fields.created_at'))->dateTime('j. n. Y H:i')->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])

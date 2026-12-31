@@ -43,6 +43,8 @@
         <env name="FILESYSTEM_DISK" value="local"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="GOOGLE_ANALYTICS_ID" value=""/>
+        <env name="GOOGLE_CALENDAR_ID" value=""/>
+        <env name="GOOGLE_CALENDAR_CREDENTIALS" value=""/>
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
