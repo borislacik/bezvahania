@@ -80,7 +80,14 @@ lokálnej verzie. Po každom väčšom celku sa zastav, zhrň a počkaj na „po
 - Lokálny admin: `admin@bezvahania.localhost` / `password` (seeder, iba `local`).
 
 ## Vzťah k Boost guidelines nižšie
-Blok `<laravel-boost-guidelines>
+Blok „Laravel Boost guidelines“ nižšie (medzi značkami `laravel-boost-guidelines`) generuje `php artisan boost:update`, ručne ho neupravuj. Pri konflikte platia pravidlá projektu vyššie:
+- príkazy `php`, `composer`, `vendor/bin/*` z guidelines spúšťaj v kontajneri (`docker compose exec app …`),
+- dokumentácia zmien je **povinná** (sekcia Dokumentácia), nie iba na požiadanie,
+- nasadzuje sa na Websupport cez `scripts/deploy.sh`, nie cez Laravel Cloud.
+
+===
+
+<laravel-boost-guidelines>
 === foundation rules ===
 
 # Laravel Boost Guidelines
@@ -114,7 +121,7 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 ## Frontend Bundling
 
-- If a frontend change doesn't show in the UI or you get a "Unable to locate file in Vite manifest" error, run `npm run build` or ask the user to run `npm run dev`.
+- If a frontend change doesn't show in the UI or you get a "Unable to locate file in Vite manifest" error, run `npm run build` or ask the user to run `npm run dev` or `composer run dev`.
 
 ## Documentation Files
 
@@ -156,16 +163,6 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 # Deployment
 
 - Laravel can be deployed using [Laravel Cloud](https://cloud.laravel.com/), which is the fastest way to deploy and scale production Laravel applications.
-
-=== tests rules ===
-
-# Test Enforcement
-
-- Add or update tests for behavior and logic changes when a test provides meaningful regression coverage.
-- Pure copy, styling, and layout-only changes do not require new or updated tests.
-- When test coverage applies, run the affected tests and ensure they pass.
-- Test the changed behavior and its important failure modes, but do not add tests beyond them.
-- Read the `testing-best-practices` skill before writing tests.
 
 === laravel/core rules ===
 
