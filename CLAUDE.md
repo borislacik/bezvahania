@@ -3,6 +3,21 @@
 Web pre domáce workshopy prvej pomoci (max. 4 osoby, u zákazníka doma alebo v kancelárii) + administrácia.
 Úplné zadanie: `docs/brief.md`. Rozhodnutia: `docs/adr/`. Architektúra: `docs/architecture.md`.
 
+## Kto je používateľ a čo riadi agent
+Projekt vedie a vyvíja **netechnický človek**. Zadáva, čo chce, bežnou rečou. **Celý technický postup riadi agent sám**, bez
+toho, aby si ho používateľ musel vyžiadať alebo poznať:
+- Každú zmenu začni sám na novej vetve z aktuálneho `main`. Nepýtaj sa na názov vetvy, typ commitu ani na git.
+- Sám commituj, pushuj vetvu, otvor pull request, sleduj GitHub Actions a oprav, čo zlyhá, kým nie je „Quality gate“ zelená.
+  Ak sa `main` medzitým posunul, sám vetvu aktualizuj.
+- **Pred zverejnením sa raz opýtaj** zrozumiteľne, napr. „Hotovo, môžem to zverejniť na webe?“. Po súhlase pull request sám
+  zmerguj, počkaj na nasadenie, over živý web aj admin, zmaž vetvu a oznám výsledok. Merge nenechávaj na používateľa.
+- Súhlas platí iba pre danú zmenu. Bez neho nemerguj, lebo merge ide hneď na živý web.
+- Ak nasadenie zlyhá alebo je web rozbitý, povedz to hneď, over, či sa vrátila predchádzajúca verzia, a navrhni opravu.
+- Vysvetľuj bez odborných slov: čo sa zmení pre návštevníka, čo pre admina, aké je riziko. Ukáž snímku obrazovky.
+- Pýtaj sa iba na rozhodnutia o obsahu, vzhľade, peniazoch, údajoch a zverejnení. Technické voľby rob sám a krátko ich oznám.
+- Ak musí niečo urobiť používateľ (heslá, WebAdmin, GitHub nastavenia), daj presný postup po jednom kroku. Heslá a kľúče
+  zadáva iba používateľ, nikdy ich nepýtaj do chatu.
+
 ## Komunikácia a jazyk
 - S používateľom **po slovensky**. Kód, názvy, DB stĺpce, commit správy **po anglicky**.
 - Texty pre návštevníka aj admina iba cez `__()` a `lang/sk/*.php` / `lang/sk.json`, nikdy natvrdo.
@@ -49,7 +64,7 @@ MariaDB 11.4 · Pest 5 + browser plugin · Pint · Larastan · Prettier · Larav
 ## Git workflow
 - `main` je vždy nasaditeľný, **nikdy necommituj priamo na `main`**. Každá požiadavka = vetva z `main`: `feat/…`, `fix/…`, `chore/…`, `docs/…`, `test/…`.
 - Conventional Commits v angličtine. Hooky v `.githooks/` (`git config core.hooksPath .githooks`).
-- Postup: vetva → implementácia + testy → dokumentácia (`docs/changes/`, `CHANGELOG.md`, `README.md`) → `composer check` zelený → zhrnutie → push vetvy → pull request → merge (merge commit) po súhlase.
+- Postup: vetva → implementácia + testy → dokumentácia (`docs/changes/`, `CHANGELOG.md`, `README.md`) → `composer check` zelený → push vetvy → pull request → zelená „Quality gate“ → zhrnutie a otázka na zverejnenie → po súhlase merge (merge commit) robí agent → overenie živého webu.
 - `main` je na GitHube chránený (ruleset „Protect main“): zmeny iba cez pull request so zelenou kontrolou „Quality gate“, bez force push a bez výnimiek.
 - **Merge do `main` = nasadenie na produkciu** (`docs/ci-cd.md`). Pull request nikdy nemerguj bez výslovného súhlasu používateľa.
 - Repozitár je **verejný**: žiadne tajomstvá, `.env`, kľúče, dumpy DB. API kľúče iba v premenných prostredia (napr. `STITCH_API_KEY`).
