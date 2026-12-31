@@ -81,7 +81,7 @@
     </dl>
 
     @if ($bundle->isBundled($course))
-        {{-- Bundle of two workshops: the partner workshop, the joint price and the price of the second one. --}}
+        {{-- Bundle of two workshops: the partner workshop, the joint price and the automatic discount. --}}
         <div
             class="border-primary/40 bg-primary/5 mx-6 mt-3 flex flex-col gap-1 self-start rounded-lg border border-dashed px-3 py-2.5 text-[12px] leading-[17px]"
             data-testid="course-bundle-note"
@@ -102,9 +102,7 @@
                     </s>
                 </span>
             </p>
-            <p class="text-on-surface-variant">
-                {{ __('site.bundle.card_later', ['price' => Number::currency((float) $bundle->discountedPrice($course), 'EUR', 'sk', 0)]) }}
-            </p>
+            <p class="text-on-surface-variant">{{ __('site.bundle.card_later') }}</p>
         </div>
     @else
         <div></div>

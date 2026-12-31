@@ -140,7 +140,7 @@ return [
     'bundle' => [
         'card_with' => 'S workshopom „:course“',
         'card_together' => 'zaplatíte za oba spolu',
-        'card_later' => 'Druhý workshop môžete absolvovať aj neskôr – stojí už len :price.',
+        'card_later' => 'Druhý workshop môžete absolvovať aj neskôr – zľava vám bude započítaná automaticky.',
         'detail_label' => 'Balík',
         'detail_value' => 'S workshopom „:course“ spolu za :price – druhý workshop za :second_price',
     ],

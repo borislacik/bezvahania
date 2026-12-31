@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Karty workshopov: pri balíku je namiesto ceny druhého workshopu text „zľava vám bude započítaná automaticky“.
 - Nové fotky všetkých troch workshopov zo skutočných kurzov (karta aj detail), v rovnakých teplých farbách ako úvod.
 - Nová fotka v úvode zo skutočného workshopu (`hero-home.webp`): jemne rozostrené pozadie, svetlejšie a teplé farby, vložená izbová rastlina, bez zrkadlenia.
 - Fotky lektora sa striedajú po 5 sekundách, začnú až keď sú na obrazovke, a vždy od prvej.

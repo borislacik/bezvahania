@@ -219,7 +219,7 @@ it('presents the bundle on the course cards, workshop detail and booking form', 
         ->assertDontSee('data-testid="bundle-offer"', escape: false)
         ->assertSee(__('site.bundle.card_with', ['course' => 'Civilná prvá pomoc']))
         ->assertSee(__('site.bundle.card_with', ['course' => 'KPR a AED']))
-        ->assertSeeInOrder([bundleEur(300), bundleEur(400), __('site.bundle.card_later', ['price' => bundleEur(100)])])
+        ->assertSeeInOrder([bundleEur(300), bundleEur(400), 'zľava vám bude započítaná automaticky'])
         ->getContent();
 
     expect(substr_count($html, 'data-testid="course-bundle-note"'))->toBe(2);

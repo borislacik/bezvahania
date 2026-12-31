@@ -306,6 +306,10 @@ Návštevník tak v sekcii vždy najprv uvidí fotku č. 1.
 Testy v prehliadači po reštarte Dockeru padali na „Playwright is not installed“, skutočná príčina bola
 `getaddrinfo ENOTFOUND bezvahania.localhost`. Domény sú preto v `compose.yaml` (`extra_hosts` služby `app`).
 
+### Text o zľave na kartách (31. 12. 2026)
+`site.bundle.card_later` už neuvádza cenu druhého workshopu, iba to, že sa zľava započíta automaticky (podľa rovnakého
+e-mailu alebo telefónu, `BundlePricing`). Cena druhého workshopu ostáva na detaile, vo formulári a v e-maile.
+
 ### Fotky workshopov (31. 12. 2026)
 `resources/images/workshop-family.webp` (1376 × 768) je skutočná fotka z kurzu, vybraná z troch. Výrez na šírku,
 jemne rozostrené pozadie a rovnaké farebné nastavenie ako `hero-home.webp`; výrazy a polohy osôb sú bez zmeny.
