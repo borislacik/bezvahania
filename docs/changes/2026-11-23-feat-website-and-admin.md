@@ -323,10 +323,11 @@ Taktická prvá pomoc má `workshop-tccc.webp` (1376 × 826): detail nakladania 
 výrez, jas a farby, modrozelený nádych okna je stlmený.
 
 ### Nová fotka v úvode (31. 12. 2026)
-`resources/images/hero-home.webp` (1600 × 1200) nahradila v úvode `hero-cpr.webp`, na počítači aj v karte pod 1280 px.
+`resources/images/hero-home.webp` (1600 × 1032) nahradila v úvode `hero-cpr.webp`, na počítači aj v karte pod 1280 px.
 Osoby, figurína a AED sú z pôvodnej fotky bez zásahu do výrazov a polôh; rozostrené je iba pozadie za nimi, farby sú
 svetlejšie a mierne tlmené, ale teplé, z podlahy je odstránený drobný úlomok. Do pozadia vpravo je vložená izbová rastlina z pôvodnej fotky `hero-cpr.webp`. Fotka sa už nezrkadlí (lektor je vpravo aj v
-origináli), výrez určuje `object-[70%_72%]`.
+origináli), výrez určuje `object-[70%_60%]`. Vrch fotky (prázdna stena) je odrezaný a sekcia je od 1280 px nižšia: najmenej 560 px, od 1536 px
+`clamp(41rem, 34vw, 60rem)`, aby sa úvod zmestil na obrazovku notebooku a na veľkých monitoroch sa neorezalo AED.
 Úprava prebehla lokálne v dočasnom kontajneri, do projektu nepribudol žiadny balík.
 
 ### Ponuka pre firmy (30. 12. 2026)

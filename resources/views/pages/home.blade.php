@@ -5,7 +5,7 @@
         photo card, its badge and the ERC card are hidden there (the same information is elsewhere on the page).
     --}}
     <section
-        class="from-surface-container-low via-surface to-surface-container-lowest relative w-full overflow-hidden bg-gradient-to-b pt-8 pb-16 lg:pt-14 xl:flex xl:min-h-[640px] xl:items-center xl:bg-none xl:pb-20 2xl:min-h-[760px]"
+        class="from-surface-container-low via-surface to-surface-container-lowest relative w-full overflow-hidden bg-gradient-to-b pt-8 pb-16 lg:pt-14 xl:flex xl:min-h-[560px] xl:items-center xl:bg-none xl:pb-20 2xl:min-h-[clamp(41rem,34vw,60rem)]"
         data-testid="hero"
     >
         {{--
@@ -19,9 +19,9 @@
                 src="{{ Vite::asset('resources/images/hero-home.webp') }}"
                 alt="{{ __('site.home.hero_image_alt') }}"
                 width="1600"
-                height="1200"
+                height="1032"
                 fetchpriority="high"
-                class="size-full object-cover object-[70%_72%]"
+                class="size-full object-cover object-[70%_60%]"
                 data-testid="hero-full"
             />
         </div>
@@ -88,9 +88,9 @@
                                 src="{{ Vite::asset('resources/images/hero-home.webp') }}"
                                 alt="{{ __('site.home.hero_image_alt') }}"
                                 width="1600"
-                                height="1200"
+                                height="1032"
                                 fetchpriority="high"
-                                class="h-80 w-full object-cover object-[70%_60%] lg:h-[420px]"
+                                class="h-80 w-full object-cover object-[70%_50%] lg:h-[420px]"
                             />
                             {{-- Decorative, intentionally quiet: red is reserved for the booking calls to action. --}}
                             <span
