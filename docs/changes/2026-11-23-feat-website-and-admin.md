@@ -309,7 +309,7 @@ Testy v prehliadači po reštarte Dockeru padali na „Playwright is not install
 ### Nová fotka v úvode (31. 12. 2026)
 `resources/images/hero-home.webp` (1600 × 1200) nahradila v úvode `hero-cpr.webp`, na počítači aj v karte pod 1280 px.
 Osoby, figurína a AED sú z pôvodnej fotky bez zásahu do výrazov a polôh; rozostrené je iba pozadie za nimi, farby sú
-svetlejšie a menej žlté, z podlahy je odstránený drobný úlomok. Fotka sa už nezrkadlí (lektor je vpravo aj v
+svetlejšie a menej žlté, z podlahy je odstránený drobný úlomok. Do pozadia vpravo je vložená izbová rastlina z pôvodnej fotky `hero-cpr.webp`. Fotka sa už nezrkadlí (lektor je vpravo aj v
 origináli), výrez určuje `object-[70%_72%]`. `hero-cpr.webp` ostáva pre kartu a detail workshopu KPR.
 Úprava prebehla lokálne v dočasnom kontajneri, do projektu nepribudol žiadny balík.
 
