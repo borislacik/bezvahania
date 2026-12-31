@@ -1,11 +1,14 @@
 # Changelog
 
 Všetky podstatné zmeny projektu. Formát podľa [Keep a Changelog](https://keepachangelog.com/sk/1.1.0/),
-verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
+bez číslovania verzií: každý merge do `main` sa nasadí.
 
 ## [Unreleased]
 
 ### Zmenené – prostredie
+- Merge do `main` vyžaduje zelené GitHub Actions a automaticky nasadí web aj admin (`docs/ci-cd.md`, `docs/deploy.md`).
+- Bezpečnostné aktualizácie balíkov (Laravel 13.50, Filament 5.12.7, Livewire 4.4.14, Symfony 8.2 a ďalšie).
+- E-maily vo fronte sa pri výpadku SMTP skúšajú znova; vymyslené referencie sa na produkciu nevkladajú.
 - Projekt vyžaduje a beží na PHP 8.6 (lokálny Docker aj `composer.json`), rovnako ako hosting.
 - `main` je na GitHube chránený, zmeny idú iba cez pull request.
 

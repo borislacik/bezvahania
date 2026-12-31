@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\AddReleaseHeader;
 use App\Http\Middleware\RedirectWww;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
@@ -14,7 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->prepend(RedirectWww::class);
+        $middleware->prepend([AddReleaseHeader::class, RedirectWww::class]);
         $middleware->web(append: [SecurityHeaders::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

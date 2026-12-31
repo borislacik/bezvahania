@@ -67,7 +67,7 @@ Všetky príkazy sa spúšťajú v kontajneri `app`:
 Seeder vytvorí lokálneho administrátora `admin@bezvahania.localhost` s heslom `password` (iba v prostredí `local`).
 Lokálne je MFA nepovinné (`ADMIN_MFA_REQUIRED=false`), na produkcii povinné.
 
-Pripravuje sa neskôr (až po schválení lokálnej verzie): overenie hostingu a deploy (`scripts/deploy.sh`, `scripts/rollback.sh`).
+Kontroly a nasadenie bežia v GitHub Actions: [docs/ci-cd.md](docs/ci-cd.md), [docs/deploy.md](docs/deploy.md). **Merge do `main` nasadí web aj admin na produkciu.**
 
 ### Služby v Dockeri
 | Služba | Účel | Port na hoste |
@@ -103,7 +103,7 @@ Mimo `.env` (premenná prostredia na hoste): `STITCH_API_KEY` pre Stitch MCP v C
 - `main` je vždy nasaditeľný, priamo naň sa necommituje.
 - Každá požiadavka = vetva z `main` (`feat/…`, `fix/…`, `chore/…`, `docs/…`, `test/…`), Conventional Commits.
 - Zmena je hotová až s testami a dokumentáciou (`docs/changes/`, `CHANGELOG.md`, tento README) a so zeleným `composer check`.
-- Vetva sa pushne a do `main` ide iba cez pull request (merge commit). Priamy push, force push aj zmazanie `main` blokuje ruleset „Protect main“ na GitHube.
+- Vetva sa pushne a do `main` ide iba cez pull request so zelenou kontrolou „Quality gate“ (merge commit). Priamy push, force push aj zmazanie `main` blokuje ruleset „Protect main“ na GitHube.
 - Repozitár je verejný: nikdy necommituj `.env`, kľúče, heslá ani dumpy DB.
 
 ## Claude Code

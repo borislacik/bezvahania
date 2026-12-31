@@ -104,9 +104,10 @@ docker compose exec app composer check
 ```bash
 git push -u origin <vetva>                # potom otvor pull request do main
 ```
-Merge pull requestu (merge commit) **iba po výslovnom súhlase**, potom lokálne:
+Počkaj na zelenú kontrolu „Quality gate“. Merge pull requestu (merge commit) **iba po výslovnom súhlase: merge automaticky
+nasadí web aj admin na produkciu** (`docs/ci-cd.md`). Potom lokálne:
 ```bash
 git switch main && git pull --ff-only
 git branch -d <vetva>
 ```
-Nasadenie na produkciu **nie je** súčasťou tohto skillu. Robí sa iba na výslovný pokyn „nasaď na produkciu“.
+Migrácie musia fungovať aj s predchádzajúcou verziou kódu (`docs/deploy.md`).

@@ -70,6 +70,9 @@ return [
 
     'admin_url' => env('ADMIN_URL', 'http://admin.bezvahania.localhost'),
 
+    // Written into the production package by scripts/deploy/package.sh; missing locally.
+    'release' => is_file(base_path('RELEASE')) ? trim((string) file_get_contents(base_path('RELEASE'))) : null,
+
     /*
     | Proxies whose X-Forwarded-* headers (scheme, host) are trusted: "*" or a comma-separated list of IPs.
     | Empty = none (default). Used for a temporary public tunnel to the local site (docs/features/public-preview.md).

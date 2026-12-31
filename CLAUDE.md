@@ -50,7 +50,8 @@ MariaDB 11.4 · Pest 5 + browser plugin · Pint · Larastan · Prettier · Larav
 - `main` je vždy nasaditeľný, **nikdy necommituj priamo na `main`**. Každá požiadavka = vetva z `main`: `feat/…`, `fix/…`, `chore/…`, `docs/…`, `test/…`.
 - Conventional Commits v angličtine. Hooky v `.githooks/` (`git config core.hooksPath .githooks`).
 - Postup: vetva → implementácia + testy → dokumentácia (`docs/changes/`, `CHANGELOG.md`, `README.md`) → `composer check` zelený → zhrnutie → push vetvy → pull request → merge (merge commit) po súhlase.
-- `main` je na GitHube chránený (ruleset „Protect main“): zmeny iba cez pull request, bez force push a bez výnimiek.
+- `main` je na GitHube chránený (ruleset „Protect main“): zmeny iba cez pull request so zelenou kontrolou „Quality gate“, bez force push a bez výnimiek.
+- **Merge do `main` = nasadenie na produkciu** (`docs/ci-cd.md`). Pull request nikdy nemerguj bez výslovného súhlasu používateľa.
 - Repozitár je **verejný**: žiadne tajomstvá, `.env`, kľúče, dumpy DB. API kľúče iba v premenných prostredia (napr. `STITCH_API_KEY`).
 - **Zakázané:** `--no-verify`, `push --force` na `main`, mazanie/preskakovanie testov, znižovanie prahov kvality.
 
@@ -61,7 +62,7 @@ MariaDB 11.4 · Pest 5 + browser plugin · Pint · Larastan · Prettier · Larav
 - Skills projektu v `.claude/skills/<nazov>/SKILL.md` (nikdy iba v `~/.claude/`). Nový skill navrhni, vytvor až po súhlase.
 
 ## Nikdy
-- nasadzovať bez výslovného „nasaď na produkciu“ (staging neexistuje)
+- mergnúť pull request alebo inak nasadiť bez výslovného súhlasu (merge = produkcia, staging neexistuje)
 - pushovať do `main` bez zeleného `composer check`
 - mergnúť zmenu bez dokumentácie
 - upravovať nasadené migrácie (vždy nová migrácia)
@@ -83,7 +84,7 @@ lokálnej verzie. Po každom väčšom celku sa zastav, zhrň a počkaj na „po
 Blok „Laravel Boost guidelines“ nižšie (medzi značkami `laravel-boost-guidelines`) generuje `php artisan boost:update`, ručne ho neupravuj. Pri konflikte platia pravidlá projektu vyššie:
 - príkazy `php`, `composer`, `vendor/bin/*` z guidelines spúšťaj v kontajneri (`docker compose exec app …`),
 - dokumentácia zmien je **povinná** (sekcia Dokumentácia), nie iba na požiadanie,
-- nasadzuje sa na Websupport cez `scripts/deploy.sh`, nie cez Laravel Cloud.
+- nasadzuje sa na Websupport cez GitHub Actions (`docs/deploy.md`), nie cez Laravel Cloud.
 
 ===
 

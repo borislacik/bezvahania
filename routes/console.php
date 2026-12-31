@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Schedule;
 |--------------------------------------------------------------------------
 |
 | Locally the "scheduler" Docker service runs `schedule:work`. On the hosting a cron
-| entry runs `schedule:run` every minute (set up later, docs/hosting-websupport.md).
+| entry installed by scripts/deploy/remote.sh runs `schedule:run` every minute.
 |
 */
 
@@ -22,7 +22,7 @@ Artisan::command('app:anonymize-bookings', function (AnonymizeOldBookings $anony
 
 Schedule::command('model:prune', ['--model' => [ContactMessage::class]])->daily()->withoutOverlapping();
 Schedule::command('app:anonymize-bookings')->daily()->withoutOverlapping();
-Schedule::command('queue:work', ['--stop-when-empty', '--max-time=50'])
+Schedule::command('queue:work', ['--stop-when-empty', '--max-time=50', '--tries=5', '--backoff=60'])
     ->everyMinute()
     ->withoutOverlapping()
     ->when(fn (): bool => app()->isProduction());

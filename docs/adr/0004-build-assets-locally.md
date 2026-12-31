@@ -1,6 +1,6 @@
 # ADR 0004: Build assetov a `vendor/` lokálne, na server ide hotový balík
 
-- Stav: prijaté (deploy skript vo Fáze 2)
+- Stav: čiastočne nahradené [ADR 0009](0009-deploy-from-github-actions.md) (balík zostavuje GitHub Actions, nie počítač vývojára)
 - Dátum: 2026-11-23
 
 ## Kontext

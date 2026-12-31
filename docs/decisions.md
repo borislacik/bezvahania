@@ -12,7 +12,8 @@ Dovtedy sa vyvíja celý web aj admin lokálne v Dockeri (pôvodné fázy 2 – 
 ## PHP 8.6 a ochrana `main` (31. 12. 2026)
 - Hosting beží na **PHP 8.6** pre web aj admin, preto je rovnaká verzia aj lokálne (nahrádza PHP 8.4 zo zadania).
 - `main` je na GitHube chránený: zmeny iba cez pull request (0 schválení, vývojár je jeden), bez force push, bez zmazania a bez výnimiek.
-  Povinná zelená kontrola sa pridá, keď bude v repozitári CI.
+  Merge vyžaduje zelenú kontrolu „Quality gate“ v GitHub Actions.
+- **Merge do `main` = nasadenie na produkciu** (web aj admin). Bez verzií a tagov. Pozri [ci-cd.md](ci-cd.md).
 
 ## Štruktúra webu (24. 11. 2026)
 Web je **jedna stránka**: menu skroluje na sekcie úvodnej stránky. Samostatné stránky sú iba rezervácia, detail
@@ -36,9 +37,9 @@ zrušené ([ADR 0008](adr/0008-no-workshop-detail-pages.md)) a 30. 11. 2026 vrá
 
 | # | Téma | Rozhodnutie |
 |---|---|---|
-| 1 | SSH | Trvalý SSH prístup je zakúpený (`shell.r6.websupport.sk`, port 26972, prihlásenie kľúčom). |
+| 1 | SSH | Trvalý SSH prístup je zakúpený, prihlásenie kľúčom. |
 | 2 | Staging | **Staging nebude.** Vývoj aj testovanie iba lokálne, nasadzuje sa priamo na produkciu. |
-| 3 | Repozitár, CI | GitHub, **verejný** repozitár. CI nebude. |
+| 3 | Repozitár, CI | GitHub, **verejný** repozitár. CI od 31. 12. 2026 (pôvodne „nebude“), pozri [ADR 0009](adr/0009-deploy-from-github-actions.md). |
 | 4 | Model rezervácie | Rezervuje sa **celý termín** pre jednu skupinu (**2 – 4 osoby**, zmena z 1 – 4 dňa 24. 11. 2026). Obsadené a zablokované termíny sa nedajú zvoliť. |
 | 4 | Kalendár | Mesačný kalendár: aktuálny mesiac + prepnutie na nasledujúci. Admin označí nedostupné dni (sivé). Ostatné dni majú termín **doobeda 9–13** a **poobede 15–19**. Zákazník vyberie deň a termín, potom typ workshopu. |
 | 4 | Okno rezervácií | Od 27. 12. 2026: najskôr o 2 dni (nastavenie v admine), **najviac dva mesiace dopredu** (27. 12. → 26. 2.), nahrádza „do konca nasledujúceho mesiaca“. Čas konca sa zobrazuje podľa dĺžky workshopu. |
