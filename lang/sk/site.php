@@ -110,7 +110,7 @@ return [
             'eyebrow' => 'Pre firmy',
             'title' => 'Prvá pomoc pre váš tím',
             'text' => 'Resuscitácia s AED aj najčastejšie úrazy a náhle stavy v jednom workshope. Prídem k vám do firmy a obsah prispôsobím vášmu pracovisku.',
-            'long_term' => 'V prípade dlhodobej spolupráce vám vieme zabezpečiť výhodnejšie individuálne podmienky.',
+            'long_term' => 'V prípade dlhodobej spolupráce vám viem zabezpečiť výhodnejšie individuálne podmienky.',
             'group' => 'Najviac 8 ľudí',
             'duration' => 'Približne 5 hodín',
             'terms' => 'Termín a cena po dohode',
