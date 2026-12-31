@@ -57,7 +57,7 @@ class ContentSeeder extends Seeder
                 'duration_minutes' => 120,
                 'equipment' => 'Resuscitačná figurína s vyhodnotením resuscitácie, cvičný AED',
                 'price' => 200,
-                'image' => 'hero-cpr.webp',
+                'image' => 'workshop-cpr.webp',
                 'is_featured' => false,
                 'is_bundled' => true,
             ],

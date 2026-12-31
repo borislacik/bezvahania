@@ -6,8 +6,8 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
-- Nová fotka workshopu Prvá pomoc doma a na cestách zo skutočného kurzu (karta aj detail), v rovnakých teplých farbách ako úvod.
-- Nová fotka v úvode zo skutočného workshopu (`hero-home.webp`): jemne rozostrené pozadie, svetlejšie a teplé farby, vložená izbová rastlina, bez zrkadlenia. Karta workshopu KPR má zatiaľ pôvodnú fotku.
+- Nové fotky workshopov Prvá pomoc doma a na cestách a KPR a záchrana života s AED zo skutočných kurzov (karta aj detail), v rovnakých teplých farbách ako úvod.
+- Nová fotka v úvode zo skutočného workshopu (`hero-home.webp`): jemne rozostrené pozadie, svetlejšie a teplé farby, vložená izbová rastlina, bez zrkadlenia.
 - Fotky lektora sa striedajú po 5 sekundách, začnú až keď sú na obrazovke, a vždy od prvej.
 - Nová prvá fotka lektora (v sanitke, štvorcový výrez, rozmazané EČV).
 - Lokálny Docker: kontajner `app` má domény `*.localhost` v `extra_hosts`, aby testy v prehliadači nezáviseli od DNS Dockeru.

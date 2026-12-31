@@ -309,14 +309,17 @@ Testy v prehliadači po reštarte Dockeru padali na „Playwright is not install
 ### Fotky workshopov (31. 12. 2026)
 `resources/images/workshop-family.webp` (1376 × 768) je skutočná fotka z kurzu, vybraná z troch. Výrez na šírku,
 jemne rozostrené pozadie a rovnaké farebné nastavenie ako `hero-home.webp`; výrazy a polohy osôb sú bez zmeny.
-Všetky tri workshopy majú mať jednotnú, relatívne teplú farebnosť; KPR a taktická prvá pomoc zatiaľ čakajú na fotky.
-Názov súboru je rovnaký, preto sa údaje v databáze nemenili, iba súbor v `storage/app/public/courses`.
+Všetky tri workshopy majú mať jednotnú, relatívne teplú farebnosť; taktická prvá pomoc zatiaľ čaká na fotku.
+
+KPR a AED má `workshop-cpr.webp` (1376 × 826, pomer strán karty): záber zhora na kompresie a AED, upravený iba výrez, jas
+a farby. Pozadie nie je rozostrené, lebo všetko leží v jednej rovine. Cesta k obrázku sa zmenila v `ContentSeeder` aj v
+lokálnej databáze. Pôvodná `hero-cpr.webp` je z projektu odstránená, nič ju nepoužíva.
 
 ### Nová fotka v úvode (31. 12. 2026)
 `resources/images/hero-home.webp` (1600 × 1200) nahradila v úvode `hero-cpr.webp`, na počítači aj v karte pod 1280 px.
 Osoby, figurína a AED sú z pôvodnej fotky bez zásahu do výrazov a polôh; rozostrené je iba pozadie za nimi, farby sú
 svetlejšie a mierne tlmené, ale teplé, z podlahy je odstránený drobný úlomok. Do pozadia vpravo je vložená izbová rastlina z pôvodnej fotky `hero-cpr.webp`. Fotka sa už nezrkadlí (lektor je vpravo aj v
-origináli), výrez určuje `object-[70%_72%]`. `hero-cpr.webp` ostáva pre kartu a detail workshopu KPR.
+origináli), výrez určuje `object-[70%_72%]`.
 Úprava prebehla lokálne v dočasnom kontajneri, do projektu nepribudol žiadny balík.
 
 ### Ponuka pre firmy (30. 12. 2026)
