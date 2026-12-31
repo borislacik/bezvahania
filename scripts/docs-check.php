@@ -27,7 +27,8 @@ function run(string $command): ?string
 
 $branch = trim((string) run('git rev-parse --abbrev-ref HEAD'));
 $base = getenv('DOCS_CHECK_BASE') ?: 'main';
-$onMain = $branch === $base || $branch === 'HEAD' || $branch === '';
+// In GitHub Actions the base is "origin/main", so a push to main must be recognised by the branch name too.
+$onMain = in_array($branch, ['main', $base, 'HEAD', ''], true);
 
 if (! $onMain && run('git rev-parse --verify --quiet '.escapeshellarg($base)) !== null) {
     $diff = run('git diff --name-only '.escapeshellarg($base).'...HEAD') ?? '';
