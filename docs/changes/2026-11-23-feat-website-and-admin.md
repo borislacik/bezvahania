@@ -309,11 +309,14 @@ Testy v prehliadači po reštarte Dockeru padali na „Playwright is not install
 ### Fotky workshopov (31. 12. 2026)
 `resources/images/workshop-family.webp` (1376 × 768) je skutočná fotka z kurzu, vybraná z troch. Výrez na šírku,
 jemne rozostrené pozadie a rovnaké farebné nastavenie ako `hero-home.webp`; výrazy a polohy osôb sú bez zmeny.
-Všetky tri workshopy majú mať jednotnú, relatívne teplú farebnosť; taktická prvá pomoc zatiaľ čaká na fotku.
+Všetky tri workshopy majú jednotnú, relatívne teplú farebnosť ako úvod.
 
 KPR a AED má `workshop-cpr.webp` (1376 × 826, pomer strán karty): záber zhora na kompresie a AED, upravený iba výrez, jas
 a farby. Pozadie nie je rozostrené, lebo všetko leží v jednej rovine. Cesta k obrázku sa zmenila v `ContentSeeder` aj v
 lokálnej databáze. Pôvodná `hero-cpr.webp` je z projektu odstránená, nič ju nepoužíva.
+
+Taktická prvá pomoc má `workshop-tccc.webp` (1376 × 826): detail nakladania turniketu, vybraný z troch fotiek. Upravený je
+výrez, jas a farby, modrozelený nádych okna je stlmený.
 
 ### Nová fotka v úvode (31. 12. 2026)
 `resources/images/hero-home.webp` (1600 × 1200) nahradila v úvode `hero-cpr.webp`, na počítači aj v karte pod 1280 px.
