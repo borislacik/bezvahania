@@ -6,6 +6,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 ## [Unreleased]
 
 ### Pridané – web a administrácia
+- Nový predvolený obrázok pri zdieľaní odkazu: logo, nadpis a fotka z úvodu (`scripts/make-og-image.mjs`).
 - Úvod na počítači je nižší (560 px namiesto 640 px, na veľkých monitoroch podľa šírky), fotka má odrezanú prázdnu stenu hore a teplejšie farby.
 - Karty workshopov: pri balíku je namiesto ceny druhého workshopu text „zľava vám bude započítaná automaticky“.
 - Nové fotky všetkých troch workshopov zo skutočných kurzov (karta aj detail), v rovnakých teplých farbách ako úvod.

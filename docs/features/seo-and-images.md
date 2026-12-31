@@ -5,7 +5,7 @@ Každá stránka má:
 - `<title>` a `meta description` – z admina (**Stránky a SEO**, pri workshopoch z formulára workshopu),
   inak názov a krátky popis,
 - `canonical` URL, Open Graph (`og:title`, `og:description`, `og:image`, `og:locale=sk_SK`) a Twitter card,
-- obrázok pri zdieľaní: z admina, inak `resources/images/og-default.webp` (1200 × 630),
+- obrázok pri zdieľaní: z admina, inak `resources/images/og-default.webp` (1200 × 630, logo a nadpis cez fotku z úvodu, vyrába ho `scripts/make-og-image.mjs`),
 - štruktúrované dáta JSON-LD: `LocalBusiness` a `FAQPage` (úvodná stránka), `Course` (detail workshopu).
 
 Ďalej:

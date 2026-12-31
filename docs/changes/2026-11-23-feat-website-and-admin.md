@@ -306,6 +306,11 @@ Návštevník tak v sekcii vždy najprv uvidí fotku č. 1.
 Testy v prehliadači po reštarte Dockeru padali na „Playwright is not installed“, skutočná príčina bola
 `getaddrinfo ENOTFOUND bezvahania.localhost`. Domény sú preto v `compose.yaml` (`extra_hosts` služby `app`).
 
+### Obrázok pri zdieľaní odkazu (31. 12. 2026)
+`og-default.webp` má namiesto ilustračnej fotky rozloženie ako úvod: vľavo logo a nadpis, vpravo fotka z workshopu.
+Vyrába ho `scripts/make-og-image.mjs`; po zmene úvodnej fotky ho treba spustiť znova. Detaily workshopov zdieľajú
+vlastnú fotku.
+
 ### Text o zľave na kartách (31. 12. 2026)
 `site.bundle.card_later` už neuvádza cenu druhého workshopu, iba to, že sa zľava započíta automaticky (podľa rovnakého
 e-mailu alebo telefónu, `BundlePricing`). Cena druhého workshopu ostáva na detaile, vo formulári a v e-maile.
