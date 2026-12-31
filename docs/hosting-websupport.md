@@ -13,7 +13,7 @@
 | HTTPS | platné pre `bezvahania.sk`, `www.` aj `admin.`; PHP dostáva `HTTPS=on` a skutočnú IP návštevníka (`TRUSTED_PROXIES` ostáva prázdne) |
 | Cron | `crontab` v SSH funguje, spúšťa sa každú minútu |
 | Nástroje | `tar`, `gzip`, `mysql`, `mysqldump`, `flock` |
-| Odosielanie e-mailov | PHP webu má poštový program `/usr/apachebin/sendmail` (nullmailer) bez hesla; odpovedá, doručenie ešte neoverené. **V SSH a crone neexistuje**, preto e-maily posiela web, nie cron |
+| Odosielanie e-mailov | PHP webu má poštový program `/usr/apachebin/sendmail` (nullmailer) bez hesla; doručenie overené skutočnou rezerváciou 31. 12. 2026. **V SSH a crone neexistuje**, preto e-maily posiela web, nie cron |
 | SMTP | `smtp.websupport.sk` porty 465 a 587 sú dostupné, ale iba s prihlásením do schránky (nepoužíva sa) |
 | DNS pošty | SPF aj DMARC (`p=quarantine`) existujú; DKIM treba overiť vo WebAdmine |
 

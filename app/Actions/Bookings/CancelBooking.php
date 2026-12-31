@@ -3,6 +3,7 @@
 namespace App\Actions\Bookings;
 
 use App\Enums\BookingStatus;
+use App\Jobs\UpdateGoogleCalendar;
 use App\Mail\BookingCancelledMail;
 use App\Models\Booking;
 use App\Support\BundlePricing;
@@ -40,6 +41,8 @@ final class CancelBooking
         if ($notify) {
             Mail::to($booking->email)->queue(new BookingCancelledMail($booking));
         }
+
+        UpdateGoogleCalendar::dispatch($booking);
 
         return $booking;
     }

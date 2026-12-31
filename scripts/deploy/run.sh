@@ -40,6 +40,14 @@ upload_env() {
         [[ "${!name}" != *"'"* && "${!name}" != *$'\n'* ]] || fail "Secret $name must not contain an apostrophe or a line break."
         printf "%s='%s'\n" "$name" "${!name}" >> "$work/env"
     done
+    # Optional: the calendar is off without them.
+    if [[ -n "${GOOGLE_CALENDAR_ID:-}${GOOGLE_CALENDAR_KEY:-}" ]]; then
+        [[ "${GOOGLE_CALENDAR_ID:-}" =~ ^[A-Za-z0-9._%+@-]+$ ]] || fail "Secret GOOGLE_CALENDAR_ID is missing or is not a calendar ID."
+        [[ "${GOOGLE_CALENDAR_KEY:-}" == *'"private_key"'* && "$GOOGLE_CALENDAR_KEY" == *'"client_email"'* ]] \
+            || fail "Secret GOOGLE_CALENDAR_KEY must contain the whole JSON key file of the service account."
+        printf "GOOGLE_CALENDAR_ID='%s'\nGOOGLE_CALENDAR_CREDENTIALS='%s'\n" \
+            "$GOOGLE_CALENDAR_ID" "$(printf '%s' "$GOOGLE_CALENDAR_KEY" | base64 | tr -d '\n')" >> "$work/env"
+    fi
     upload "$work/env" env
 }
 

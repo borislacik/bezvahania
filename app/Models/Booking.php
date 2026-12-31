@@ -34,6 +34,7 @@ use Illuminate\Support\Str;
  * @property Carbon|null $consent_at
  * @property string|null $consent_version
  * @property Carbon|null $reminded_at
+ * @property Carbon|null $calendar_synced_at
  * @property Carbon|null $cancelled_at
  * @property string|null $cancellation_reason
  * @property Carbon|null $anonymized_at
@@ -54,7 +55,7 @@ class Booking extends Model
 
     protected $fillable = [
         'reference', 'course_id', 'date', 'time_slot', 'status', 'contact_name', 'email', 'phone', 'address',
-        'billing_address', 'participants', 'note', 'price', 'bundle_booking_id', 'consent_at', 'consent_version', 'reminded_at', 'cancelled_at', 'cancellation_reason',
+        'billing_address', 'participants', 'note', 'price', 'bundle_booking_id', 'consent_at', 'consent_version', 'reminded_at', 'calendar_synced_at', 'cancelled_at', 'cancellation_reason',
         'anonymized_at',
     ];
 
@@ -68,6 +69,7 @@ class Booking extends Model
             'price' => 'decimal:2',
             'consent_at' => 'datetime',
             'reminded_at' => 'datetime',
+            'calendar_synced_at' => 'datetime',
             'cancelled_at' => 'datetime',
             'anonymized_at' => 'datetime',
         ];
@@ -178,6 +180,15 @@ class Booking extends Model
     public function timeLabel(): string
     {
         return $this->time_slot->label($this->course->duration_minutes);
+    }
+
+    /**
+     * Whether an upcoming booking is missing in Google Calendar, or a cancelled one is still there.
+     */
+    public function needsCalendarSync(): bool
+    {
+        return ! $this->date->isBefore(today())
+            && $this->status->occupiesSlot() === ($this->calendar_synced_at === null);
     }
 
     public function isRemindable(): bool

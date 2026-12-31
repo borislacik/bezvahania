@@ -4,8 +4,11 @@ namespace App\Filament\Resources\Bookings;
 
 use App\Actions\Bookings\CancelBooking;
 use App\Actions\Bookings\SendBookingReminder;
+use App\Actions\Bookings\SyncBookingToCalendar;
 use App\Enums\BookingStatus;
+use App\Exceptions\CalendarSyncException;
 use App\Models\Booking;
+use App\Support\GoogleCalendar;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
@@ -21,7 +24,36 @@ final class BookingActions
      */
     public static function all(): array
     {
-        return [self::remind(), self::complete(), self::noShow(), self::cancel()];
+        return [self::syncCalendar(), self::remind(), self::complete(), self::noShow(), self::cancel()];
+    }
+
+    /**
+     * Offered only when the automatic update of Google Calendar failed.
+     */
+    public static function syncCalendar(): Action
+    {
+        return Action::make('sync_calendar')
+            ->label(fn (Booking $record): string => $record->status->occupiesSlot() ? __('admin.actions.calendar_add') : __('admin.actions.calendar_remove'))
+            ->icon('heroicon-o-calendar')
+            ->color('warning')
+            ->visible(fn (Booking $record): bool => self::isMissingInCalendar($record))
+            ->action(function (Booking $record): void {
+                try {
+                    app(SyncBookingToCalendar::class)->handle($record);
+                } catch (CalendarSyncException $exception) {
+                    report($exception);
+                    Notification::make()->danger()->title(__('admin.actions.calendar_failed'))->body(__('admin.actions.calendar_failed_help'))->send();
+
+                    return;
+                }
+
+                Notification::make()->success()->title(__('admin.actions.calendar_updated'))->send();
+            });
+    }
+
+    public static function isMissingInCalendar(Booking $booking): bool
+    {
+        return app(GoogleCalendar::class)->isEnabled() && $booking->needsCalendarSync();
     }
 
     public static function remind(): Action

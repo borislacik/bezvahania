@@ -94,6 +94,7 @@ Kontroly a nasadenie bežia v GitHub Actions: [docs/ci-cd.md](docs/ci-cd.md), [d
 | `DB_*` | MariaDB (lokálne služba `db`) |
 | `MAIL_*` | lokálne Mailpit, na produkcii poštový program hostingu (`MAIL_SENDMAIL_PATH`), odosielateľ `rezervacie@bezvahania.sk` (iba automatické e-maily; kontakt na webe je `info@bezvahania.sk` v nastaveniach adminu) |
 | `GOOGLE_ANALYTICS_ID` | GA4, iba na produkcii a iba po súhlase s cookies |
+| `GOOGLE_CALENDAR_ID`, `GOOGLE_CALENDAR_CREDENTIALS` | zápis rezervácií do Google Kalendára, prázdne = vypnuté ([google-calendar.md](docs/features/google-calendar.md)) |
 | `APP_PORT`, `VITE_PORT`, `FORWARD_DB_PORT`, `FORWARD_MAILPIT_UI_PORT` | porty Docker služieb na hoste |
 
 Mimo `.env` (premenná prostredia na hoste): `STITCH_API_KEY` pre Stitch MCP v Claude Code.
