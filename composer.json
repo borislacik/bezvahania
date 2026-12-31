@@ -11,8 +11,10 @@
   "license": "proprietary",
   "require": {
     "php": "^8.4",
+    "filament/filament": "^5.12",
     "laravel/framework": "^13.17",
-    "laravel/tinker": "^3.0"
+    "laravel/tinker": "^3.0",
+    "spatie/laravel-translatable": "^6.15"
   },
   "require-dev": {
     "fakerphp/faker": "^1.23",
@@ -54,10 +56,12 @@
     ],
     "test": [
       "@php artisan config:clear --ansi",
-      "vendor/bin/pest --testsuite=Unit,Feature --parallel --coverage --min=80"
+      "vendor/bin/pest --testsuite=Unit,Feature --parallel --processes=4 --coverage --min=80"
     ],
     "test:browser": [
+      "bash scripts/stop-stale-playwright.sh",
       "@php artisan config:clear --ansi",
+      "@php artisan view:cache --ansi",
       "vendor/bin/pest --testsuite=Browser"
     ],
     "docs:check": [
@@ -69,7 +73,8 @@
     ],
     "post-autoload-dump": [
       "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
-      "@php artisan package:discover --ansi"
+      "@php artisan package:discover --ansi",
+      "@php artisan filament:upgrade"
     ],
     "post-update-cmd": [
       "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
