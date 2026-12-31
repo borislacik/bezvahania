@@ -14,7 +14,7 @@ verzie podľa git tagov z deployov (`vRRRR.MM.DD-N`).
 - Nové fotky všetkých troch workshopov zo skutočných kurzov (karta aj detail), v rovnakých teplých farbách ako úvod.
 - Nová fotka v úvode zo skutočného workshopu (`hero-home.webp`): jemne rozostrené pozadie, svetlejšie a teplé farby, vložená izbová rastlina, bez zrkadlenia.
 - Fotky lektora sa striedajú po 5 sekundách, začnú až keď sú na obrazovke, a vždy od prvej.
-- Nová prvá fotka lektora (v sanitke, štvorcový výrez, rozmazané EČV).
+- Nová prvá fotka lektora v sanitke (štvorcový výrez, 1024 × 1024, vo vyššej kvalite).
 - Lokálny Docker: kontajner `app` má domény `*.localhost` v `extra_hosts`, aby testy v prehliadači nezáviseli od DNS Dockeru.
 - Ponuka pre firmy pod workshopmi na úvodnej stránke (`#pre-firmy`): najviac 6 ľudí, približne 5 hodín, termín a cena po dohode, výhodnejšie podmienky pri dlhodobej spolupráci. Tlačidlo „Nezáväzný dopyt“ predvyplní správu v kontaktnom formulári, odkaz je aj v pätičke.
 - Osvedčenia o absolvovaní pre účastníkov: tri PDF (A5 na šírku) na tlač v `design/certificates/` s miestom na meno, dátum a podpis, vyrába ich `scripts/make-certificates.mjs`.

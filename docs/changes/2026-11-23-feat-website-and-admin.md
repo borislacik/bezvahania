@@ -315,6 +315,10 @@ vlastnú fotku.
 `site.bundle.card_later` už neuvádza cenu druhého workshopu, iba to, že sa zľava započíta automaticky (podľa rovnakého
 e-mailu alebo telefónu, `BundlePricing`). Cena druhého workshopu ostáva na detaile, vo formulári a v e-maile.
 
+### Prvá fotka lektora (31. 12. 2026)
+`instructor.webp` (1024 × 1024) je nová fotka v sanitke vo vyššej kvalite, vybraná z troch. Štvorcový výrez, zosvetlené
+tiene a mierne ubraný studený nádych; výraz a postoj sú bez zmeny. EČV na fotke nie je.
+
 ### Fotky workshopov (31. 12. 2026)
 `resources/images/workshop-family.webp` (1376 × 768) je skutočná fotka z kurzu, vybraná z troch. Výrez na šírku,
 jemne rozostrené pozadie a rovnaké farebné nastavenie ako `hero-home.webp`; výrazy a polohy osôb sú bez zmeny.
