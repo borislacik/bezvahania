@@ -306,6 +306,13 @@ Návštevník tak v sekcii vždy najprv uvidí fotku č. 1.
 Testy v prehliadači po reštarte Dockeru padali na „Playwright is not installed“, skutočná príčina bola
 `getaddrinfo ENOTFOUND bezvahania.localhost`. Domény sú preto v `compose.yaml` (`extra_hosts` služby `app`).
 
+### Nová fotka v úvode (31. 12. 2026)
+`resources/images/hero-home.webp` (1600 × 1200) nahradila v úvode `hero-cpr.webp`, na počítači aj v karte pod 1280 px.
+Osoby, figurína a AED sú z pôvodnej fotky bez zásahu do výrazov a polôh; rozostrené je iba pozadie za nimi, farby sú
+svetlejšie a menej žlté, z podlahy je odstránený drobný úlomok. Fotka sa už nezrkadlí (lektor je vpravo aj v
+origináli), výrez určuje `object-[70%_72%]`. `hero-cpr.webp` ostáva pre kartu a detail workshopu KPR.
+Úprava prebehla lokálne v dočasnom kontajneri, do projektu nepribudol žiadny balík.
+
 ### Ponuka pre firmy (30. 12. 2026)
 Pod tromi workshopmi je široká karta pre firmy (`components/site/company-offer.blade.php`, sekcia `#pre-firmy`): jeden
 workshop, ktorý spája prvé dva, najviac 8 ľudí, približne 5 hodín, termín a cena po dohode, pri dlhodobej spolupráci výhodnejšie podmienky. Nie je to `Course`, preto nie je

@@ -220,6 +220,9 @@ it('shows the full-width hero photo on wide screens and the photo card below 128
 
     expect($html)->toContain('[mask-image:linear-gradient(to_right,transparent,black_45%)] xl:block')
         ->toContain('data-testid="hero-full"')
+        ->not->toContain('-scale-x-100')
+        ->and(substr_count($html, 'width="1600"'))->toBe(2)
+        ->and($html)
         ->toContain('<div class="relative lg:col-span-5 lg:mt-7 xl:hidden">')
         ->toContain('md:flex xl:hidden" data-testid="hero-pills"')
         ->and(substr_count($html, '<h1'))->toBe(1);

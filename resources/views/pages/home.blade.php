@@ -1,7 +1,7 @@
 <x-layouts.public :seo="$seo">
     {{--
         HERO. Up to 1279 px: text and the photo card with its badges (as before). Wide screens (xl+): the photo spans
-        the full width (mirrored so the instructor is on the right) and fades to white behind the text; the pills, the
+        the full width (the instructor is on the right) and fades to white behind the text; the pills, the
         photo card, its badge and the ERC card are hidden there (the same information is elsewhere on the page).
     --}}
     <section
@@ -10,18 +10,18 @@
     >
         {{--
             Desktop photo: always the right ~60 % of the screen, the fade to white is part of the photo itself (mask), so
-            it looks the same on any screen width. object-left keeps the instructor in view (mirrored to the right).
+            it looks the same on any screen width. The object position keeps all three people and the AED in view.
         --}}
         <div
             class="absolute inset-y-0 right-0 hidden w-[62%] [mask-image:linear-gradient(to_right,transparent,black_45%)] xl:block 2xl:w-[60%]"
         >
             <img
-                src="{{ Vite::asset('resources/images/hero-cpr.webp') }}"
+                src="{{ Vite::asset('resources/images/hero-home.webp') }}"
                 alt="{{ __('site.home.hero_image_alt') }}"
-                width="1376"
-                height="768"
+                width="1600"
+                height="1200"
                 fetchpriority="high"
-                class="size-full -scale-x-100 object-cover object-[left_25%]"
+                class="size-full object-cover object-[70%_72%]"
                 data-testid="hero-full"
             />
         </div>
@@ -85,12 +85,12 @@
                     <div class="relative mx-auto max-w-md lg:max-w-none">
                         <div class="bg-surface-container-highest relative overflow-hidden rounded-2xl shadow-xl">
                             <img
-                                src="{{ Vite::asset('resources/images/hero-cpr.webp') }}"
+                                src="{{ Vite::asset('resources/images/hero-home.webp') }}"
                                 alt="{{ __('site.home.hero_image_alt') }}"
-                                width="1376"
-                                height="768"
+                                width="1600"
+                                height="1200"
                                 fetchpriority="high"
-                                class="h-80 w-full object-cover lg:h-[420px]"
+                                class="h-80 w-full object-cover object-[70%_60%] lg:h-[420px]"
                             />
                             {{-- Decorative, intentionally quiet: red is reserved for the booking calls to action. --}}
                             <span
