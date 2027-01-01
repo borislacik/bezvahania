@@ -15,7 +15,7 @@ Produkčný balík neobsahuje návody (`*.md` okrem licencií), priečinky `docs
 na živý hosting nedávajú.
 
 ## Dotknuté časti
-`scripts/deploy/package.sh`
+`scripts/deploy/package.sh`, `CLAUDE.md` (pravidlo: nič, čo môže ochrana hostingu vyhodnotiť ako útok)
 
 README: bez zmeny – príkazy, nastavenia ani postup sa nemenia, upravil sa iba obsah produkčného balíka.
 
