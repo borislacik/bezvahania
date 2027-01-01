@@ -6,6 +6,7 @@ bez číslovania verzií: každý merge do `main` sa nasadí.
 ## [Unreleased]
 
 ### Zmenené – prostredie
+- Na hosting sa nenahrávajú návody a testy knižníc, ktoré môže antivírus mylne označiť za škodlivé.
 - Oprava: kontrola dokumentácie po merge do `main` už neblokuje nasadenie.
 - Merge do `main` vyžaduje zelené GitHub Actions a automaticky nasadí web aj admin (`docs/ci-cd.md`, `docs/deploy.md`).
 - Bezpečnostné aktualizácie balíkov (Laravel 13.50, Filament 5.12.7, Livewire 4.4.14, Symfony 8.2 a ďalšie).

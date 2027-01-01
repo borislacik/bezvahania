@@ -83,6 +83,9 @@ MariaDB 11.4 · Pest 5 + browser plugin · Pint · Larastan · Prettier · Larav
 - upravovať nasadené migrácie (vždy nová migrácia)
 - pridať balík bez zdôvodnenia (účel, licencia, údržba) a bez súhlasu
 - logovať osobné údaje
+- dávať na živý hosting čokoľvek, čo môže ochrana Websupportu vyhodnotiť ako útok (karanténa 31. 12. 2026): dočasné alebo skúšobné PHP
+  súbory, priečinky s náhodným názvom, skripty spúšťajúce systémové príkazy, hromadné e-maily, záťažové testy a skenovanie. Súbory
+  na hosting idú iba nasadením, diagnostika iba čítaním cez SSH. Ak treba niečo rizikové, najprv sa opýtaj používateľa.
 - mazať dáta (lokálne DB, súbory na serveri) bez pokynu
 
 ## Práca po fázach
