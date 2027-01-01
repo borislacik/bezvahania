@@ -17,6 +17,10 @@ git archive --format=tar HEAD | docker run --rm -i -v /var/www/html bezvahania-a
     rm -rf node_modules tests docs docker design deploy scripts .github .githooks .claude .ai storage bootstrap/cache/*.php \
         .env .env.example .mcp.json compose.yaml phpunit.xml phpstan.neon phpstan-baseline.neon package.json package-lock.json \
         vite.config.js boost.json CLAUDE.md AGENTS.md
+    # Manuals of libraries contain attack examples that malware scanners may report. Licences must stay.
+    find vendor -type d \( -name docs -o -name tests -o -name .github \) -prune -exec rm -rf {} +
+    find vendor -type f -iname "*.md" ! -iname "licen[sc]e*" ! -iname "copying*" -delete
+    ! grep -rqI "alert(.HACKED" . || { echo "The package contains an attack example." >&2; exit 1; }
     echo "$(date +%Y%m%d%H%M%S)-'"${sha:0:12}"'" > RELEASE
     test -f public/build/manifest.json
     tar -czf - .
