@@ -17,6 +17,8 @@ na živý hosting nedávajú.
 ## Dotknuté časti
 `scripts/deploy/package.sh`
 
+README: bez zmeny – príkazy, nastavenia ani postup sa nemenia, upravil sa iba obsah produkčného balíka.
+
 ## Testy
 Balík sa po zostavení spustil v čistom kontajneri (`artisan optimize`, verejné stránky, prihlásenie do administrácie).
 
