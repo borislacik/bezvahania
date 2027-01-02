@@ -4,6 +4,7 @@ use App\Enums\TimeSlot;
 use App\Filament\Mobile\MobilePanel;
 use App\Filament\Mobile\Widgets\PhoneSetup;
 use App\Jobs\NotifyPhonesAboutBooking;
+use App\Jobs\NotifyPhonesAboutMessage;
 use App\Models\Booking;
 use App\Models\Course;
 use App\Models\PushSubscription;
@@ -17,6 +18,7 @@ use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Queue;
 use Minishlink\WebPush\VAPID;
 
@@ -62,6 +64,23 @@ it('notifies the phones about a booking from the website', function () {
     Queue::assertPushed(NotifyPhonesAboutBooking::class, 1);
 });
 
+it('notifies the phones about a message from the website without its content', function () {
+    Mail::fake();
+    $push = Mockery::mock(PushNotifications::class);
+    $push->expects('send')->withArgs(fn ($phones, string $title, string $body, string $url): bool => [$title, $body, $url] === [
+        'Nová správa z webu',
+        'Ťuknite a prečítajte si ju.',
+        'http://admin.bezvahania.localhost/app/contact-messages',
+    ]);
+    $this->app->instance(PushNotifications::class, $push);
+
+    $this->post(route('contact.store'), [
+        'name' => 'Jana Kováčová',
+        'email' => 'jana@example.com',
+        'message' => 'Dobrý deň, chceli by sme workshop pre firmu.',
+    ])->assertSessionHas('status', __('contact.sent'));
+});
+
 it('sends an encrypted notification to every phone', function () {
     $requests = fakePushService(new Response(201), new Response(201));
     $phones = PushSubscription::factory()->count(2)->create();
@@ -104,14 +123,15 @@ it('forgets phones that turned notifications off and logs other failures without
     Log::shouldHaveReceived('warning')->once()->with('Push notification was not accepted.', ['status' => 500]);
 });
 
-it('never fails the booking when notifications break', function () {
+it('never fails the booking or the message when notifications break', function () {
     Exceptions::fake();
     $push = Mockery::mock(PushNotifications::class);
-    $push->expects('send')->andThrow(new RuntimeException('broken'));
+    $push->expects('send')->twice()->andThrow(new RuntimeException('broken'));
 
     (new NotifyPhonesAboutBooking(Booking::factory()->create()))->handle($push);
+    (new NotifyPhonesAboutMessage)->handle($push);
 
-    Exceptions::assertReported(RuntimeException::class);
+    Exceptions::assertReportedCount(2);
 });
 
 it('sends nothing without the keys', function () {

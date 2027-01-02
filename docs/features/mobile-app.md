@@ -25,6 +25,7 @@ Rozhodnutie: [ADR 0010](../adr/0010-mobile-admin-pwa.md).
 
 ## Upozornenia
 - Prídu pri novej rezervácii **z webu**. Text má iba dátum, čas a workshop, nikdy údaje zákazníka. Ťuknutie otvorí rezerváciu.
+- Prídu aj pri novej správe z kontaktného formulára (`NotifyPhonesAboutMessage`), bez mena a textu. Ťuknutie otvorí správy.
 - `NotifyPhonesAboutBooking` beží po odoslaní odpovede návštevníkovi. Chyba rezerváciu neovplyvní, e-mail príde tak či tak.
 - Doručuje ich služba prehliadača (pri Chrome Google), obsah je šifrovaný. Nedoručené po 24 hodinách zanikne.
 - Telefóny sú v tabuľke `push_subscriptions`; neplatné sa mažú samy.

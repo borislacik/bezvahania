@@ -3,6 +3,7 @@
 ## Požiadavka
 „Vieš vyrobiť aplikáciu pre Android, ktorá bude fungovať ako admin sekcia stránky? Stačí nástenka a časť s rezerváciami.“
 Inštalácia z webu, upozornenia na novú rezerváciu bez osobných údajov, trvalé prihlásenie s možnosťou odhlásiť telefón z počítača.
+Doplnené: upozornenia aj na správy z webu.
 
 ## Riešenie
 Druhý Filament panel na `/app` administrátorskej domény so štyrmi tlačidlami dole, inštalovateľný z Chrome, s upozorneniami cez
@@ -17,7 +18,7 @@ Zmeny v administrácii na počítači:
 Príčina karantény z 31. 12. 2026: Websupport potvrdil, že išlo najpravdepodobnejšie o dočasné skúšobné skripty.
 
 ## Dotknuté časti
-`app/Filament/Mobile`, `MobilePanelProvider`, `PushNotifications`, `NotifyPhonesAboutBooking`, `SignOutOtherDevices`,
+`app/Filament/Mobile`, `MobilePanelProvider`, `PushNotifications`, `NotifyPhonesAboutBooking`, `NotifyPhonesAboutMessage`, `SignOutOtherDevices`,
 `scripts/deploy/remote.sh` (vytvorí kľúče), nový balík `minishlink/web-push`.
 
 ## Testy

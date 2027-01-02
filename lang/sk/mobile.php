@@ -30,8 +30,8 @@ return [
         'install_help' => 'Pribudne vám ikona medzi aplikáciami a otvorí sa na celú obrazovku.',
         'install_menu' => 'V Chrome otvorte ponuku ⋮ a zvoľte „Pridať na plochu“ alebo „Inštalovať aplikáciu“.',
         'install_button' => 'Nainštalovať',
-        'push' => 'Upozornenia na nové rezervácie',
-        'push_help' => 'Telefón vás upozorní hneď, ako si niekto rezervuje termín na webe.',
+        'push' => 'Upozornenia na rezervácie a správy',
+        'push_help' => 'Telefón vás upozorní hneď, ako si niekto na webe rezervuje termín alebo vám napíše správu.',
         'push_button' => 'Zapnúť upozornenia',
         'push_on' => 'Upozornenia sú zapnuté',
         'push_disable' => 'Vypnúť',
@@ -44,8 +44,10 @@ return [
     'push' => [
         'new_booking' => 'Nová rezervácia',
         'new_booking_body' => ':date, :time · :course',
+        'new_message' => 'Nová správa z webu',
+        'new_message_body' => 'Ťuknite a prečítajte si ju.',
         'test' => 'Upozornenia fungujú',
-        'test_body' => 'Takto vám príde správa o novej rezervácii.',
+        'test_body' => 'Takto sa dozviete o novej rezervácii alebo správe.',
     ],
 
     'offline' => [
