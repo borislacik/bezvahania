@@ -2,3 +2,35 @@
 
 @source '../../../../app/Filament/**/*';
 @source '../../../../resources/views/filament/**/*';
+
+/* Phone admin (app/Filament/Mobile): room for the bottom menu, compact numbers on the dashboard. */
+.fi-panel-mobile {
+    .fi-main {
+        padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+    }
+
+    .fi-page-header-main-ctn {
+        gap: 1rem;
+        padding-block: 1.25rem;
+    }
+
+    /* The nearest bookings come first. */
+    .fi-grid-col:has(> .fi-sc-component > .fi-wi-stats-overview),
+    .fi-wi-stats-overview {
+        order: 1;
+    }
+
+    .fi-wi-stats-overview .fi-section-content {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
+    }
+
+    .fi-wi-stats-overview-stat-label-ctn {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .fi-wi-stats-overview-stat {
+        padding: 0.75rem;
+    }
+}

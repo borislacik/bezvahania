@@ -158,7 +158,8 @@ class Booking extends Model
         $query->where('status', BookingStatus::Confirmed)
             ->whereDate('date', '>=', today())
             ->orderBy('date')
-            ->orderBy('time_slot');
+            // "morning" comes after "afternoon" in the alphabet.
+            ->orderByDesc('time_slot');
     }
 
     public function startsAt(): Carbon

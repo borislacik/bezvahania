@@ -5,14 +5,15 @@ alebo v kancelárii, Bratislava a okolie.
 
 | Prostredie | URL |
 |---|---|
-| Produkcia – web | https://bezvahania.sk (zatiaľ nenasadené) |
-| Produkcia – admin | https://admin.bezvahania.sk (zatiaľ nenasadené) |
+| Produkcia – web | https://bezvahania.sk |
+| Produkcia – admin | https://admin.bezvahania.sk |
+| Produkcia – aplikácia do telefónu | https://admin.bezvahania.sk/app |
 | Lokálne – web | http://bezvahania.localhost |
 | Lokálne – admin | http://admin.bezvahania.localhost |
 | Lokálne – Mailpit | http://localhost:8025 |
 
 Staging neexistuje, všetko sa testuje lokálne ([rozhodnutia](docs/decisions.md)).
-Repozitár: https://github.com/borislacik/bezvahania (verejný, bez CI).
+Repozitár: https://github.com/borislacik/bezvahania (verejný).
 
 ## Požiadavky
 - **Docker Desktop** (Windows, macOS alebo Linux)
@@ -60,6 +61,7 @@ Všetky príkazy sa spúšťajú v kontajneri `app`:
 | `docker compose exec app php artisan app:create-admin` | vytvorí administrátora (meno, e-mail, heslo min. 12 znakov) |
 | `docker compose exec app php artisan app:anonymize-bookings` | anonymizuje rezervácie staršie ako 3 roky (spúšťa sa aj denne automaticky) |
 | `docker compose exec app node scripts/make-favicons.mjs` | favicony zo znaku loga (`resources/svg/brand/emblem.svg`) |
+| `docker compose exec app node scripts/make-app-icons.mjs` | ikony aplikácie do telefónu (`public/app-icons`) |
 | `docker compose exec app node scripts/make-certificates.mjs` | osvedčenia pre účastníkov na tlač (`design/certificates/*.pdf`, A5 na šírku) |
 | `docker compose exec app php artisan migrate:fresh --seed` | znovu vytvorí lokálnu databázu s ukážkovými dátami (**zmaže lokálne dáta**) |
 
@@ -95,6 +97,7 @@ Kontroly a nasadenie bežia v GitHub Actions: [docs/ci-cd.md](docs/ci-cd.md), [d
 | `MAIL_*` | lokálne Mailpit, na produkcii poštový program hostingu (`MAIL_SENDMAIL_PATH`), odosielateľ `rezervacie@bezvahania.sk` (iba automatické e-maily; kontakt na webe je `info@bezvahania.sk` v nastaveniach adminu) |
 | `GOOGLE_ANALYTICS_ID` | GA4, iba na produkcii a iba po súhlase s cookies |
 | `GOOGLE_CALENDAR_ID`, `GOOGLE_CALENDAR_CREDENTIALS` | zápis rezervácií do Google Kalendára, prázdne = vypnuté ([google-calendar.md](docs/features/google-calendar.md)) |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | upozornenia v aplikácii do telefónu, prázdne = vypnuté, na produkcii ich vytvorí nasadenie ([mobile-app.md](docs/features/mobile-app.md)) |
 | `APP_PORT`, `VITE_PORT`, `FORWARD_DB_PORT`, `FORWARD_MAILPIT_UI_PORT` | porty Docker služieb na hoste |
 
 Mimo `.env` (premenná prostredia na hoste): `STITCH_API_KEY` pre Stitch MCP v Claude Code.

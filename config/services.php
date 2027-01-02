@@ -39,6 +39,12 @@ return [
         'id' => env('GOOGLE_ANALYTICS_ID'),
     ],
 
+    // Notifications of the phone admin. The deployment creates the keys; empty = notifications are off.
+    'web_push' => [
+        'public_key' => env('VAPID_PUBLIC_KEY'),
+        'private_key' => env('VAPID_PRIVATE_KEY'),
+    ],
+
     // Service account key (the whole JSON file) encoded as base64; empty = calendar is off.
     'google_calendar' => [
         'id' => env('GOOGLE_CALENDAR_ID'),

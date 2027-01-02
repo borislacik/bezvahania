@@ -2,8 +2,12 @@
 
 namespace App\Filament\Pages;
 
+use App\Actions\Admin\SignOutOtherDevices;
 use App\Models\Setting;
+use App\Models\User;
 use BackedEnum;
+use Filament\Actions\Action;
+use Filament\Facades\Filament;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
@@ -41,6 +45,28 @@ class Settings extends Page
     public function getTitle(): string|Htmlable
     {
         return __('admin.settings.title');
+    }
+
+    /**
+     * @return array<Action>
+     */
+    protected function getHeaderActions(): array
+    {
+        return [
+            Action::make('sign_out_phone')
+                ->label(__('mobile.sign_out.action'))
+                ->icon('heroicon-o-device-phone-mobile')
+                ->color('gray')
+                ->requiresConfirmation()
+                ->modalHeading(__('mobile.sign_out.heading'))
+                ->modalDescription(__('mobile.sign_out.description'))
+                ->action(function (SignOutOtherDevices $signOutOtherDevices): void {
+                    /** @var User $user */
+                    $user = Filament::auth()->user();
+                    $signOutOtherDevices->handle($user, session()->getId());
+                    Notification::make()->success()->title(__('mobile.sign_out.done'))->send();
+                }),
+        ];
     }
 
     public function mount(): void

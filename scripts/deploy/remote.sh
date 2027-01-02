@@ -38,6 +38,21 @@ install_env() {
         key="base64:$("$PHP" -r 'echo base64_encode(random_bytes(32));')"
     fi
     printf "APP_KEY='%s'\n" "$key" >> "$incoming"
+
+    # Keys for phone notifications. They must never change, or every phone has to turn notifications on again.
+    local public private
+    public=$([[ -f "$ENV_FILE" ]] && env_value VAPID_PUBLIC_KEY || true)
+    private=$([[ -f "$ENV_FILE" ]] && env_value VAPID_PRIVATE_KEY || true)
+    if [[ -z "$public" || -z "$private" ]]; then
+        log "generating keys for phone notifications"
+        read -r public private < <("$PHP" -r '
+            $key = openssl_pkey_get_details(openssl_pkey_new(["private_key_type" => OPENSSL_KEYTYPE_EC, "curve_name" => "prime256v1"]))["ec"];
+            [$x, $y, $d] = array_map(fn ($part) => str_pad($part, 32, "\0", STR_PAD_LEFT), [$key["x"], $key["y"], $key["d"]]);
+            $encode = fn ($value) => rtrim(strtr(base64_encode($value), "+/", "-_"), "=");
+            echo $encode("\x04".$x.$y), " ", $encode($d), "\n";')
+        [[ ${#public} -eq 87 && ${#private} -eq 43 ]] || fail "could not generate keys for phone notifications"
+    fi
+    printf "VAPID_PUBLIC_KEY='%s'\nVAPID_PRIVATE_KEY='%s'\n" "$public" "$private" >> "$incoming"
     chmod 600 "$incoming"
     mv -f "$incoming" "$ENV_FILE"
 }

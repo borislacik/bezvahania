@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\ContactMessages;
 
+use App\Filament\Mobile\MobilePanel;
 use App\Filament\Resources\ContactMessages\Pages\ManageContactMessages;
 use App\Models\ContactMessage;
 use BackedEnum;
@@ -12,8 +13,10 @@ use Filament\Infolists\Components\TextEntry;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
+use Filament\Support\Enums\FontWeight;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Table;
@@ -62,7 +65,8 @@ class ContactMessageResource extends Resource
             TextEntry::make('name')->label(__('admin.fields.contact_name')),
             TextEntry::make('created_at')->label(__('admin.fields.received_at'))->dateTime('j. n. Y H:i'),
             TextEntry::make('email')->label(__('admin.fields.email'))->url(fn (ContactMessage $record): string => 'mailto:'.$record->email),
-            TextEntry::make('phone')->label(__('admin.fields.phone'))->placeholder('—'),
+            TextEntry::make('phone')->label(__('admin.fields.phone'))->placeholder('—')
+                ->url(fn (ContactMessage $record): ?string => filled($record->phone) ? 'tel:'.preg_replace('/\s+/', '', $record->phone) : null),
             TextEntry::make('message')->label(__('admin.fields.message'))->columnSpanFull()->prose(),
         ]);
     }
@@ -71,7 +75,14 @@ class ContactMessageResource extends Resource
     {
         return $table
             ->defaultSort('created_at', 'desc')
-            ->columns([
+            ->emptyStateHeading(__('admin.empty.messages'))
+            ->columns(MobilePanel::isCurrent() ? [
+                Stack::make([
+                    TextColumn::make('name')->weight(fn (ContactMessage $record): ?FontWeight => $record->handled_at === null ? FontWeight::Bold : null)->searchable(),
+                    TextColumn::make('message')->limit(120)->wrap()->color('gray'),
+                    TextColumn::make('created_at')->dateTime('j. n. Y H:i')->color('gray'),
+                ])->space(1),
+            ] : [
                 IconColumn::make('handled_at')->label(__('admin.fields.handled_at'))->boolean()->getStateUsing(fn (ContactMessage $record): bool => $record->handled_at !== null),
                 TextColumn::make('name')->label(__('admin.fields.contact_name'))->searchable(),
                 TextColumn::make('email')->label(__('admin.fields.email'))->searchable(),

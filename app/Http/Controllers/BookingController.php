@@ -7,6 +7,7 @@ use App\Enums\TimeSlot;
 use App\Exceptions\SlotUnavailableException;
 use App\Http\Requests\BookingPriceRequest;
 use App\Http\Requests\StoreBookingRequest;
+use App\Jobs\NotifyPhonesAboutBooking;
 use App\Models\Booking;
 use App\Models\Course;
 use App\Models\Page;
@@ -63,6 +64,8 @@ class BookingController extends Controller
         } catch (SlotUnavailableException $exception) {
             return back()->withInput()->withErrors(['date' => $exception->getMessage()]);
         }
+
+        NotifyPhonesAboutBooking::dispatch($booking);
 
         return redirect()->to(URL::temporarySignedRoute('booking.show', now()->addDays(7), ['booking' => $booking->reference]));
     }

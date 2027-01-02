@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Bookings;
 
 use App\Enums\BookingStatus;
 use App\Enums\TimeSlot;
+use App\Filament\Mobile\MobilePanel;
 use App\Filament\Resources\Bookings\Pages\CreateBooking;
 use App\Filament\Resources\Bookings\Pages\EditBooking;
 use App\Filament\Resources\Bookings\Pages\ListBookings;
@@ -159,7 +160,8 @@ class BookingResource extends Resource
     {
         return $table
             ->defaultSort('date')
-            ->columns([
+            ->emptyStateHeading(__('admin.empty.bookings'))
+            ->columns(MobilePanel::isCurrent() ? MobilePanel::bookingColumns() : [
                 TextColumn::make('date')->label(__('admin.fields.date'))->date('D j. n. Y')->sortable(),
                 TextColumn::make('time_slot')->label(__('admin.fields.time_slot'))->formatStateUsing(fn (Booking $record): string => $record->timeLabel()),
                 TextColumn::make('course.name')->label(__('admin.fields.course'))->wrap(),
@@ -195,7 +197,7 @@ class BookingResource extends Resource
                         ->when($data['from'] ?? null, fn (Builder $q, string $date): Builder => $q->whereDate('date', '>=', $date))
                         ->when($data['until'] ?? null, fn (Builder $q, string $date): Builder => $q->whereDate('date', '<=', $date))),
             ])
-            ->recordActions([
+            ->recordActions(MobilePanel::isCurrent() ? [] : [
                 ViewAction::make(),
                 ActionGroup::make([
                     EditAction::make(),

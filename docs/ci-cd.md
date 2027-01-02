@@ -33,3 +33,4 @@ GitHub → Settings → Environments → **production** → Environment secrets.
 Heslo k e-mailu netreba, posiela sa poštovým programom hostingu ([hosting-websupport.md](hosting-websupport.md)).
 Heslá nesmú obsahovať apostrof (`'`). Zmena tajomstva sa prejaví pri ďalšom nasadení. Ostatné nastavenia produkcie sú
 v [deploy/production.env](../deploy/production.env). `APP_KEY` vznikne na serveri pri prvej inštalácii a nikdy ho neopustí.
+Rovnako vzniknú kľúče `VAPID_*` pre upozornenia v telefóne.
