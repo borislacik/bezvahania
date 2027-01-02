@@ -6,7 +6,12 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/css/filament/admin/theme.css'],
+            input: [
+                'resources/css/app.css',
+                'resources/js/app.js',
+                'resources/css/filament/admin/theme.css',
+                'resources/js/mobile-app.js',
+            ],
             refresh: true,
             // latin-ext: Slovak letters (č, š, ľ, ť, ž, ň, ď, ĺ, ŕ, ô…) are not in the default latin subset.
             fonts: [

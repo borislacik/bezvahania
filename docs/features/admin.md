@@ -18,6 +18,10 @@ Dvojfaktorové overenie (aplikácia, TOTP, s obnovovacími kódmi) je povinné, 
 | Obsah webu → **Stránky a SEO** | SEO titulok, popis a obrázok pri zdieľaní pre úvodnú stránku, rezerváciu a právne stránky; texty právnych stránok (SEO workshopov je pri workshope) |
 | Nastavenia → **Kontakt a prevádzkovateľ** | telefón, e-mail na webe, e-mail pre upozornenia, údaje živnosti, najskorší termín rezervácie |
 
+## Telefón
+Zjednodušená verzia na inštaláciu do telefónu je na `/app`, pozri [mobile-app.md](mobile-app.md). Telefón odhlásite v
+**Kontakt a prevádzkovateľ → Odhlásiť telefón**. Odhlásenie na počítači ostatné zariadenia neodhlási.
+
 ## Obrázky
 Všetky nahrávané obrázky (JPG, PNG, WebP, GIF, AVIF, max. 15 MB) sa automaticky **konvertujú na WebP**
 a zmenšia na šírku max. 1920 px (`App\Support\WebpImage`, `App\Filament\Support\WebpUpload`).

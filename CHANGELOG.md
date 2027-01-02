@@ -16,6 +16,8 @@ bez číslovania verzií: každý merge do `main` sa nasadí.
 - `main` je na GitHube chránený, zmeny idú iba cez pull request.
 
 ### Pridané – web a administrácia
+- Aplikácia do telefónu (`/app` na admin doméne, inštalácia z Chrome): nástenka, rezervácie, dostupnosť, správy, volanie a navigácia, upozornenia na nové rezervácie a správy z webu bez osobných údajov, trvalé prihlásenie a odhlásenie telefónu z počítača. Balík `minishlink/web-push`. Migrácia: `push_subscriptions`.
+- Oprava: najbližšie workshopy v ten istý deň sú zoradené podľa času.
 - Rezervácie sa hneď zapíšu do Google Kalendára ako blok s názvom workshopu a časom (bez údajov zákazníka), po zrušení zmiznú. Ak zápis zlyhá, admin to vidí a môže ho zopakovať. Migrácia: `bookings.calendar_synced_at`.
 - Admin: tlačidlo „Poslať pripomienku“ pri nadchádzajúcej rezervácii pošle zákazníkovi e-mail s termínom, adresou a cenou; v detaile je čas poslednej pripomienky. Automatické pripomienky nie sú. Migrácia: `bookings.reminded_at`.
 - Odkaz na Facebook v kontakte je dočasne skrytý, kým je profil prázdny (nastavenie `social_facebook` je predvolene prázdne).

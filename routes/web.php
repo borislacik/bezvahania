@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\MobileAppController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PageController;
@@ -62,4 +63,11 @@ Route::domain(config('app.domain'))->group(function (): void {
     // Former legal pages (until 25. 11. 2026): terms renamed, cookies merged into the privacy page.
     Route::get('/podmienky-rezervacie', fn () => redirect()->route('legal.terms', status: 301));
     Route::get('/cookies', fn () => redirect()->route('legal.privacy', status: 301));
+});
+
+// Files of the installable phone admin; its pages are in app/Providers/Filament/MobilePanelProvider.php.
+Route::domain(config('app.admin_domain'))->prefix('app')->name('mobile.')->group(function (): void {
+    Route::get('/manifest', [MobileAppController::class, 'manifest'])->name('manifest');
+    Route::get('/sw', [MobileAppController::class, 'serviceWorker'])->name('service-worker');
+    Route::get('/offline', [MobileAppController::class, 'offline'])->name('offline');
 });

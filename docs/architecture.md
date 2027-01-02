@@ -13,11 +13,11 @@
 | Miesto | Účel |
 |---|---|
 | `app/Actions/…` | biznis logika (volá ju web aj Filament) |
-| `app/Jobs` | práca po odoslaní odpovede (Google Kalendár) |
+| `app/Jobs` | práca po odoslaní odpovede (Google Kalendár, upozornenia v telefóne) |
 | `app/Http/Controllers` | tenké controllery |
 | `app/Http/Requests` | validácia (Form Requests) |
 | `app/Enums` | stavy s `label()` cez preklady |
-| `app/Support` | `Availability`, `GoogleCalendar`, `Seo`, `WebpImage`, `UntranslatedTextScanner` |
+| `app/Support` | `Availability`, `GoogleCalendar`, `PushNotifications`, `Seo`, `WebpImage`, `UntranslatedTextScanner` |
 | `app/Filament` | admin: resources, stránky (Dostupnosť, Nastavenia), widgety |
 | `resources/views/components` | Blade komponenty (`layouts/public`, `site/*`, ikony `<x-site.icon>`) |
 | `resources/views/pages` | stránky verejného webu |

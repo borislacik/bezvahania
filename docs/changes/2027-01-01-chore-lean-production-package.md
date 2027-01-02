@@ -6,7 +6,7 @@ súborov so zachovaním údajov („mohli by sme proste stranku nahrat na domenu
 
 ## Zistenia
 - Súbory na serveri boli zhodné s repozitárom a oficiálnymi balíkmi, v databáze ani záznamoch nebola stopa útoku. Antivírusová
-  kontrola vo WebAdmine 1. 1. 2027 nenašla nič. Dôvod karantény Websupport zatiaľ neuviedol.
+  kontrola vo WebAdmine 1. 1. 2027 nenašla nič. Websupport neskôr potvrdil ako najpravdepodobnejší dôvod skúšobné skripty.
 - Možné príčiny: dočasné skúšobné PHP skripty spustené na hostingu 31. 12. medzi 15:00 a 15:36 alebo ukážka útoku
   `alert("HACKED!")` v návode knižnice `ueberdosis/tiptap-php`.
 

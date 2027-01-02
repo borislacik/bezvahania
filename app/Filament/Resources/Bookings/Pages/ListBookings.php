@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Bookings\Pages;
 
+use App\Filament\Mobile\MobilePanel;
 use App\Filament\Resources\Bookings\BookingResource;
 use App\Models\Booking;
 use Filament\Actions\Action;
@@ -20,6 +21,7 @@ class ListBookings extends ListRecords
                 ->label(__('admin.actions.export'))
                 ->icon('heroicon-o-arrow-down-tray')
                 ->color('gray')
+                ->hidden(MobilePanel::isCurrent())
                 ->action(fn (): StreamedResponse => $this->exportCsv()),
             CreateAction::make(),
         ];

@@ -198,6 +198,11 @@ return [
         'no_upcoming' => 'Žiadne budúce rezervácie.',
     ],
 
+    'empty' => [
+        'bookings' => 'Žiadne rezervácie',
+        'messages' => 'Žiadne správy',
+    ],
+
     'export' => [
         'filename' => 'rezervacie-:date.csv',
     ],
